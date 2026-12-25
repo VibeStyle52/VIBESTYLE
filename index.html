@@ -254,7 +254,35 @@ if(data.status === 'cancelled'){
 } else {
   const current = steps.findIndex(step => step[0] === data.status);
 
-  result.innerHTML = '<b>Заказ найден!</b><br><br>' +
+  
+result.innerHTML = `
+  <div style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:20px;margin-top:15px;color:#111;">
+    <div style="font-size:20px;font-weight:700;margin-bottom:8px;">
+      ✓ Заказ найден!
+    </div>
+    <div style="font-size:15px;color:#666;margin-bottom:25px;">
+      Статус: <b style="color:#111;">${steps[current][1]}</b>
+    </div>
+    <div style="display:flex;align-items:flex-start;width:100%;">
+      ${steps.map((step,i) => `
+        <div style="flex:1;min-width:0;text-align:center;">
+          <div style="display:flex;align-items:center;">
+            <div style="width:28px;height:28px;flex-shrink:0;border-radius:50%;background:${i<=current?'#111':'#e5e5e5'};color:white;display:flex;align-items:center;justify-content:center;margin:auto;font-size:14px;">
+              ${i<=current?'✓':i+1}
+            </div>
+            ${i<3?`<div style="height:3px;flex:1;background:${i<current?'#111':'#e5e5e5'};"></div>`:''}
+          </div>
+          <div style="font-size:11px;margin-top:10px;color:${i<=current?'#111':'#888'};font-weight:${i===current?'700':'400'};">
+            ${step[1]}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    <div style="border-top:1px solid #eee;margin-top:20px;padding-top:15px;font-size:17px;">
+      Сумма: <b>${data.total} ₽</b>
+    </div>
+  </div>
+`;
     steps.map((step, i) =>
       '<div style="padding:10px;margin:6px 0;border-radius:8px;background:' +
       (i <= current ? '#dff5e5' : '#f1f1f1') + ';color:' +
