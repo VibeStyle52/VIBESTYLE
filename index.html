@@ -142,11 +142,49 @@ async function openAdmin(){
 function closeAdmin(){document.getElementById('adminModal').classList.remove('show')}
 async function showAdminTab(t){let p=t==='products';document.getElementById('adminProducts').style.display=p?'block':'none';document.getElementById('adminOrders').style.display=p?'none':'block';document.getElementById('tabProducts').classList.toggle('active',p);document.getElementById('tabOrders').classList.toggle('active',!p);if(p)await renderAdminProducts();else await renderAdminOrders()}
 async function renderAdminOrders(){
- let el=document.getElementById('adminOrderList');el.textContent='Загружаем заказы...';
- try{let {data,error}=await sb.from('orders').select('id,phone,customer_name,email,total,items,created_at,delivery_method,address').order('created_at',{ascending:false}).limit(100);if(error)throw error;
- if(!data.length){el.textContent='Заказов пока нет.';return}
- el.innerHTML=data.map(o=>{let date=o.created_at?new Date(o.created_at).toLocaleString('ru-RU'):'';let it=Array.isArray(o.items)?o.items.map(i=>`${esc(i.name||'Товар')} — ${Number(i.quantity)||1} шт., размер ${esc(i.size||'—')}: ${rub(i.line_total??i.price??0)}`).join('<br>'):esc(o.items||'Состав не указан');return `<div class="admin-card"><div class="admin-list-item"><b>Заказ #${esc(o.id)}</b><span class="muted">${esc(date)}</span></div><p class="notice"><b>${esc(o.customer_name)}</b> · ${esc(o.phone)}<br>${esc(o.email||'')}<br>${esc(o.address||'')}<br>${esc(o.delivery_method||'')}</p><p class="notice">${it}</p><b>${rub(o.total)}</b></div>`}).join('');
- }catch(err){el.textContent='Не удалось загрузить заказы: '+(err.message||err)}
+ let el=document.getElementById('adminOrderList');
+ el.textContent='Загружаем заказы...';
+ try{
+  let {data,error}=await sb.from('orders')
+   .select('id,phone,customer_name,email,total,items,created_at,delivery_method,address,status')
+   .order('created_at',{ascending:false}).limit(100);
+  if(error)throw error;
+  if(!data.length){el.textContent='Заказов пока нет.';return}
+
+  el.innerHTML=data.map(o=>{
+   let date=o.created_at?new Date(o.created_at).toLocaleString('ru-RU'):'';
+   let it=Array.isArray(o.items)?o.items.map(i=>`${esc(i.name||'Товар')} — ${Number(i.quantity)||1} шт., размер ${esc(i.size||'—')}: ${rub(i.line_total??i.price??0)}`).join('<br>'):esc(o.items||'Состав не указан');
+   let status=o.status||'Новый';
+   let statuses=['Новый','В обработке','Отправлен','Доставлен'];
+   let options=statuses.map(s=>`<option value="${s}" ${status===s?'selected':''}>${s}</option>`).join('');
+
+   return `<div class="admin-card">
+    <div class="admin-list-item"><b>Заказ #${esc(o.id)}</b><span class="muted">${esc(date)}</span></div>
+    <p class="notice"><b>${esc(o.customer_name)}</b> · ${esc(o.phone)}<br>${esc(o.email||'')}<br>${esc(o.address||'')}<br>${esc(o.delivery_method||'')}</p>
+    <p class="notice">${it}</p>
+    <b>${rub(o.total)}</b>
+    <p>Статус заказа:</p>
+    <select data-order-id="${esc(o.id)}" onchange="updateOrderStatus(this)">${options}</select>
+   </div>`;
+  }).join('');
+ }catch(err){
+  el.textContent='Не удалось загрузить заказы: '+(err.message||err);
+ }
+}
+
+async function updateOrderStatus(select){
+ let id=select.dataset.orderId;
+ let status=select.value;
+ select.disabled=true;
+ try{
+  let {error}=await sb.from('orders').update({status}).eq('id',id);
+  if(error)throw error;
+  await renderAdminOrders();
+  alert('Статус заказа сохранён!');
+ }catch(err){
+  alert('Ошибка сохранения: '+(err.message||err));
+  await renderAdminOrders();
+ }
 }
 loadProducts();
 updateCart();
