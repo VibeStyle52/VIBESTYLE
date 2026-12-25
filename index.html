@@ -140,8 +140,44 @@ function copyOrder(){let t=document.getElementById('orderText');t.select();docum
 
 function persistProducts(){try{localStorage.setItem('vibestyle_products',JSON.stringify(products))}catch(e){alert('Не удалось сохранить товары в этом браузере')}}
 function persistOrders(){try{localStorage.setItem('vibestyle_orders',JSON.stringify(orders))}catch(e){}}
-function openAdmin(){document.getElementById('adminModal').classList.add('show');renderAdminProducts();renderAdminOrders()}
-function closeAdmin(){document.getElementById('adminModal').classList.remove('show')}
+async function openAdmin(){
+  const { data: { session } } = await supabase.auth.getSession();
+
+  if (!session) {
+    const email = prompt('Введите почту администратора');
+    const password = prompt('Введите пароль');
+
+    if (!email || !password) return;
+
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      alert('Ошибка входа: ' + error.message);
+      return;
+    }
+  }
+
+  const { data: { user } } = await supabase.auth.getUser();
+
+  const { data: admin } = await supabase
+    .from('admin_users')
+    .select('user_id')
+    .eq('user_id', user.id)
+    .maybeSingle();
+
+  if (!admin) {
+    alert('У вас нет доступа к админ-панели');
+    await supabase.auth.signOut();
+    return;
+  }
+
+  document.getElementById('adminModal').classList.add('show');
+  renderAdminProducts();
+  renderAdminOrders();
+}function closeAdmin(){document.getElementById('adminModal').classList.remove('show')}
 function showAdminTab(tab){let p=tab==='products';document.getElementById('adminProducts').style.display=p?'block':'none';document.getElementById('adminOrders').style.display=p?'none':'block';document.getElementById('tabProducts').classList.toggle('active',p);document.getElementById('tabOrders').classList.toggle('active',!p);if(!p)renderAdminOrders()}
 function renderAdminProducts(){let el=document.getElementById('adminProductList');if(!products.length){el.innerHTML='<p class="notice">Пока нет товаров.</p>';return}el.innerHTML=products.map(p=>`<div class="admin-list-item"><div><b>${p.name}</b><div class="muted">${p.category} · ${rub(p.price)} · ${p.size}</div></div><div class="admin-actions"><button class="smallbtn" onclick="editProduct(${p.id})">Изменить</button><button class="smallbtn danger" onclick="deleteProduct(${p.id})">Удалить</button></div></div>`).join('')}
 function resetProductForm(){let f=document.getElementById('adminProductForm');f.reset();f.elements.id.value='';f.elements.size.value='XS–XL';document.getElementById('productFormTitle').textContent='Добавить товар'}
