@@ -97,8 +97,8 @@ document.getElementById('checkoutForm').addEventListener('submit',async e=>{
   const r=await fetch(SUPABASE_FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+SUPABASE_ANON_KEY,'apikey':SUPABASE_ANON_KEY},body:JSON.stringify(payload)});
   let j={};try{j=await r.json()}catch(_){}
   if(!r.ok||j.success===false)throw Error(j.message||j.error||'Ошибка сервера '+r.status);
-  document.getElementById('successBox').style.display='block';document.getElementById('successBox').textContent='Заявка отправлена! Продавец свяжется с вами для согласования доставки и оплаты.';
-  f.style.display='none';cart=[];updateCart();
+  document.getElementById('successBox').style.display='block';
+document.getElementById('successBox').textContent='Заказ №'+(j.order_id||j.id||'не указан')+' успешно оформлен! Сохраните номер для отслеживания.';  f.style.display='none';cart=[];updateCart();
  }catch(err){alert('Не удалось отправить заказ: '+(err.message||err))}
  finally{b.disabled=false;b.textContent='Подготовить заказ'}
 });
