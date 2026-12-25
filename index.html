@@ -56,7 +56,7 @@ const SUPABASE_FUNCTION_URL='https://tlwediaktrkjrplrooui.supabase.co/functions/
 const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsd2VkaWFrdHJranJwbHJvb3VpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzQ5NzYsImV4cCI6MjExMzcxMDk3Nn0.P1Wt0HY9alIEjx8KKplVfKNltperATjpBCyhDSqIaM0';
 if(!window.supabase) alert('Не загрузилась библиотека Supabase. Проверь подключение к интернету и обнови страницу.');
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-let products=[],cart=[],filterNow='Все';
+let products=[],cart=JSON.parse(localStorage.getItem('vibestyle_cart')||'[]'),filterNow='Все';
 const rub=n=>new Intl.NumberFormat('ru-RU').format(Number(n)||0)+' ₽';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderProducts(f=filterNow){
