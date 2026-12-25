@@ -242,8 +242,28 @@ async function trackMyOrder(){
       cancelled:'Отменён'
     };
 
-    result.innerHTML='<b>Заказ найден!</b><br>Статус: '+(statuses[data.status]||data.status)+'<br>Сумма: '+data.total+' ₽';
-  }catch(error){
+    const steps = [
+  ['new', 'Заказ принят'],
+  ['processing', 'Собирается'],
+  ['shipped', 'Отправлен'],
+  ['completed', 'Доставлен']
+];
+
+if(data.status === 'cancelled'){
+  result.innerHTML = '<b>Заказ отменён</b><br>Сумма: '+data.total+' ₽';
+} else {
+  const current = steps.findIndex(step => step[0] === data.status);
+
+  result.innerHTML = '<b>Заказ найден!</b><br><br>' +
+    steps.map((step, i) =>
+      '<div style="padding:10px;margin:6px 0;border-radius:8px;background:' +
+      (i <= current ? '#dff5e5' : '#f1f1f1') + ';color:' +
+      (i <= current ? '#167536' : '#888') + ';">' +
+      (i <= current ? '✓ ' : '○ ') + step[1] +
+      '</div>'
+    ).join('') +
+    '<br><b>Сумма: '+data.total+' ₽</b>';
+}  }catch(error){
 result.textContent='Ошибка связи: '+error.message;
   }
 }
