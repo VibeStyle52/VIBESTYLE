@@ -85,6 +85,12 @@ function changeQty(id,d){let x=cart.find(x=>Number(x.id)===Number(id));if(!x)ret
  cart=cart.filter(x=>Number(x.id)!==Number(id));
  updateCart();
  }
+ function clearCart(){
+ if(!cart.length)return;
+ if(!confirm('Очистить всю корзину?'))return;
+ cart=[];
+ updateCart();
+ }
 function changeSize(id,s){let x=cart.find(x=>Number(x.id)===Number(id));if(x)x.size=s}
 function openCart(){document.getElementById('cartOverlay').classList.add('show');updateCart()}
 function closeCart(){document.getElementById('cartOverlay').classList.remove('show')}
