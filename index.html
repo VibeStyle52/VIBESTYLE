@@ -227,9 +227,7 @@ async function trackMyOrder(){
       body:JSON.stringify({order_id:id,phone:phone})
     });
 
-    const text=await response.text();
-result.textContent='Ответ сервера: '+text;
-return;
+    const data=await response.json();
 
     if(!response.ok||!data.success){
       result.textContent=data.message||'Заказ не найден';
