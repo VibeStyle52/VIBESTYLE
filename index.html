@@ -112,7 +112,10 @@ function changeSize(id,size){cart.find(x=>x.id===id).size=size}
 function openCart(){document.getElementById('cartOverlay').classList.add('show');updateCart()}function closeCart(){document.getElementById('cartOverlay').classList.remove('show')}
 function openCheckout(){if(!cart.length)return;document.getElementById('checkoutModal').classList.add('show')}function closeCheckout(){document.getElementById('checkoutModal').classList.remove('show')}
 const SUPABASE_FUNCTION_URL='https://tlwediaktrkjrplrooui.supabase.co/functions/v1/Create-order';
-const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsd2VkaWFrdHJranJwbHJvb3VpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzQ5NzYsImV4cCI6MjExMzcxMDk3Nn0.P1Wt0HY9alIEjx8KKplVfKNltperATjpBCyhDSqIaM0';
+const SUPABASE_ANON_KEY=const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsd2VkaWFrdHJranJwbHJvb3VpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzQ5NzYsImV4cCI6MjExMzcxMDk3Nn0.P1Wt0HY9alIEjx8KKplVfKNltperATjpBCyhDSqIaM0';
 document.getElementById('checkoutForm').addEventListener('submit',async e=>{
  e.preventDefault();
  if(!cart.length){alert('Корзина пуста');return;}
