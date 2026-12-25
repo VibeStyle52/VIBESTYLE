@@ -102,7 +102,12 @@ function changeQty(id,d){let x=cart.find(x=>Number(x.id)===Number(id));if(!x)ret
  updateCart();
  }
 function changeSize(id,s){let x=cart.find(x=>Number(x.id)===Number(id));if(x)x.size=s}
-function openCart(){document.getElementById('cartOverlay').classList.add('show');updateCart()}
+function changeColor(id,c){
+ let x=cart.find(x=>Number(x.id)===Number(id));
+ if(x)x.color=c;
+ updateCart();
+}
+ function openCart(){document.getElementById('cartOverlay').classList.add('show');updateCart()}
 function closeCart(){document.getElementById('cartOverlay').classList.remove('show')}
 function openCheckout(){if(cart.length)document.getElementById('checkoutModal').classList.add('show')}
 function closeCheckout(){document.getElementById('checkoutModal').classList.remove('show')}
