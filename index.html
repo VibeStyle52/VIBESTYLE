@@ -154,10 +154,15 @@ async function renderAdminOrders(){
   el.innerHTML=data.map(o=>{
    let date=o.created_at?new Date(o.created_at).toLocaleString('ru-RU'):'';
    let it=Array.isArray(o.items)?o.items.map(i=>`${esc(i.name||'Товар')} — ${Number(i.quantity)||1} шт., размер ${esc(i.size||'—')}: ${rub(i.line_total??i.price??0)}`).join('<br>'):esc(o.items||'Состав не указан');
-   let status=o.status||'Новый';
-   let statuses=['Новый','В обработке','Отправлен','Доставлен'];
-   let options=statuses.map(s=>`<option value="${s}" ${status===s?'selected':''}>${s}</option>`).join('');
-
+   let status=o.status||'new';
+let statuses=[
+ {value:'new',label:'Новый'},
+ {value:'processing',label:'В обработке'},
+ {value:'shipped',label:'Отправлен'},
+ {value:'completed',label:'Доставлен'},
+ {value:'cancelled',label:'Отменён'}
+];
+let options=statuses.map(s=>`<option value="${s.value}" ${status===s.value?'selected':''}>${s.label}</option>`).join('');
    return `<div class="admin-card">
     <div class="admin-list-item"><b>Заказ #${esc(o.id)}</b><span class="muted">${esc(date)}</span></div>
     <p class="notice"><b>${esc(o.customer_name)}</b> · ${esc(o.phone)}<br>${esc(o.email||'')}<br>${esc(o.address||'')}<br>${esc(o.delivery_method||'')}</p>
