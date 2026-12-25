@@ -1,94 +1,24 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="VIBESTYLE — одежда для твоего ритма. Мужская и женская коллекции.">
-<title>VIBESTYLE — Найди свой стиль</title>
+ <!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="VIBESTYLE — одежда для твоего ритма"><title>VIBESTYLE — Найди свой стиль</title>
 <style>
-:root{--ink:#171717;--muted:#777;--line:#e9e9e9;--paper:#fff;--soft:#f6f6f4}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-button,input,select{font:inherit}button{cursor:pointer}.topline{background:#171717;color:#fff;text-align:center;padding:9px 14px;font-size:11px;letter-spacing:1.6px}
-header{height:76px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5}
-.logo{font-size:27px;font-weight:900;letter-spacing:2px;text-decoration:none;color:var(--ink)}nav{display:flex;gap:28px}nav a{font-size:12px;letter-spacing:1px;text-decoration:none;color:var(--ink)}.head-actions{display:flex;gap:18px;align-items:center}.iconbtn{border:0;background:none;font-size:13px;color:var(--ink);padding:8px}.cart-count{background:#171717;color:white;border-radius:20px;padding:2px 6px;font-size:10px;margin-left:4px}
-.hero{margin:22px auto 0;width:94%;min-height:500px;background:linear-gradient(90deg,rgba(0,0,0,.52),rgba(0,0,0,.04)),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85') center 38%/cover;display:flex;align-items:center;color:#fff;padding:7vw;border-radius:2px}
-.hero-content{max-width:500px}.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase}.hero h1{font-size:clamp(44px,7vw,86px);line-height:.95;margin:20px 0;font-weight:900;letter-spacing:-4px}.hero p{font-size:15px;line-height:1.7;max-width:360px;color:#eee}.primary{background:#171717;color:#fff;border:1px solid #171717;padding:15px 25px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}.primary.light{background:#fff;color:#171717;border-color:#fff;margin-top:18px}
-.section{padding:75px 5vw}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}.section h2{font-size:30px;letter-spacing:-1px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:0}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:25px}.filter{border:1px solid var(--line);background:#fff;padding:10px 16px;font-size:11px;letter-spacing:.7px}.filter.active{background:#171717;color:#fff;border-color:#171717}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 15px}.product{min-width:0}.product-img{position:relative;background:var(--soft);aspect-ratio:3/4;overflow:hidden}.product-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.product:hover img{transform:scale(1.04)}.tag{position:absolute;top:12px;left:12px;background:#fff;padding:7px 9px;font-size:9px;letter-spacing:1px}.product-info{padding:13px 2px}.product-name{font-size:13px;margin:0 0 7px}.product-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px}.price{font-weight:bold}.muted{color:var(--muted);font-size:11px}.add{margin-top:12px;width:100%;background:#fff;border:1px solid #171717;padding:11px;font-size:10px;letter-spacing:1px}.add:hover{background:#171717;color:#fff}
-.promo{margin:0 5vw 70px;background:#f3f2ef;padding:42px 5vw;display:flex;justify-content:space-between;align-items:center;gap:20px}.promo h2{font-size:27px;margin:0 0 8px}.promo p{font-size:12px;color:#666;margin:0}
-footer{background:#171717;color:#fff;padding:45px 5vw;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}footer .logo{color:#fff}footer p{font-size:11px;color:#aaa;line-height:1.8}.footer-links{display:flex;gap:22px;flex-wrap:wrap}.footer-links a{color:#ddd;text-decoration:none;font-size:11px}
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:10}.overlay.show{display:block}.drawer{position:absolute;right:0;top:0;height:100%;width:min(460px,100%);background:#fff;padding:25px;overflow:auto}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.drawer h2{font-size:19px}.close{border:0;background:none;font-size:25px}.cart-row{display:grid;grid-template-columns:75px 1fr auto;gap:13px;padding:18px 0;border-bottom:1px solid var(--line);font-size:12px}.cart-row img{width:75px;height:95px;object-fit:cover}.qty{display:flex;gap:10px;align-items:center;margin-top:10px}.qty button{border:1px solid var(--line);background:#fff;width:24px;height:24px}.cart-total{display:flex;justify-content:space-between;font-weight:bold;padding:20px 0}.checkout{width:100%}.empty{text-align:center;color:var(--muted);padding:45px 0;font-size:13px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.modal-box{background:#fff;width:min(520px,100%);max-height:92vh;overflow:auto;padding:28px}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-box h2{font-size:22px}.field{margin:14px 0}.field label{display:block;font-size:10px;letter-spacing:1px;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;padding:13px;border:1px solid #ddd;background:#fff;border-radius:0;font-size:13px}.field textarea{min-height:75px;resize:vertical}.notice{font-size:11px;color:#777;line-height:1.6}.success{display:none;background:#f1f5ef;padding:18px;margin-top:15px;font-size:13px;line-height:1.6}
-
-.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-card{border:1px solid var(--line);padding:15px;margin:12px 0}.admin-card h3{font-size:14px;margin:0 0 12px}.admin-list-item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.admin-list-item:last-child{border:0}.admin-actions{display:flex;gap:7px}.smallbtn{background:white;border:1px solid #ccc;padding:7px 9px;font-size:10px}.danger{color:#a22;border-color:#d9bcbc}.admin-tabs{display:flex;gap:8px;margin:15px 0}.admin-tab{border:1px solid #ddd;background:#fff;padding:9px 13px;font-size:10px;letter-spacing:1px}.admin-tab.active{background:#171717;color:#fff}.admin-hint{background:#f6f6f4;padding:12px;font-size:11px;line-height:1.6;color:#555;margin:12px 0}
-
-@media(max-width:800px){nav{display:none}.hero{min-height:430px}.products{grid-template-columns:repeat(2,1fr);gap:20px 11px}.section{padding:55px 5vw}.section-head p{display:none}.promo{align-items:flex-start;flex-direction:column}.hero h1{letter-spacing:-2px}}
-@media(max-width:420px){header{height:65px}.logo{font-size:22px}.hero{min-height:390px}.product-name{font-size:12px}.section h2{font-size:25px}}
-</style>
-</head>
-<body>
-<div class="topline">ДОСТАВКА ПО ВСЕЙ РОССИИ · НОВАЯ КОЛЛЕКЦИЯ УЖЕ ЗДЕСЬ</div>
-<header>
-<a class="logo" href="#">VIBESTYLE.</a>
-<nav><a href="#catalog">КАТАЛОГ</a><a href="#about">О БРЕНДЕ</a><a href="#delivery">ДОСТАВКА</a></nav>
-<div class="head-actions"><button class="iconbtn" onclick="openAdmin()">АДМИН</button><button class="iconbtn" onclick="openCart()">КОРЗИНА <span class="cart-count" id="cartCount">0</span></button></div>
-</header>
-<main>
-<section class="hero">
-<div class="hero-content"><div class="eyebrow">Новая коллекция · 2026</div><h1>FIND<br>YOUR VIBE.</h1><p>Одежда, в которой комфортно быть собой. Выбирай настроение, собирай свой образ.</p><button class="primary light" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Смотреть каталог</button></div>
-</section>
-<section class="section" id="catalog">
-<div class="section-head"><div><div class="eyebrow" style="color:#888;margin-bottom:12px">VIBESTYLE COLLECTION</div><h2>Выбирай свой стиль</h2></div><p>МУЖСКАЯ И ЖЕНСКАЯ ОДЕЖДА</p></div>
-<div class="filters">
-<button class="filter active" onclick="setFilter('Все',this)">ВСЁ</button>
-<button class="filter" onclick="setFilter('Женщинам',this)">ЖЕНЩИНАМ</button>
-<button class="filter" onclick="setFilter('Мужчинам',this)">МУЖЧИНАМ</button>
-</div>
-<div class="products" id="products"></div>
-</section>
-<section class="promo" id="about"><div><h2>Меньше правил. Больше стиля.</h2><p>VIBESTYLE — находи вещи, которые отражают тебя.</p></div><div class="eyebrow">YOUR STYLE. YOUR VIBE.</div></section>
-<section class="section" id="delivery" style="padding-top:0"><div class="section-head"><h2>Доставка и заказы</h2></div><p class="muted" style="max-width:650px;line-height:1.9">Оформляй заказ прямо на сайте. Укажи контактные данные и адрес доставки — магазин покажет состав заказа и подготовит заявку. Способ и стоимость доставки, а также оплату продавец согласует с покупателем отдельно.</p></section>
-</main>
-<footer><div><a class="logo" href="#">VIBESTYLE.</a><p>ТВОЙ СТИЛЬ. ТВОИ ПРАВИЛА.<br>© 2026 VIBESTYLE</p></div><div class="footer-links"><a href="#catalog">Каталог</a><a href="#delivery">Доставка</a><a href="mailto:hello@vibestyle.example">Связаться с нами</a></div></footer>
-<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="drawer"><div class="drawer-head"><h2>ТВОЯ КОРЗИНА</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div id="cartBottom"></div></div></div>
-
-<div class="modal" id="adminModal"><div class="modal-box" style="width:min(760px,100%)">
-<div class="modal-head"><h2>VIBESTYLE / АДМИН</h2><button class="close" onclick="closeAdmin()">×</button></div>
-<div class="admin-hint"><b>Локальная админ-панель.</b> Изменения каталога и список заказов в этой панели сохраняются только в этом браузере на этом устройстве. Заказы отправляются на сервер, но админ-панель пока не является общей защищённой панелью.</div>
-<div class="admin-tabs"><button class="admin-tab active" id="tabProducts" onclick="showAdminTab('products')">ТОВАРЫ</button><button class="admin-tab" id="tabOrders" onclick="showAdminTab('orders')">ЗАКАЗЫ</button></div>
-<div id="adminProducts">
-<div class="admin-card"><h3 id="productFormTitle">Добавить товар</h3>
-<form id="adminProductForm">
-<input type="hidden" name="id">
-<div class="admin-grid">
-<div class="field"><label>НАЗВАНИЕ *</label><input name="name" required placeholder="Например, Худи Basic"></div>
-<div class="field"><label>ЦЕНА, ₽ *</label><input name="price" type="number" min="1" required placeholder="2990"></div>
-<div class="field"><label>КАТЕГОРИЯ</label><select name="category"><option>Женщинам</option><option>Мужчинам</option></select></div>
-<div class="field"><label>РАЗМЕРЫ</label><input name="size" value="XS–XL" placeholder="XS–XL"></div>
-</div>
-<div class="field"><label>ССЫЛКА НА ФОТО</label><input name="img" type="url" placeholder="https://..."></div>
-<div class="field"><label>МЕТКА</label><input name="tag" placeholder="НОВИНКА (необязательно)"></div>
-<button class="primary" type="submit">Сохранить товар</button> <button class="smallbtn" type="button" onclick="resetProductForm()">Очистить форму</button>
-</form></div>
-<div class="admin-card"><h3>Товары в каталоге</h3><div id="adminProductList"></div></div>
-</div>
-<div id="adminOrders" style="display:none"><div class="admin-card"><h3>Поступившие заявки</h3><div id="adminOrderList"></div></div></div>
-</div></div>
-
-<div class="modal" id="checkoutModal"><div class="modal-box"><div class="modal-head"><h2>Оформление заказа</h2><button class="close" onclick="closeCheckout()">×</button></div><p class="notice">Заполни данные — мы отправим заявку продавцу. Доставка и оплата согласуются отдельно.</p>
-<form id="checkoutForm">
-<div class="field"><label>ИМЯ И ФАМИЛИЯ *</label><input name="name" required placeholder="Как к вам обращаться"></div>
-<div class="field"><label>ТЕЛЕФОН *</label><input name="phone" required type="tel" placeholder="+7 900 000-00-00"></div>
-<div class="field"><label>ЭЛЕКТРОННАЯ ПОЧТА</label><input name="email" type="email" placeholder="name@example.com"></div>
-<div class="field"><label>АДРЕС ДОСТАВКИ *</label><textarea name="address" required placeholder="Город, улица, дом, квартира, индекс"></textarea></div>
-<div class="field"><label>КОММЕНТАРИЙ К ЗАКАЗУ</label><textarea name="comment" placeholder="Например, удобное время для связи"></textarea></div>
-<label class="notice"><input type="checkbox" required> Согласен(на) на обработку данных для связи по заказу.</label>
-<button class="primary checkout" style="margin-top:18px" type="submit">Подготовить заказ</button>
-</form><div class="success" id="successBox"></div></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
- <script>
+:root{--ink:#171717;--muted:#777;--line:#e9e9e9;--soft:#f6f6f4}*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.topline{background:#171717;color:#fff;text-align:center;padding:9px;font-size:11px;letter-spacing:1.5px}header{height:76px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5}.logo{font-size:27px;font-weight:900;letter-spacing:2px;text-decoration:none;color:var(--ink)}nav,.head-actions{display:flex;gap:22px;align-items:center}nav a{font-size:12px;text-decoration:none;color:var(--ink)}.iconbtn{border:0;background:none;font-size:12px}.hero{margin:22px auto 0;width:94%;min-height:480px;background:linear-gradient(90deg,#0008,#0001),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;color:white;padding:7vw}.hero-content{max-width:500px}.eyebrow{font-size:11px;letter-spacing:3px}.hero h1{font-size:clamp(44px,7vw,86px);line-height:.95;margin:20px 0;letter-spacing:-3px}.hero p{line-height:1.7;max-width:360px}.primary{background:#171717;color:#fff;border:1px solid #171717;padding:14px 22px;font-size:11px;letter-spacing:1px;text-transform:uppercase}.light{background:#fff;color:#171717;margin-top:15px}.section{padding:70px 5vw}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:26px}.section h2{font-size:30px;margin:0}.filters{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:#fff;padding:10px 16px;font-size:11px}.filter.active{background:#171717;color:#fff}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:25px 14px}.product-img{aspect-ratio:3/4;background:var(--soft);overflow:hidden;position:relative}.product-img img{width:100%;height:100%;object-fit:cover}.tag{position:absolute;top:10px;left:10px;background:white;padding:7px;font-size:9px}.product-info{padding:12px 2px}.product-name{font-size:13px;margin:0 0 8px}.product-meta{display:flex;justify-content:space-between;font-size:12px}.price{font-weight:bold}.muted,.notice{color:var(--muted);font-size:11px}.add{width:100%;margin-top:12px;padding:11px;background:white;border:1px solid #171717;font-size:10px}.promo{margin:0 5vw 65px;background:#f3f2ef;padding:40px 5vw;display:flex;justify-content:space-between;gap:20px}footer{background:#171717;color:white;padding:40px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap}footer .logo{color:white}footer p{font-size:11px;color:#aaa}.footer-links{display:flex;gap:20px}.footer-links a{color:#ddd;font-size:11px}.overlay,.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20}.overlay.show{display:block}.drawer{position:absolute;right:0;top:0;height:100%;width:min(460px,100%);background:#fff;padding:24px;overflow:auto}.modal{align-items:center;justify-content:center;padding:14px}.modal.show{display:flex}.modal-box{background:white;width:min(760px,100%);max-height:92vh;overflow:auto;padding:25px}.modal-head,.admin-list-item{display:flex;justify-content:space-between;align-items:center;gap:12px}.close{border:0;background:none;font-size:25px}.cart-row{display:grid;grid-template-columns:70px 1fr auto;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);font-size:12px}.cart-row img{width:70px;height:90px;object-fit:cover}.qty{display:flex;gap:10px;align-items:center;margin-top:8px}.qty button{background:white;border:1px solid #ddd}.cart-total{display:flex;justify-content:space-between;padding:18px 0;font-weight:bold}.checkout{width:100%}.empty{text-align:center;padding:40px;color:var(--muted)}.field{margin:13px 0}.field label{display:block;font-size:10px;margin-bottom:6px;letter-spacing:1px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #ddd}.field textarea{min-height:70px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-card{border:1px solid var(--line);padding:14px;margin:12px 0}.admin-tabs,.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.admin-tab,.smallbtn{background:white;border:1px solid #ccc;padding:9px 12px;font-size:10px}.admin-tab.active{background:#171717;color:white}.admin-list-item{padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.admin-hint{background:#f6f6f4;padding:12px;font-size:11px;line-height:1.6}.success{display:none;background:#f1f5ef;padding:16px;margin-top:15px;font-size:13px}
+@media(max-width:800px){nav{display:none}.products{grid-template-columns:repeat(2,1fr)}.hero{min-height:400px}.section{padding:50px 5vw}.promo{flex-direction:column}}@media(max-width:420px){header{height:65px}.logo{font-size:22px}.admin-grid{grid-template-columns:1fr}}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
+<div class="topline">ДОСТАВКА ПО ВСЕЙ РОССИИ · НОВАЯ КОЛЛЕКЦИЯ УЖЕ ЗДЕСЬ</div><header><a class="logo" href="#">VIBESTYLE.</a><nav><a href="#catalog">КАТАЛОГ</a><a href="#about">О БРЕНДЕ</a><a href="#delivery">ДОСТАВКА</a></nav><div class="head-actions"><button class="iconbtn" onclick="openAdmin()">АДМИН</button><button class="iconbtn" onclick="openCart()">КОРЗИНА <span id="cartCount">0</span></button></div></header>
+<main><section class="hero"><div class="hero-content"><div class="eyebrow">НОВАЯ КОЛЛЕКЦИЯ · 2026</div><h1>FIND<br>YOUR VIBE.</h1><p>Одежда, в которой комфортно быть собой. Выбирай настроение, собирай свой образ.</p><button class="primary light" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Смотреть каталог</button></div></section>
+<section class="section" id="catalog"><div class="section-head"><h2>Выбирай свой стиль</h2><span class="muted">VIBESTYLE COLLECTION</span></div><div class="filters"><button class="filter active" onclick="setFilter('Все',this)">ВСЁ</button><button class="filter" onclick="setFilter('Женщинам',this)">ЖЕНЩИНАМ</button><button class="filter" onclick="setFilter('Мужчинам',this)">МУЖЧИНАМ</button></div><div class="products" id="products"></div></section>
+<section class="promo" id="about"><div><h2>Меньше правил. Больше стиля.</h2><p>VIBESTYLE — находи вещи, которые отражают тебя.</p></div><b>YOUR STYLE. YOUR VIBE.</b></section><section class="section" id="delivery"><h2>Доставка и заказы</h2><p class="muted">Оформляй заказ прямо на сайте. Доставку и оплату продавец согласует с покупателем отдельно.</p></section></main>
+<footer><div><a class="logo" href="#">VIBESTYLE.</a><p>ТВОЙ СТИЛЬ. ТВОИ ПРАВИЛА.<br>© 2026 VIBESTYLE</p></div><div class="footer-links"><a href="#catalog">Каталог</a><a href="#delivery">Доставка</a></div></footer>
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="drawer"><div class="modal-head"><h2>ТВОЯ КОРЗИНА</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div id="cartBottom"></div></div></div>
+<div class="modal" id="adminModal"><div class="modal-box"><div class="modal-head"><h2>VIBESTYLE / АДМИН</h2><button class="close" onclick="closeAdmin()">×</button></div><div class="admin-hint">Заказы загружаются из общей базы Supabase. Доступ только для аккаунтов из списка администраторов.</div><div class="admin-tabs"><button class="admin-tab active" id="tabProducts" onclick="showAdminTab('products')">ТОВАРЫ</button><button class="admin-tab" id="tabOrders" onclick="showAdminTab('orders')">ЗАКАЗЫ</button></div><div id="adminProducts"><div class="admin-card"><h3 id="productFormTitle">Добавить товар</h3><form id="adminProductForm"><input type="hidden" name="id"><div class="admin-grid"><div class="field"><label>НАЗВАНИЕ *</label><input name="name" required></div><div class="field"><label>ЦЕНА, ₽ *</label><input name="price" type="number" min="1" required></div><div class="field"><label>КАТЕГОРИЯ</label><select name="category"><option>Женщинам</option><option>Мужчинам</option></select></div><div class="field"><label>РАЗМЕРЫ</label><input name="size" value="XS–XL"></div></div><div class="field"><label>ССЫЛКА НА ФОТО</label><input name="img" type="url"></div><div class="field"><label>МЕТКА</label><input name="tag"></div><button class="primary">Сохранить товар</button> <button class="smallbtn" type="button" onclick="resetProductForm()">Очистить</button></form></div><div class="admin-card"><h3>Товары в каталоге</h3><div id="adminProductList"></div></div></div><div id="adminOrders" style="display:none"><div class="admin-card"><h3>Поступившие заявки</h3><button class="smallbtn" onclick="renderAdminOrders()">Обновить</button><div id="adminOrderList"></div></div></div></div></div>
+<div class="modal" id="checkoutModal"><div class="modal-box"><div class="modal-head"><h2>Оформление заказа</h2><button class="close" onclick="closeCheckout()">×</button></div><p class="notice">Заполни данные — заявка будет отправлена продавцу.</p><form id="checkoutForm"><div class="field"><label>ИМЯ И ФАМИЛИЯ *</label><input name="name" required></div><div class="field"><label>ТЕЛЕФОН *</label><input name="phone" type="tel" required></div><div class="field"><label>ЭЛЕКТРОННАЯ ПОЧТА</label><input name="email" type="email"></div><div class="field"><label>АДРЕС ДОСТАВКИ *</label><textarea name="address" required></textarea></div><div class="field"><label>КОММЕНТАРИЙ К ЗАКАЗУ</label><textarea name="comment"></textarea></div><label class="notice"><input type="checkbox" required> Согласен(на) на обработку данных для связи по заказу.</label><button class="primary checkout" style="margin-top:18px">Подготовить заказ</button></form><div class="success" id="successBox"></div></div></div>
+<script>
+'use strict';
+const SUPABASE_URL='https://tlwediaktrkjrplrooui.supabase.co';
+const SUPABASE_FUNCTION_URL='https://tlwediaktrkjrplrooui.supabase.co/functions/v1/Create-order';
+// ЗАМЕНИ ТОЛЬКО ЭТУ ЗАГЛУШКУ СВОИМ ПУБЛИЧНЫМ anon KEY. Не вставляй service_role/secret key.
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsd2VkaWFrdHJranJwbHJvb3VpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzQ5NzYsImV4cCI6MjExMzcxMDk3Nn0.P1Wt0HY9alIEjx8KKplVfKNltperATjpBCyhDSqIaM0';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const products=[
 {id:1,name:'Футболка Essential',category:'Женщинам',price:1490,size:'XS–XL',tag:'БЕСТСЕЛЛЕР',img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80'},
 {id:2,name:'Худи Everyday',category:'Мужчинам',price:3290,size:'S–XXL',tag:'НОВИНКА',img:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80'},
@@ -97,102 +27,20 @@ const products=[
 {id:5,name:'Топ Minimal',category:'Женщинам',price:1190,size:'XS–L',tag:'',img:'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=700&q=80'},
 {id:6,name:'Куртка Urban',category:'Мужчинам',price:5990,size:'S–XXL',tag:'НОВИНКА',img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80'},
 {id:7,name:'Брюки Relax',category:'Женщинам',price:2590,size:'XS–XL',tag:'',img:'https://images.unsplash.com/photo-1506629905607-d9c297d8f3b4?auto=format&fit=crop&w=700&q=80'},
-{id:8,name:'Футболка Basic',category:'Мужчинам',price:1390,size:'S–XXL',tag:'',img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80'}
-];
-try { const savedProducts = JSON.parse(localStorage.getItem('vibestyle_products') || 'null'); if (Array.isArray(savedProducts)) { products.splice(0, products.length, ...savedProducts); } } catch(e) {}
-let orders=[];
-try { orders = JSON.parse(localStorage.getItem('vibestyle_orders') || '[]'); if (!Array.isArray(orders)) orders=[]; } catch(e) { orders=[]; }
-let cart=[];
-const rub=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
-function renderProducts(filter='Все'){document.getElementById('products').innerHTML=products.filter(p=>filter==='Все'||p.category===filter).map(p=>`<article class="product"><div class="product-img"><img src="${p.img}" alt="${p.name}" onerror="this.style.opacity='.15'">${p.tag?`<span class="tag">${p.tag}</span>`:''}</div><div class="product-info"><p class="product-name">${p.name}</p><div class="product-meta"><span class="price">${rub(p.price)}</span><span class="muted">${p.size}</span></div><button class="add" onclick="addToCart(${p.id})">ДОБАВИТЬ В КОРЗИНУ</button></div></article>`).join('')}
-function setFilter(f,btn){document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderProducts(f)}
-function addToCart(id){let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1,size:products.find(p=>p.id===id).size.split('–')[0]});updateCart()}
-function updateCart(){document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);let el=document.getElementById('cartItems'),bottom=document.getElementById('cartBottom');if(!cart.length){el.innerHTML='<div class="empty">Корзина пока пуста.<br>Самое время найти что-нибудь своё.</div>';bottom.innerHTML='';return}el.innerHTML=cart.map(x=>{let p=products.find(y=>y.id===x.id);return `<div class="cart-row"><img src="${p.img}"><div><b>${p.name}</b><p class="muted">${rub(p.price)} · Размер: ${x.size}</p><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button>${x.qty}<button onclick="changeQty(${p.id},1)">+</button></div><div class="muted" style="margin-top:7px">Размер: <select onchange="changeSize(${p.id},this.value)" style="border:1px solid #ddd;padding:4px">${['XS','S','M','L','XL','XXL'].map(s=>`<option ${x.size===s?'selected':''}>${s}</option>`).join('')}</select></div></div><b>${rub(p.price*x.qty)}</b></div>`}).join('');let total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);bottom.innerHTML=`<div class="cart-total"><span>ИТОГО</span><span>${rub(total)}</span></div><button class="primary checkout" onclick="openCheckout()">Оформить заказ</button><p class="notice">Доставка и оплата согласуются после отправки заявки.</p>`}
-function changeQty(id,d){let x=cart.find(x=>x.id===id);x.qty+=d;if(x.qty<=0)cart=cart.filter(y=>y.id!==id);updateCart()}
-function changeSize(id,size){cart.find(x=>x.id===id).size=size}
-function openCart(){document.getElementById('cartOverlay').classList.add('show');updateCart()}function closeCart(){document.getElementById('cartOverlay').classList.remove('show')}
-function openCheckout(){if(!cart.length)return;document.getElementById('checkoutModal').classList.add('show')}function closeCheckout(){document.getElementById('checkoutModal').classList.remove('show')}
-const SUPABASE_URL = 'https://tlwediaktrkjrplrooui.supabase.co';
-
-const SUPABASE_FUNCTION_URL = 'https://tlwediaktrkjrplrooui.supabase.co/functions/v1/Create-order';
-
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsd2VkaWFrdHJranJwbHJvb3VpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzQ5NzYsImV4cCI6MjExMzcxMDk3Nn0.P1Wt0HY9alIEjx8KKplVfKNltperATjpBCyhDSqIaM0';
-
-const supabase = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);document.getElementById('checkoutForm').addEventListener('submit',async e=>{
- e.preventDefault();
- if(!cart.length){alert('Корзина пуста');return;}
- const form=e.target,button=form.querySelector('button[type="submit"]'),data=Object.fromEntries(new FormData(form));
- const items=cart.map(x=>{const p=products.find(p=>p.id===x.id);return {id:x.id,name:p.name,price:Number(p.price),quantity:Number(x.qty),size:x.size,line_total:Number(p.price)*Number(x.qty)};});
- const total=items.reduce((sum,x)=>sum+x.line_total,0);
- const payload={customer_name:data.name,phone:data.phone,email:data.email||null,address:data.address,delivery_method:'Согласуется отдельно',items,total};
- button.disabled=true;const oldText=button.textContent;button.textContent='ОТПРАВЛЯЕМ...';
- try{
-  const response=await fetch(SUPABASE_FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+SUPABASE_ANON_KEY,'apikey':SUPABASE_ANON_KEY},body:JSON.stringify(payload)});
-  let result={};try{result=await response.json();}catch(_){result={};}
-  if(!response.ok||result.success===false){throw new Error(result.message||result.error||('Ошибка сервера ('+response.status+')'));}
-  const orderNumber='VS-'+Date.now().toString().slice(-8);
-  orders.push({number:orderNumber,date:new Date().toLocaleString('ru-RU'),name:data.name,phone:data.phone,email:data.email,address:data.address,comment:data.comment,items:items.map(x=>`${x.name} — ${x.quantity} шт., размер ${x.size}: ${rub(x.line_total)}`),total});persistOrders();
-  document.getElementById('successBox').style.display='block';
-  document.getElementById('successBox').innerHTML='<b>Заявка отправлена!</b><br>Номер: '+orderNumber+'<br>Если уведомление Telegram не пришло, проверьте настройки функции Supabase.';
-  form.style.display='none';cart=[];updateCart();
- }catch(err){console.error('VIBESTYLE order error:',err);alert('Не удалось отправить заказ. Ничего не оплачивай и попробуй позже. Ошибка: '+(err.message||'сбой соединения'));}
- finally{button.disabled=false;button.textContent=oldText;}
-});
-function copyOrder(){let t=document.getElementById('orderText');t.select();document.execCommand('copy');alert('Текст заказа скопирован')}
-
-function persistProducts(){try{localStorage.setItem('vibestyle_products',JSON.stringify(products))}catch(e){alert('Не удалось сохранить товары в этом браузере')}}
-function persistOrders(){try{localStorage.setItem('vibestyle_orders',JSON.stringify(orders))}catch(e){}}
-async function openAdmin(){
-  const { data: { session } } = await supabase.auth.getSession();
-
-  if (!session) {
-    const email = prompt('Введите почту администратора');
-    const password = prompt('Введите пароль');
-
-    if (!email || !password) return;
-
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if (error) {
-      alert('Ошибка входа: ' + error.message);
-      return;
-    }
-  }
-
-  const { data: { user } } = await supabase.auth.getUser();
-
-  const { data: admin } = await supabase
-    .from('admin_users')
-    .select('user_id')
-    .eq('user_id', user.id)
-    .maybeSingle();
-
-  if (!admin) {
-    alert('У вас нет доступа к админ-панели');
-    await supabase.auth.signOut();
-    return;
-  }
-
-  document.getElementById('adminModal').classList.add('show');
-  renderAdminProducts();
-  renderAdminOrders();
-}function closeAdmin(){document.getElementById('adminModal').classList.remove('show')}
-function showAdminTab(tab){let p=tab==='products';document.getElementById('adminProducts').style.display=p?'block':'none';document.getElementById('adminOrders').style.display=p?'none':'block';document.getElementById('tabProducts').classList.toggle('active',p);document.getElementById('tabOrders').classList.toggle('active',!p);if(!p)renderAdminOrders()}
-function renderAdminProducts(){let el=document.getElementById('adminProductList');if(!products.length){el.innerHTML='<p class="notice">Пока нет товаров.</p>';return}el.innerHTML=products.map(p=>`<div class="admin-list-item"><div><b>${p.name}</b><div class="muted">${p.category} · ${rub(p.price)} · ${p.size}</div></div><div class="admin-actions"><button class="smallbtn" onclick="editProduct(${p.id})">Изменить</button><button class="smallbtn danger" onclick="deleteProduct(${p.id})">Удалить</button></div></div>`).join('')}
-function resetProductForm(){let f=document.getElementById('adminProductForm');f.reset();f.elements.id.value='';f.elements.size.value='XS–XL';document.getElementById('productFormTitle').textContent='Добавить товар'}
-function editProduct(id){let p=products.find(x=>x.id===id);if(!p)return;let f=document.getElementById('adminProductForm');f.elements.id.value=p.id;f.elements.name.value=p.name;f.elements.price.value=p.price;f.elements.category.value=p.category;f.elements.size.value=p.size;f.elements.img.value=p.img;f.elements.tag.value=p.tag||'';document.getElementById('productFormTitle').textContent='Изменить товар';document.getElementById('adminProducts').scrollIntoView({behavior:'smooth'})}
-function deleteProduct(id){if(!confirm('Удалить этот товар из каталога?'))return;let i=products.findIndex(x=>x.id===id);if(i>=0)products.splice(i,1);persistProducts();renderProducts(document.querySelector('.filter.active')?.textContent==='ЖЕНЩИНАМ'?'Женщинам':document.querySelector('.filter.active')?.textContent==='МУЖЧИНАМ'?'Мужчинам':'Все');renderAdminProducts()}
-document.getElementById('adminProductForm').addEventListener('submit',e=>{e.preventDefault();let f=e.target,d=Object.fromEntries(new FormData(f));let p={id:d.id?Number(d.id):Math.max(0,...products.map(x=>Number(x.id)||0))+1,name:d.name.trim(),price:Number(d.price),category:d.category,size:d.size.trim()||'XS–XL',img:d.img.trim()||'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80',tag:d.tag.trim()};if(d.id){let i=products.findIndex(x=>x.id===Number(d.id));if(i>=0)products[i]=p}else products.push(p);persistProducts();resetProductForm();renderAdminProducts();renderProducts('Все');alert('Товар сохранён в этом браузере')});
-function renderAdminOrders(){let el=document.getElementById('adminOrderList');if(!orders.length){el.innerHTML='<p class="notice">Заявок пока нет. Заказы, оформленные в демо-версии, появятся здесь на этом устройстве.</p>';return}el.innerHTML=[...orders].reverse().map(o=>`<div class="admin-card"><div class="admin-list-item"><b>Заказ ${o.number}</b><span class="muted">${o.date}</span></div><p class="notice"><b>${o.name}</b> · ${o.phone}<br>${o.email||''}<br>${o.address}</p><p class="notice">${o.items.join('<br>')}</p><b>${rub(o.total)}</b><div class="admin-actions" style="margin-top:12px"><button class="smallbtn" onclick="copySavedOrder('${o.number}')">Скопировать</button><button class="smallbtn danger" onclick="deleteOrder('${o.number}')">Удалить</button></div></div>`).join('')}
-function copySavedOrder(number){let o=orders.find(x=>x.number===number);if(!o)return;let s=`VIBESTYLE / ${o.number}\n${o.name}\n${o.phone}\n${o.email||''}\n${o.address}\n${o.items.join('\n')}\nИтого: ${rub(o.total)}`;if(navigator.clipboard?.writeText){navigator.clipboard.writeText(s).then(()=>alert('Заказ скопирован')).catch(()=>prompt('Скопируйте заказ:',s))}else prompt('Скопируйте заказ:',s)}
-function deleteOrder(number){if(!confirm('Удалить заявку?'))return;orders=orders.filter(o=>o.number!==number);persistOrders();renderAdminOrders()}
-
+{id:8,name:'Футболка Basic',category:'Мужчинам',price:1390,size:'S–XXL',tag:'',img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80'}];
+try{const saved=JSON.parse(localStorage.getItem('vibestyle_products')||'null');if(Array.isArray(saved))products.splice(0,products.length,...saved)}catch(e){}
+let cart=[],filterNow='Все';const rub=n=>new Intl.NumberFormat('ru-RU').format(Number(n)||0)+' ₽';const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderProducts(f=filterNow){filterNow=f;document.getElementById('products').innerHTML=products.filter(p=>f==='Все'||p.category===f).map(p=>`<article class="product"><div class="product-img"><img src="${esc(p.img)}" alt="${esc(p.name)}">${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}</div><div class="product-info"><p class="product-name">${esc(p.name)}</p><div class="product-meta"><b>${rub(p.price)}</b><span class="muted">${esc(p.size)}</span></div><button class="add" onclick="addToCart(${Number(p.id)})">ДОБАВИТЬ В КОРЗИНУ</button></div></article>`).join('')}
+function setFilter(f,b){document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderProducts(f)}
+function addToCart(id){let p=products.find(x=>x.id===id);if(!p)return;let x=cart.find(x=>x.id===id);if(x)x.qty++;else cart.push({id,qty:1,size:(p.size||'XS–XL').split('–')[0]});updateCart()}
+function updateCart(){document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);let el=document.getElementById('cartItems'),bt=document.getElementById('cartBottom');if(!cart.length){el.innerHTML='<div class="empty">Корзина пока пуста.</div>';bt.innerHTML='';return}el.innerHTML=cart.map(x=>{let p=products.find(y=>y.id===x.id);return `<div class="cart-row"><img src="${esc(p.img)}"><div><b>${esc(p.name)}</b><p class="muted">${rub(p.price)} · Размер ${esc(x.size)}</p><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button>${x.qty}<button onclick="changeQty(${p.id},1)">+</button></div><select onchange="changeSize(${p.id},this.value)">${['XS','S','M','L','XL','XXL'].map(s=>`<option ${x.size===s?'selected':''}>${s}</option>`).join('')}</select></div><b>${rub(p.price*x.qty)}</b></div>`}).join('');let total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);bt.innerHTML=`<div class="cart-total"><span>ИТОГО</span><span>${rub(total)}</span></div><button class="primary checkout" onclick="openCheckout()">Оформить заказ</button>`}
+function changeQty(id,d){let x=cart.find(x=>x.id===id);x.qty+=d;if(x.qty<1)cart=cart.filter(y=>y.id!==id);updateCart()}function changeSize(id,s){let x=cart.find(x=>x.id===id);if(x)x.size=s}function openCart(){document.getElementById('cartOverlay').classList.add('show');updateCart()}function closeCart(){document.getElementById('cartOverlay').classList.remove('show')}function openCheckout(){if(cart.length)document.getElementById('checkoutModal').classList.add('show')}function closeCheckout(){document.getElementById('checkoutModal').classList.remove('show')}
+document.getElementById('checkoutForm').addEventListener('submit',async e=>{e.preventDefault();if(!cart.length)return alert('Корзина пуста');const f=e.target,b=f.querySelector('button[type=submit]'),d=Object.fromEntries(new FormData(f));const items=cart.map(x=>{const p=products.find(p=>p.id===x.id);return{id:x.id,name:p.name,price:Number(p.price),quantity:x.qty,size:x.size,line_total:Number(p.price)*x.qty}});const total=items.reduce((s,x)=>s+x.line_total,0);const payload={customer_name:d.name,phone:d.phone,email:d.email||null,address:d.address,delivery_method:'Согласуется отдельно',items,total};b.disabled=true;try{const r=await fetch(SUPABASE_FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+SUPABASE_ANON_KEY,'apikey':SUPABASE_ANON_KEY},body:JSON.stringify(payload)});let j={};try{j=await r.json()}catch(_){}if(!r.ok||j.success===false)throw Error(j.message||j.error||'Ошибка сервера '+r.status);document.getElementById('successBox').style.display='block';document.getElementById('successBox').textContent='Заявка отправлена! Продавец свяжется с вами для согласования доставки и оплаты.';f.style.display='none';cart=[];updateCart()}catch(err){alert('Не удалось отправить заказ: '+err.message)}finally{b.disabled=false}});
+function persistProducts(){localStorage.setItem('vibestyle_products',JSON.stringify(products))}function renderAdminProducts(){let el=document.getElementById('adminProductList');el.innerHTML=products.map(p=>`<div class="admin-list-item"><span><b>${esc(p.name)}</b><br><span class="muted">${esc(p.category)} · ${rub(p.price)} · ${esc(p.size)}</span></span><span><button class="smallbtn" onclick="editProduct(${p.id})">Изменить</button> <button class="smallbtn" onclick="deleteProduct(${p.id})">Удалить</button></span></div>`).join('')}
+function resetProductForm(){let f=document.getElementById('adminProductForm');f.reset();f.elements.id.value='';f.elements.size.value='XS–XL';document.getElementById('productFormTitle').textContent='Добавить товар'}function editProduct(id){let p=products.find(x=>x.id===id),f=document.getElementById('adminProductForm');if(!p)return;f.elements.id.value=p.id;f.elements.name.value=p.name;f.elements.price.value=p.price;f.elements.category.value=p.category;f.elements.size.value=p.size;f.elements.img.value=p.img;f.elements.tag.value=p.tag||'';document.getElementById('productFormTitle').textContent='Изменить товар'}function deleteProduct(id){if(!confirm('Удалить товар?'))return;let i=products.findIndex(x=>x.id===id);if(i>=0)products.splice(i,1);persistProducts();renderProducts();renderAdminProducts()}
+document.getElementById('adminProductForm').addEventListener('submit',e=>{e.preventDefault();let f=e.target,d=Object.fromEntries(new FormData(f)),p={id:d.id?Number(d.id):Math.max(0,...products.map(x=>x.id))+1,name:d.name.trim(),price:Number(d.price),category:d.category,size:d.size.trim()||'XS–XL',img:d.img.trim()||'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80',tag:d.tag.trim()};if(d.id){let i=products.findIndex(x=>x.id===p.id);if(i>=0)products[i]=p}else products.push(p);persistProducts();resetProductForm();renderProducts();renderAdminProducts();alert('Товар сохранён в этом браузере')});
+async function openAdmin(){try{let {data:{session},error}=await sb.auth.getSession();if(error)throw error;if(!session){let email=prompt('Почта администратора');if(!email)return;let password=prompt('Пароль');if(!password)return;let login=await sb.auth.signInWithPassword({email,password});if(login.error)throw login.error}let u=await sb.auth.getUser();if(u.error||!u.data.user)throw u.error||Error('Не удалось получить пользователя');let a=await sb.from('admin_users').select('user_id').eq('user_id',u.data.user.id).maybeSingle();if(a.error)throw a.error;if(!a.data){alert('У этого аккаунта нет доступа администратора');await sb.auth.signOut();return}document.getElementById('adminModal').classList.add('show');renderAdminProducts();await renderAdminOrders()}catch(err){alert('Ошибка входа/админки: '+(err.message||err))}}
+function closeAdmin(){document.getElementById('adminModal').classList.remove('show')}async function showAdminTab(t){let p=t==='products';document.getElementById('adminProducts').style.display=p?'block':'none';document.getElementById('adminOrders').style.display=p?'none':'block';document.getElementById('tabProducts').classList.toggle('active',p);document.getElementById('tabOrders').classList.toggle('active',!p);if(!p)await renderAdminOrders()}
+async function renderAdminOrders(){let el=document.getElementById('adminOrderList');el.textContent='Загружаем заказы...';try{let {data,error}=await sb.from('orders').select('id,phone,customer_name,email,total,items,created_at,delivery_method,address').order('created_at',{ascending:false}).limit(100);if(error)throw error;if(!data.length){el.textContent='Заказов пока нет.';return}el.innerHTML=data.map(o=>{let date=o.created_at?new Date(o.created_at).toLocaleString('ru-RU'):'';let it=Array.isArray(o.items)?o.items.map(i=>`${esc(i.name||'Товар')} — ${Number(i.quantity)||1} шт., размер ${esc(i.size||'—')}: ${rub(i.line_total??i.price??0)}`).join('<br>'):esc(o.items||'Состав не указан');return `<div class="admin-card"><div class="admin-list-item"><b>Заказ #${esc(o.id)}</b><span class="muted">${esc(date)}</span></div><p class="notice"><b>${esc(o.customer_name)}</b> · ${esc(o.phone)}<br>${esc(o.email||'')}<br>${esc(o.address||'')}<br>${esc(o.delivery_method||'')}</p><p class="notice">${it}</p><b>${rub(o.total)}</b></div>`}).join('')}catch(err){el.textContent='Не удалось загрузить заказы: '+(err.message||err)}}
 renderProducts();updateCart();
-</script>
-</body></html>
+</script></body></html>
