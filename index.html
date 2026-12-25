@@ -245,7 +245,7 @@ async function trackMyOrder(){
 
     result.innerHTML='<b>Заказ найден!</b><br>Статус: '+(statuses[data.status]||data.status)+'<br>Сумма: '+data.total+' ₽';
   }catch(error){
-    result.textContent='Ошибка связи с сервером';
+result.textContent='Ошибка связи: '+error.message;
   }
 }
 </script>
