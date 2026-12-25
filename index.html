@@ -81,6 +81,10 @@ function updateCart(){
  bt.innerHTML=`<div class="cart-total"><span>ИТОГО</span><span>${rub(total)}</span></div><button class="primary checkout" onclick="openCheckout()">Оформить заказ</button>`;
 }
 function changeQty(id,d){let x=cart.find(x=>Number(x.id)===Number(id));if(!x)return;x.qty+=d;if(x.qty<1)cart=cart.filter(y=>Number(y.id)!==Number(id));updateCart()}
+ function removeCartItem(id){
+ cart=cart.filter(x=>Number(x.id)!==Number(id));
+ updateCart();
+ }
 function changeSize(id,s){let x=cart.find(x=>Number(x.id)===Number(id));if(x)x.size=s}
 function openCart(){document.getElementById('cartOverlay').classList.add('show');updateCart()}
 function closeCart(){document.getElementById('cartOverlay').classList.remove('show')}
