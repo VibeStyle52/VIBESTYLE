@@ -178,8 +178,7 @@ async function renderAdminOrders(){
 
   el.innerHTML=data.map(o=>{
    let date=o.created_at?new Date(o.created_at).toLocaleString('ru-RU'):'';
-   let it=Array.isArray(o.items)?o.items.map(i=>`${esc(i.name||'Товар')} — ${Number(i.quantity)||1} шт., размер ${esc(i.size||'—')}: ${rub(i.line_total??i.price??0)}`).join('<br>'):esc(o.items||'Состав не указан');
-   let status=o.status||'new';
+   let it=Array.isArray(o.items)?o.items.map(i=>`${esc(i.name||'Товар')} — ${Number(i.quantity)||1} шт., размер ${esc(i.size||'—')}, цвет ${esc(i.color||'—')}: ${rub(i.line_total??i.price??0)}`).join('<br>'):esc(o.items||'Состав не указан');   let status=o.status||'new';
 let statuses=[
  {value:'new',label:'Новый'},
  {value:'processing',label:'В обработке'},
