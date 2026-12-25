@@ -69,8 +69,19 @@ async function loadProducts(){
  try{const {data,error}=await sb.from('products').select('id,name,category,price,size,tag,img').order('id',{ascending:true});if(error)throw error;products=(data||[]).map(p=>({...p,price:Number(p.price)}));renderProducts();updateCart()}
  catch(err){el.innerHTML='<div class="status">Не удалось загрузить каталог: '+esc(err.message||err)+'. Проверь таблицу products и её публичное чтение в Supabase.</div>'}
 }
-function addToCart(id){const p=products.find(x=>Number(x.id)===Number(id));if(!p)return;let x=cart.find(x=>Number(x.id)===Number(id));if(x)x.qty++;else cart.push({id:p.id,qty:1,size:(p.size||'XS–XL').split('–')[0]});updateCart()}
-function updateCart(){
+function addToCart(id){
+ const p=products.find(x=>Number(x.id)===Number(id));
+ if(!p)return;
+ let x=cart.find(x=>Number(x.id)===Number(id));
+ if(x)x.qty++;
+ else cart.push({
+  id:p.id,
+  qty:1,
+  size:(p.size||'XS–XL').split('–')[0],
+  color:p.color||'Чёрный'
+ });
+ updateCart();
+}function updateCart(){
  document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
  let el=document.getElementById('cartItems'),bt=document.getElementById('cartBottom');
  if(!cart.length){el.innerHTML='<div class="empty">Корзина пока пуста.</div>';bt.innerHTML='';return}
