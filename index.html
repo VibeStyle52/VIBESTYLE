@@ -82,6 +82,7 @@ function addToCart(id){
  });
  updateCart();
 }function updateCart(){
+  localStorage.setItem('vibestyle_cart',JSON.stringify(cart));
  document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
  let el=document.getElementById('cartItems'),bt=document.getElementById('cartBottom');
  if(!cart.length){el.innerHTML='<div class="empty">Корзина пока пуста.</div>';bt.innerHTML='';return}
