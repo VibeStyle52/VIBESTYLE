@@ -173,6 +173,7 @@ function toggleAuthMode(){
 
   document.getElementById('authMessage').textContent='';
 }
+    
 async function checkProfileSession(){
   const {data,error}=await sb.auth.getSession();
   if(error)return;
