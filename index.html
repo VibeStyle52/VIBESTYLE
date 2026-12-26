@@ -163,9 +163,19 @@ if(!window.supabase) alert('Не загрузилась библиотека Sup
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 let isRegisterMode=false;
 
+let profileRefreshTimer=null;
+
 function openProfile(){
   document.getElementById('profileModal').classList.add('show');
   checkProfileSession();
+
+  if(profileRefreshTimer)clearInterval(profileRefreshTimer);
+
+  profileRefreshTimer=setInterval(()=>{
+    if(document.getElementById('profileModal').classList.contains('show')){
+      checkProfileSession();
+    }
+  },10000);
 }
 
 function closeProfile(){
