@@ -226,13 +226,27 @@ async function checkProfileSession(){
   };
 
   ordersBox.innerHTML='<h3>МОИ ЗАКАЗЫ</h3>'+orders.map(o=>`
-    <div class="admin-card" style="margin:12px 0">
-      <b>Заказ №${safe(o.id)}</b>
-      <p>Сумма: ${safe(o.total)} ₽</p>
-      <p>Статус: ${safe(statuses[o.status]||o.status)}</p>
-      <p>Дата: ${safe(new Date(o.created_at).toLocaleDateString('ru-RU'))}</p>
-    </div>
-  `).join('');
+  <div class="admin-card" style="margin:12px 0;padding:16px">
+    <b>Заказ №${safe(o.id)}</b>
+    <p>Сумма: ${safe(o.total)} ₽</p>
+    <p>Статус: ${safe(statuses[o.status]||o.status)}</p>
+    <p>Дата: ${safe(new Date(o.created_at).toLocaleDateString('ru-RU'))}</p>
+    <hr>
+    <b>ТОВАРЫ:</b>
+    ${
+      Array.isArray(o.items) && o.items.length
+      ? o.items.map(item=>`
+        <div style="padding:10px 0;border-bottom:1px solid #eee">
+          <b>${safe(item.name||item.title||item.product_name||('Товар №'+(item.id||'')))}</b>
+          <p>Размер: ${safe(item.size||'Не указан')}</p>
+          <p>Цвет: ${safe(item.color||'Не указан')}</p>
+          <p>Количество: ${safe(item.qty||item.quantity||1)} шт.</p>
+        </div>
+      `).join('')
+      : '<p>Информация о товарах отсутствует</p>'
+    }
+  </div>
+`).join('');
 }
 document.getElementById('authForm').addEventListener('submit',async function(e){
   e.preventDefault();
