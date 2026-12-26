@@ -246,7 +246,7 @@ ordersBox.innerHTML='<h3>МОИ ЗАКАЗЫ</h3>'+orders.map((o,i)=>`
       <br>
       Сумма заказа: ${safe(o.total)} ₽
 <br>
-Статус: ${safe(statuses[o.status]||o.status||'Не указан')}
+Статус: <span class="order-status status-${safe(o.status)}">${safe(statuses[o.status]||o.status||'Не указан')}</span>
       <br>
       ${safe(new Date(o.created_at).toLocaleDateString('ru-RU'))}
     </summary>
