@@ -36,7 +36,11 @@ footer{background:#171717;color:white;padding:40px 5vw;display:flex;justify-cont
 </head>
 <body>
 <div class="topline">ДОСТАВКА ПО ВСЕЙ РОССИИ · НОВАЯ КОЛЛЕКЦИЯ УЖЕ ЗДЕСЬ</div>
-<header><a class="logo" href="#">VIBESTYLE.</a><nav><a href="#catalog">КАТАЛОГ</a><a href="#about">О БРЕНДЕ</a><a href="#delivery">ДОСТАВКА</a></nav><div class="head-actions"><button class="iconbtn" onclick="openAdmin()">АДМИН</button><button class="iconbtn" onclick="openCart()">КОРЗИНА <span id="cartCount">0</span></button></div></header>
+<header><a class="logo" href="#">VIBESTYLE.</a><nav><a href="#catalog">КАТАЛОГ</a><a href="#about">О БРЕНДЕ</a><a href="#delivery">ДОСТАВКА</a></nav><div class="head-actions">
+  <button class="iconbtn" onclick="openProfile()">МОЙ ПРОФИЛЬ</button>
+  <button class="iconbtn" onclick="openAdmin()">АДМИН</button>
+  <button class="iconbtn" onclick="openCart()">КОРЗИНА <span id="cartCount">0</span></button>
+</div></header>
 <main>
 <section class="hero"><div class="hero-content"><div class="eyebrow">НОВАЯ КОЛЛЕКЦИЯ · 2026</div><h1>FIND<br>YOUR VIBE.</h1><p>Одежда, в которой комфортно быть собой. Выбирай настроение, собирай свой образ.</p><button class="primary light" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Смотреть каталог</button></div></section>
 <section class="section" id="catalog"><div class="section-head"><h2>Выбирай свой стиль</h2><span class="muted">VIBESTYLE COLLECTION</span></div><div class="filters"><button class="filter active" onclick="setFilter('Все',this)">ВСЁ</button><button class="filter" onclick="setFilter('Женщинам',this)">ЖЕНЩИНАМ</button><button class="filter" onclick="setFilter('Мужчинам',this)">МУЖЧИНАМ</button></div><div class="products" id="products"><div class="status">Загружаем каталог...</div></div></section>
