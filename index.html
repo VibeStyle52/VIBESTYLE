@@ -180,6 +180,11 @@ function openProfile(){
 
 function closeProfile(){
   document.getElementById('profileModal').classList.remove('show');
+
+  if(profileRefreshTimer){
+    clearInterval(profileRefreshTimer);
+    profileRefreshTimer=null;
+  }
 }
 
 function toggleAuthMode(){
