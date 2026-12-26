@@ -99,7 +99,91 @@ const SUPABASE_FUNCTION_URL='https://tlwediaktrkjrplrooui.supabase.co/functions/
 const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsd2VkaWFrdHJranJwbHJvb3VpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzQ5NzYsImV4cCI6MjExMzcxMDk3Nn0.P1Wt0HY9alIEjx8KKplVfKNltperATjpBCyhDSqIaM0';
 if(!window.supabase) alert('Не загрузилась библиотека Supabase. Проверь подключение к интернету и обнови страницу.');
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-let products=[],cart=JSON.parse(localStorage.getItem('vibestyle_cart')||'[]'),filterNow='Все';
+let isRegisterMode=false;
+
+function openProfile(){
+  document.getElementById('profileModal').classList.add('show');
+  checkProfileSession();
+}
+
+function closeProfile(){
+  document.getElementById('profileModal').classList.remove('show');
+}
+
+function toggleAuthMode(){
+  isRegisterMode=!isRegisterMode;
+
+  document.getElementById('authTitle').textContent=
+    isRegisterMode?'РЕГИСТРАЦИЯ':'ВХОД В АККАУНТ';
+
+  document.getElementById('authSubmit').textContent=
+    isRegisterMode?'Зарегистрироваться':'Войти';
+
+  document.getElementById('authToggle').textContent=
+    isRegisterMode?'Уже есть аккаунт? Войти':'Создать аккаунт';
+
+  document.getElementById('authMessage').textContent='';
+}
+
+async function checkProfileSession(){
+  const {data,error}=await sb.auth.getSession();
+  if(error)return;
+
+  const user=data.session?.user;
+
+  document.getElementById('authView').style.display=
+    user?'none':'block';
+
+  document.getElementById('accountView').style.display=
+    user?'block':'none';
+
+  if(user){
+    document.getElementById('accountEmail').textContent=user.email;
+  }
+}
+
+document.getElementById('authForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+
+  const email=this.querySelector('[name="email"]').value.trim();
+  const password=this.querySelector('[name="password"]').value;
+  const msg=document.getElementById('authMessage');
+  const btn=document.getElementById('authSubmit');
+
+  btn.disabled=true;
+  msg.textContent='Подождите...';
+
+  try{
+    const result=isRegisterMode
+      ?await sb.auth.signUp({email,password})
+      :await sb.auth.signInWithPassword({email,password});
+
+    if(result.error)throw result.error;
+
+    if(isRegisterMode && !result.data.session){
+      msg.textContent='Проверь почту и подтверди регистрацию.';
+    }else{
+      msg.textContent='Успешно!';
+      await checkProfileSession();
+    }
+  }catch(err){
+    msg.textContent='Ошибка: '+err.message;
+  }finally{
+    btn.disabled=false;
+  }
+});
+
+async function logoutUser(){
+  const {error}=await sb.auth.signOut();
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  await checkProfileSession();
+}
+    let products=[],cart=JSON.parse(localStorage.getItem('vibestyle_cart')||'[]'),filterNow='Все';
 const rub=n=>new Intl.NumberFormat('ru-RU').format(Number(n)||0)+' ₽';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderProducts(f=filterNow){
