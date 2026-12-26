@@ -172,6 +172,7 @@ function toggleAuthMode(){
     isRegisterMode?'Уже есть аккаунт? Войти':'Создать аккаунт';
 
   document.getElementById('authMessage').textContent='';
+}
 async function checkProfileSession(){
   const {data,error}=await sb.auth.getSession();
   if(error)return;
