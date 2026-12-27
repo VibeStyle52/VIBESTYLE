@@ -45,6 +45,15 @@
 .category-tile span{position:absolute;right:14px;top:12px;color:#f1e4d1;font-size:20px}
 .section-categories{margin-top:5px;margin-bottom:20px}
 @media(max-width:760px){.category-showcase{padding:24px 3% 8px}.category-head{display:block}.category-head p{margin-top:7px}.category-grid{grid-template-columns:repeat(2,1fr);gap:9px}.category-tile{height:125px;border-radius:12px}.category-tile strong{font-size:13px;left:11px;bottom:11px}.product-grid{gap:13px}.product-photo{aspect-ratio:.94}.product-info{padding:10px}.product-name{font-size:12px}.product-price{font-size:15px}.add-btn{padding:9px 10px}}
+
+/* final sizing adjustment: compact price labels, larger product cards */
+.product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.product-photo{aspect-ratio:1.18}
+.product-info{padding:14px 17px 15px}
+.product-price{font-size:16px;line-height:1.2}
+.product-name{font-size:15px}
+.add-btn{font-size:10px;padding:12px 16px}
+@media(max-width:760px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.product-photo{aspect-ratio:.96}.product-info{padding:10px}.product-price{font-size:14px}.product-name{font-size:12px}.add-btn{font-size:9px;padding:9px 10px}}
 </style></head><body>
 <header class="site-header"><a class="brand" href="#">VIBESTYLE</a><div class="head-sep"></div><nav class="nav"><a class="active" href="#"><span class="ico">⌂</span>Главная</a><a href="#products"><span class="ico">▦</span>Каталог</a><a href="#about"><span class="ico">ⓘ</span>О нас</a><a href="#products"><span class="ico">♧</span>Доставка</a><a href="#about"><span class="ico">✉</span>Контакты</a></nav><div class="head-actions"><button aria-label="Поиск" onclick="document.getElementById('products').scrollIntoView()">⌕</button><button aria-label="Профиль" onclick="alert('Демо-версия профиля')">♙</button><button aria-label="Корзина" onclick="toggleCart()">🛒<span class="count" id="count">2</span></button></div></header>
 <section class="hero"><div class="drop-label">NEW DROP&nbsp; / &nbsp;2026</div><div class="hero-copy"><div class="eyebrow">VIBESTYLE —<br>НАЙДИ СВОЙ СТИЛЬ</div><h1>VIBESTYLE</h1><div class="tagline">СТИЛЬ&nbsp; • &nbsp;КАЧЕСТВО&nbsp; • &nbsp;УВЕРЕННОСТЬ</div><button class="hero-cta" onclick="document.getElementById('products').scrollIntoView()">ПЕРЕЙТИ В КАТАЛОГ <span>→</span></button></div><div class="spark">✦</div><div class="slider-dots"><i></i><i></i><i></i></div>
