@@ -410,7 +410,7 @@
 .cart-tabs{display:flex;gap:9px;flex:0 0 auto;padding:17px 0}
 .cart-tab{border:1px solid #bba78e;background:#e8dac7;color:#62513e;border-radius:30px;padding:12px 20px;font-size:11px;font-weight:900;letter-spacing:1.2px}
 .cart-tab.active{background:#171411;color:#f5eadb;border-color:#171411}
-.cart-tab span{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:7px;border-radius:20px;background:#c7ae8d;color:#171411;font-size:10px}
+.cart-tab span{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:7px;border-radius:20px;background:#c7ae8d;color:#171411;font-size:10px}.cart-orders-view{overflow:auto;gap:14px}.vs-track-intro{display:flex;flex-direction:column;gap:7px;padding:17px 18px;background:#1a1713;color:#f5eadb;border-radius:14px;border:1px solid #9b805f}.vs-track-intro b{font-size:12px;letter-spacing:2px;color:#d0b28a}.vs-track-intro span{font-size:11px;line-height:1.6;color:#d8caba}.vs-track-form{display:grid;grid-template-columns:1fr 1fr auto;gap:9px}.vs-track-form input{min-width:0;padding:13px 14px;border:1px solid #c8b69e;border-radius:10px;background:#fffaf3;color:#211d18;font:inherit;font-size:12px}.vs-track-form button,.vs-order-actions button{border:0;border-radius:10px;background:#171411;color:#f4e8d8;padding:13px 16px;font-size:10px;font-weight:900;letter-spacing:1px}.vs-track-list{display:grid;gap:12px}.vs-track-empty{padding:30px 15px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:9px;color:#806c54}.vs-track-empty>span{font-size:35px;font-weight:1000;letter-spacing:-3px;color:#b59a76}.vs-track-empty b{font-size:11px;letter-spacing:1.5px}.vs-track-empty small{font-size:10px;line-height:1.5}.vs-order-card{background:#fffaf3;border:1px solid #cbb99f;border-radius:15px;padding:16px;color:#211d18}.vs-order-card-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e6d9c8;padding-bottom:12px}.vs-order-card-head div{display:flex;flex-direction:column;gap:5px}.vs-order-card-head small{font-size:8px;letter-spacing:2px;color:#8b765d}.vs-order-card-head b{font-size:15px;letter-spacing:1.5px}.vs-order-card-head button{border:0;background:#eee3d4;color:#211d18;border-radius:50%;width:30px;height:30px;font-size:20px}.vs-order-state{padding:14px 0;font-size:11px;color:#78664f}.vs-order-current{font-size:9px;letter-spacing:1.2px;margin-bottom:14px}.vs-order-current b{display:block;color:#171411;font-size:15px;letter-spacing:0;margin-top:5px}.vs-order-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.vs-order-steps>div{text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px}.vs-order-steps i{font-style:normal;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#e8dfd3;color:#88765f;font-size:11px}.vs-order-steps .done i{background:#1b1814;color:#e8d3b7}.vs-order-steps small{font-size:8px;line-height:1.3}.vs-order-steps .done small{color:#211d18;font-weight:800}.vs-order-total{margin-top:13px;padding-top:11px;border-top:1px solid #e6d9c8;display:flex;justify-content:space-between;font-size:10px}.vs-cancelled{color:#a34835}.vs-order-actions{display:flex;justify-content:flex-end}.vs-order-actions button{padding:10px 13px;font-size:9px}@media(max-width:700px){.vs-track-form{grid-template-columns:1fr}.cart-tabs{overflow-x:auto}.cart-tab{white-space:nowrap;padding:11px 14px}.vs-order-steps small{font-size:7px}}
 .cart-workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:22px;flex:1;min-height:0;overflow:auto;padding-bottom:15px}
 .cart-main{min-width:0;background:#f5ecdfb8;border:1px solid #cdbba3;border-radius:17px;padding:20px;display:flex;flex-direction:column;min-height:0}
 .cart-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
@@ -1406,9 +1406,9 @@ body.cart-open{overflow:hidden}
 
 <div class="cart-panel" id="cartPanel" aria-label="Корзина VIBESTYLE">
 <div class="cart-head" style="display:flex;align-items:center;justify-content:space-between;gap:14px"><div><div class="cart-kicker">YOUR STYLE / YOUR SELECTION</div><div class="cart-logo">VIBESTYLE</div><div class="cart-sub">СТИЛЬ • КАЧЕСТВО • УВЕРЕННОСТЬ</div></div><div style="display:flex;align-items:center;gap:15px"><div class="cart-edition">PERSONAL<br>SHOPPING SPACE</div><button class="cart-close" onclick="closeCart()" aria-label="Закрыть корзину">×</button></div></div>
-<div class="cart-tabs" role="tablist"><button class="cart-tab active" id="cartTabBasket" onclick="setCartTab('basket')">КОРЗИНА <span id="cartTabCount">0</span></button><button class="cart-tab" id="cartTabFavorites" onclick="setCartTab('favorites')">ИЗБРАННОЕ <span id="cartTabFavCount">0</span></button></div>
+<div class="cart-tabs" role="tablist"><button class="cart-tab active" id="cartTabBasket" onclick="setCartTab('basket')">КОРЗИНА <span id="cartTabCount">0</span></button><button class="cart-tab" id="cartTabFavorites" onclick="setCartTab('favorites')">ИЗБРАННОЕ <span id="cartTabFavCount">0</span></button><button class="cart-tab" id="cartTabOrders" onclick="setCartTab('orders')">МОИ ЗАКАЗЫ <span id="cartTabOrderCount">0</span></button></div>
 <div class="cart-workspace"><section class="cart-main" id="cartBasketView"><div class="cart-section-title"><div><span>ТВОИ ВЕЩИ</span><small>ПРОВЕРЬ РАЗМЕР И ЦВЕТ ПЕРЕД ЗАКАЗОМ</small></div><button class="clear-cart" onclick="clearCart()">ОЧИСТИТЬ КОРЗИНУ</button></div><div class="cart-items" id="cartItems"></div><div class="cart-tools" id="cartTools" style="display:none"><button type="button" onclick="copyCartContents()">СКОПИРОВАТЬ СОСТАВ</button><button type="button" onclick="moveAllCartToFavorites()">♡ СОХРАНИТЬ ВСЁ В ИЗБРАННОЕ</button></div></section>
-<section class="cart-main cart-favorites-view" id="cartFavoritesView" style="display:none"><div class="cart-section-title"><div><span>СОХРАНЁННЫЕ ВЕЩИ</span><small>ТВОЯ ЛИЧНАЯ ПОДБОРКА VIBESTYLE</small></div></div><div class="cart-favorites-grid" id="cartFavoritesGrid"></div></section></div>
+<section class="cart-main cart-favorites-view" id="cartFavoritesView" style="display:none"><div class="cart-section-title"><div><span>СОХРАНЁННЫЕ ВЕЩИ</span><small>ТВОЯ ЛИЧНАЯ ПОДБОРКА VIBESTYLE</small></div></div><div class="cart-favorites-grid" id="cartFavoritesGrid"></div></section><section class="cart-main cart-orders-view" id="cartOrdersView" style="display:none"><div class="cart-section-title"><div><span>МОИ ЗАКАЗЫ</span><small>VIBESTYLE ORDER TRACKING / 2026</small></div></div><div class="vs-track-intro"><b>ТВОЙ ЗАКАЗ. ТВОЙ КОД.</b><span>Добавь код заказа и телефон, чтобы видеть его путь. Все заказы останутся здесь отдельными карточками.</span></div><div class="vs-track-form"><input id="trackOrderId" placeholder="Например, VS-26-12345" autocomplete="off"><input id="trackPhone" placeholder="Телефон при оформлении" type="tel" autocomplete="tel"><button type="button" onclick="trackMyOrder()">ДОБАВИТЬ ЗАКАЗ ↗</button></div><div id="trackResult" class="vs-track-list"></div></section></div>
 <div class="cart-bottom" id="cartBottom"></div><div class="cart-ribbon">VIBESTYLE • СТИЛЬ • КАЧЕСТВО • УВЕРЕННОСТЬ</div></div>
 <div class="product-detail-modal" id="productDetailModal" onclick="if(event.target===this)closeProductDetails()"><div class="product-detail-box"><button class="product-detail-close" onclick="closeProductDetails()" aria-label="Закрыть">×</button><div id="productDetailContent"></div></div></div><div class="size-guide-layer" id="sizeGuideLayer" onclick="if(event.target===this)closeSizeGuide()"><div class="size-guide-card"><div class="size-guide-head"><h3>VIBESTYLE / ТАБЛИЦА РАЗМЕРОВ</h3><button class="size-guide-close" onclick="closeSizeGuide()" aria-label="Закрыть">×</button></div><p>Ориентировочные параметры тела в сантиметрах. У разных моделей посадка может отличаться — если сомневаешься между размерами, выбирай более свободный вариант.</p><table class="size-guide-table"><thead><tr><th>РАЗМЕР</th><th>ГРУДЬ</th><th>ТАЛИЯ</th><th>БЁДРА</th></tr></thead><tbody><tr><td>XS</td><td>80–84</td><td>60–64</td><td>86–90</td></tr><tr><td>S</td><td>84–88</td><td>64–68</td><td>90–94</td></tr><tr><td>M</td><td>88–94</td><td>68–74</td><td>94–100</td></tr><tr><td>L</td><td>94–100</td><td>74–80</td><td>100–106</td></tr><tr><td>XL</td><td>100–108</td><td>80–88</td><td>106–114</td></tr><tr><td>XXL</td><td>108–116</td><td>88–96</td><td>114–122</td></tr></tbody></table><div class="size-guide-tip">Как измерить: грудь — по самой широкой части, талию — по естественной линии талии, бёдра — по самой широкой части. Это универсальная ориентировочная таблица, не подтверждённая производителем конкретной вещи.</div></div></div>
 <div class="modal" id="adminModal"><div class="modal-box admin-shell"><div class="admin-brandbar"><div><span>VIBESTYLE / PRIVATE CONTROL</span><h2>ПАНЕЛЬ УПРАВЛЕНИЯ</h2><small>МАГАЗИН · ЗАКАЗЫ · КАТАЛОГ</small></div><button class="close" onclick="closeAdmin()">×</button></div><div class="admin-hint"><b>ЗАКРЫТЫЙ ДОСТУП</b><span> Управление магазином доступно только подтверждённому администратору.</span></div><div class="admin-tabs"><button class="admin-tab active" id="tabOverview" onclick="showAdminTab('overview')">ОБЗОР</button><button class="admin-tab" id="tabOrders" onclick="showAdminTab('orders')">ЗАКАЗЫ</button><button class="admin-tab" id="tabProducts" onclick="showAdminTab('products')">ТОВАРЫ</button><button class="admin-tab" id="tabInventory" onclick="showAdminTab('inventory')">СКЛАД</button><button class="admin-tab" id="tabPromos" onclick="showAdminTab('promos')">СКИДКИ</button><button class="admin-tab" id="tabCustomers" onclick="showAdminTab('customers')">КЛИЕНТЫ</button><button class="admin-tab" id="tabSettings" onclick="showAdminTab('settings')">ВИТРИНА</button></div>
@@ -1779,13 +1779,9 @@ function addToCart(id,size,color){
 }
 
 function setCartTab(tab){
- const basket=tab==='basket';
- document.getElementById('cartBasketView').style.display=basket?'flex':'none';
- document.getElementById('cartFavoritesView').style.display=basket?'none':'block';
- document.getElementById('cartTabBasket').classList.toggle('active',basket);
- document.getElementById('cartTabFavorites').classList.toggle('active',!basket);
- document.getElementById('cartBottom').style.display=basket?'grid':'none';
- if(!basket)renderCartFavorites();
+ const basket=tab==='basket',fav=tab==='favorites',orders=tab==='orders';
+ document.getElementById('cartBasketView').style.display=basket?'flex':'none';document.getElementById('cartFavoritesView').style.display=fav?'block':'none';document.getElementById('cartOrdersView').style.display=orders?'flex':'none';
+ document.getElementById('cartTabBasket').classList.toggle('active',basket);document.getElementById('cartTabFavorites').classList.toggle('active',fav);document.getElementById('cartTabOrders').classList.toggle('active',orders);document.getElementById('cartBottom').style.display=basket?'grid':'none';if(fav)renderCartFavorites();if(orders)renderTrackedOrders();
 }
 function renderCartFavorites(){
  const grid=document.getElementById('cartFavoritesGrid');if(!grid)return;
@@ -1874,7 +1870,7 @@ document.getElementById('checkoutForm').addEventListener('submit',async e=>{
   let j={};try{j=await r.json()}catch(_){}
   if(!r.ok||j.success===false)throw Error(j.message||j.error||'Ошибка сервера '+r.status);
   document.getElementById('checkoutContent').style.display='none';
-  document.getElementById('checkoutSuccessText').textContent='Заказ №'+(j.order_id||j.id||'не указан')+' успешно оформлен. Мы свяжемся с тобой для подтверждения.';
+  const newOrderId=j.order_id||j.id||'';const vibeCode=newOrderId?makeVibeOrderCode(newOrderId):'уточни у поддержки';if(newOrderId){const tracked=readTrackedOrders();tracked.unshift({id:String(newOrderId),code:vibeCode,phone:d.phone});saveTrackedOrders(tracked)}document.getElementById('checkoutSuccessText').innerHTML='Заказ успешно оформлен.<br><span style="display:block;margin:14px 0 6px;font-size:10px;letter-spacing:2px;color:#a98c68">ТВОЙ ФИРМЕННЫЙ КОД</span><b style="display:block;font-size:22px;letter-spacing:2px;color:#c5a77e">'+esc(vibeCode)+'</b><small style="display:block;margin-top:10px">Сохрани код. Заказ уже добавлен в раздел «МОИ ЗАКАЗЫ» в корзине.</small> Мы свяжемся с тобой для подтверждения.';
   document.getElementById('checkoutSuccess').classList.add('show');cart=[];updateCart();
  }catch(err){alert('Не удалось отправить заказ: '+(err.message||err))}
  finally{b.disabled=false;b.textContent='ПОДТВЕРДИТЬ ЗАКАЗ →'}
@@ -2011,100 +2007,15 @@ async function loadPublicStoreSettings(){try{const {data}=await sb.from('store_s
 loadPublicStoreSettings();
 loadProducts();
 </script>
-<section id="trackOrder" style="padding:30px 15px;text-align:center;background:#111;color:white">
-  <h2>ОТСЛЕДИТЬ ЗАКАЗ</h2>
-  <input id="trackOrderId" placeholder="Номер заказа" style="padding:12px;width:90%;max-width:350px;margin:8px">
-  <input id="trackPhone" placeholder="Номер телефона" type="tel" style="padding:12px;width:90%;max-width:350px;margin:8px">
-  <button onclick="trackMyOrder()" style="padding:13px 25px;margin:10px;background:white;color:black;border:0">
-    НАЙТИ ЗАКАЗ
-  </button>
-  <div id="trackResult" style="margin-top:15px"></div>
-</section>
-
 <script>
-async function trackMyOrder(){
-  const id=document.getElementById('trackOrderId').value.trim();
-  const phone=document.getElementById('trackPhone').value.trim();
-  const result=document.getElementById('trackResult');
-
-  if(!id||!phone){
-    result.textContent='Введите номер заказа и телефон';
-    return;
-  }
-
-  result.textContent='Ищем заказ...';
-
-  try{
-    const response=await fetch('https://vibestyle-api-proxy.onrender.com/supabase/functions/v1/Track-order',{      method:'POST',
-      headers:{
-        'Content-Type':'application/json',
-        'apikey':SUPABASE_ANON_KEY,
-        'Authorization':'Bearer '+SUPABASE_ANON_KEY
-      },
-      body:JSON.stringify({order_id:id,phone:phone})
-    });
-
-    const data=await response.json();
-
-    if(!response.ok||!data.success){
-      result.textContent=data.message||'Заказ не найден';
-      return;
-    }
-
-    const statuses={
-      new:'Новый',
-      processing:'В обработке',
-      shipped:'Отправлен',
-      completed:'Выполнен',
-      cancelled:'Отменён'
-    };
-
-    const steps = [
-  ['new', 'Заказ принят'],
-  ['processing', 'Собирается'],
-  ['shipped', 'Отправлен'],
-  ['completed', 'Доставлен']
-];
-
-if(data.status === 'cancelled'){
-  result.innerHTML = '<b>Заказ отменён</b><br>Сумма: '+data.total+' ₽';
-} else {
-  const current = steps.findIndex(step => step[0] === data.status);
-
-  
-result.innerHTML = `
-  <div style="background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:20px;margin-top:15px;color:#111;">
-    <div style="font-size:20px;font-weight:700;margin-bottom:8px;">
-      ✓ Заказ найден!
-    </div>
-    <div style="font-size:15px;color:#666;margin-bottom:25px;">
-      Статус: <b style="color:#111;">${steps[current][1]}</b>
-    </div>
-    <div style="display:flex;align-items:flex-start;width:100%;">
-      ${steps.map((step,i) => `
-        <div style="flex:1;min-width:0;text-align:center;">
-          <div style="display:flex;align-items:center;">
-            <div style="width:28px;height:28px;flex-shrink:0;border-radius:50%;background:${i<=current?'#111':'#e5e5e5'};color:white;display:flex;align-items:center;justify-content:center;margin:auto;font-size:14px;">
-              ${i<=current?'✓':i+1}
-            </div>
-            ${i<3?`<div style="height:3px;flex:1;background:${i<current?'#111':'#e5e5e5'};"></div>`:''}
-          </div>
-          <div style="font-size:11px;margin-top:10px;color:${i<=current?'#111':'#888'};font-weight:${i===current?'700':'400'};">
-            ${step[1]}
-          </div>
-        </div>
-      `).join('')}
-    </div>
-    <div style="border-top:1px solid #eee;margin-top:20px;padding-top:15px;font-size:17px;">
-      Сумма: <b>${data.total} ₽</b>
-    </div>
-  </div>
-`;
-}
-  }catch(error){
-    result.textContent='Ошибка связи: '+error.message;
-  }
-}
+const VS_TRACK_KEY='vibestyleTrackedOrders';
+function makeVibeOrderCode(id){return 'VS-26-'+String(id).trim().toUpperCase()}
+function readTrackedOrders(){try{return JSON.parse(localStorage.getItem(VS_TRACK_KEY)||'[]')}catch(e){return []}}
+function saveTrackedOrders(items){try{localStorage.setItem(VS_TRACK_KEY,JSON.stringify(items))}catch(e){}}
+function renderTrackedOrders(){const box=document.getElementById('trackResult');if(!box)return;const items=readTrackedOrders();const count=document.getElementById('cartTabOrderCount');if(count)count.textContent=items.length;if(!items.length){box.innerHTML='<div class="vs-track-empty"><span>VS</span><b>ЗДЕСЬ БУДУТ ТВОИ ЗАКАЗЫ</b><small>Введи фирменный код заказа выше — и он появится отдельной карточкой.</small></div>';return}box.innerHTML=items.map((o,i)=>'<article class="vs-order-card"><div class="vs-order-card-head"><div><small>VIBESTYLE / ORDER CODE</small><b>'+esc(o.code)+'</b></div><button type="button" onclick="removeTrackedOrder('+i+')">×</button></div><div class="vs-order-state" id="vsOrderState'+i+'">Нажми «Обновить статус», чтобы проверить заказ.</div><div class="vs-order-actions"><button type="button" onclick="refreshTrackedOrder('+i+')">ОБНОВИТЬ СТАТУС ↻</button></div></article>').join('')}
+function removeTrackedOrder(i){const a=readTrackedOrders();a.splice(i,1);saveTrackedOrders(a);renderTrackedOrders()}
+async function refreshTrackedOrder(i){const a=readTrackedOrders(),o=a[i],box=document.getElementById('vsOrderState'+i);if(!o||!box)return;box.textContent='Проверяем статус заказа…';try{const r=await fetch('https://vibestyle-api-proxy.onrender.com/supabase/functions/v1/Track-order',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY},body:JSON.stringify({order_id:o.id,phone:o.phone})});const d=await r.json();if(!r.ok||!d.success)throw Error(d.message||'Заказ не найден');const steps=[['new','Заказ принят'],['processing','Собирается'],['shipped','Отправлен'],['completed','Доставлен']];if(d.status==='cancelled'){box.innerHTML='<b class="vs-cancelled">ЗАКАЗ ОТМЕНЁН</b><div class="vs-order-total">Сумма: '+esc(d.total)+' ₽</div>';return}const n=Math.max(0,steps.findIndex(x=>x[0]===d.status));box.innerHTML='<div class="vs-order-current">ТЕКУЩИЙ СТАТУС: <b>'+steps[n][1]+'</b></div><div class="vs-order-steps">'+steps.map((x,j)=>'<div class="'+(j<=n?'done':'')+'"><i>'+(j<=n?'✓':j+1)+'</i><small>'+x[1]+'</small></div>').join('')+'</div><div class="vs-order-total">СУММА ЗАКАЗА <b>'+esc(d.total)+' ₽</b></div>'}catch(e){box.textContent=e.message||'Не удалось проверить заказ.'}}
+async function trackMyOrder(){const f=document.getElementById('trackOrderId'),p=document.getElementById('trackPhone'),raw=f.value.trim().toUpperCase(),phone=p.value.trim();if(!raw||!phone){alert('Введи фирменный код заказа и телефон.');return}const m=raw.match(/^(?:VS-?26-)?(.+)$/),id=(m?m[1]:raw).trim(),a=readTrackedOrders();if(a.some(x=>String(x.id)===id&&x.phone===phone)){alert('Этот заказ уже добавлен.');return}a.unshift({id,code:makeVibeOrderCode(id),phone});saveTrackedOrders(a);f.value='';p.value='';renderTrackedOrders();await refreshTrackedOrder(0)}
 </script>
 
 
