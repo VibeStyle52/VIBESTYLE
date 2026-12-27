@@ -1423,15 +1423,15 @@ function openProductDetails(id){
  if(!sizes.includes(activeDetailSize))activeDetailSize=sizes[0];
  const reviews=getProductReviews(id),avg=reviews.length?reviews.reduce((sum,r)=>sum+Number(r.rating||0),0)/reviews.length:0;
  const content=document.getElementById('productDetailContent');
- const sizeButtons=sizes.map(size=>'<button type="button" class="detail-size-btn '+(activeDetailSize===size?'active':'')+'" data-size="'+esc(size)+'" onclick="selectDetailSize(\\''+esc(size)+'\\')">'+esc(size)+'</button>').join('');
- const colorButtons=detailColors.map(c=>'<button type="button" class="detail-color-option '+(activeDetailColor===c.name?'active':'')+'" data-color="'+esc(c.name)+'" onclick="selectDetailColor(\\''+esc(c.name)+'\\')"><span class="detail-color-dot" style="background:'+c.hex+'"></span>'+esc(c.name)+'</button>').join('');
+ const sizeButtons=sizes.map(size=>'<button type="button" class="detail-size-btn '+(activeDetailSize===size?'active':'')+'" data-size="'+esc(size)+'" onclick="selectDetailSize(\''+esc(size)+'\')">'+esc(size)+'</button>').join('');
+ const colorButtons=detailColors.map(c=>'<button type="button" class="detail-color-option '+(activeDetailColor===c.name?'active':'')+'" data-color="'+esc(c.name)+'" onclick="selectDetailColor(\''+esc(c.name)+'\')"><span class="detail-color-dot" style="background:'+c.hex+'"></span>'+esc(c.name)+'</button>').join('');
  const ratingText=reviews.length?avg.toFixed(1).replace('.',',')+' / 5':'ПОКА НЕТ ОЦЕНОК';
  content.innerHTML='<div class="vibe-detail-shell">'+
  '<div class="vibe-detail-topline"><span>VIBESTYLE <i>/</i> PRODUCT DETAILS</span><span>NEW SELECTION <b>✦</b></span></div>'+
  '<div class="vibe-detail-main">'+
  '<div class="vibe-detail-gallery"><div class="vibe-detail-photo-wrap"><img class="product-detail-image" src="'+esc(p.img||'')+'" alt="'+esc(p.name)+'"><span class="vibe-photo-tag">'+esc(p.tag||'VIBESTYLE SELECT')+'</span><span class="vibe-photo-index">01 <i>/</i> 01</span><span class="vibe-photo-mark">V.</span></div><div class="vibe-photo-caption"><b>VIBESTYLE / STREET CULTURE</b><span>EST. 2026</span></div></div>'+
  '<div class="vibe-detail-info"><div class="product-detail-kicker">'+esc(p.category||'VIBESTYLE')+' <i>/</i> THE COLLECTION</div><h2 class="product-detail-name">'+esc(p.name)+'</h2>'+
- '<div class="vibe-detail-rating"><span class="detail-stars">'+reviewStars(avg)+'</span><b>'+ratingText+'</b><a href="#detailReviews" onclick="document.getElementById(\\'detailReviews\\').scrollIntoView({behavior:\\'smooth\\'});return false">('+reviews.length+' отзывов)</a></div>'+
+ '<div class="vibe-detail-rating"><span class="detail-stars">'+reviewStars(avg)+'</span><b>'+ratingText+'</b><a href="#detailReviews" onclick="document.getElementById(\'detailReviews\').scrollIntoView({behavior:\'smooth\'});return false">('+reviews.length+' отзывов)</a></div>'+
  '<div class="vibe-detail-price-row"><div class="product-detail-price">'+rub(p.price)+'</div><span>VIBE<br>SELECTION</span></div>'+
  '<p class="product-detail-desc">Выбери размер и цвет — мы подготовим выбранную вещь к заказу. Все детали заказа можно будет проверить в корзине.</p>'+
  '<div class="vibe-detail-rule"></div>'+
