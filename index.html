@@ -113,6 +113,52 @@ footer{background:#171717;color:white;padding:40px 5vw;display:flex;justify-cont
 .cart-clear:hover{color:#171717}
 @media(max-width:420px){.cart-summary{padding:19px;border-radius:15px}.cart-summary-total strong{font-size:23px}}
 
+
+/* VIBESTYLE premium cart drawer */
+.drawer{width:min(820px,100%);padding:30px 42px 22px;background:linear-gradient(145deg,#fbf6ee 0%,#f0e7dc 100%);box-shadow:-18px 0 55px #0003;border-radius:34px 0 0 34px;color:#111}
+.cart-brand-head{position:relative;text-align:center;padding:22px 0 30px;border-bottom:1px solid #cfc4b7}
+.cart-brand-name{font-size:clamp(34px,5vw,54px);font-weight:950;letter-spacing:-2px}
+.cart-brand-sub{font-size:14px;letter-spacing:5px;margin-top:3px}
+.cart-close{position:absolute;right:0;top:8px;font-size:38px;line-height:1;color:#111}
+.cart-items-heading{display:flex;align-items:center;gap:14px;padding:24px 4px 18px;font-size:clamp(15px,2.4vw,23px)}
+.cart-bag-icon{font-size:25px}
+#cartItems{border-bottom:1px solid #cfc4b7}
+.cart-row{grid-template-columns:150px minmax(0,1fr) auto;gap:22px;padding:22px 0;border-bottom:0;font-size:14px;align-items:center}
+.cart-product-image{width:150px!important;height:170px!important;object-fit:cover;border-radius:18px;background:#d9d0c6}
+.cart-product-info{min-width:0}
+.cart-product-name{font-size:clamp(16px,2vw,22px);display:block;margin-bottom:12px}
+.cart-options{display:flex;gap:12px;flex-wrap:wrap}
+.cart-options label{display:flex;align-items:center;gap:7px;color:#777;font-size:12px}
+.cart-options select{border:0;background:#e4d9cd;border-radius:18px;padding:8px 10px;color:#171717}
+.cart-product-controls{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:16px}
+.cart-row .qty{gap:0;margin:0;background:#e4d9cd;border-radius:28px;overflow:hidden}
+.cart-row .qty button{border:0;background:transparent;width:38px;height:38px;font-size:22px}
+.cart-row .qty strong{min-width:28px;text-align:center;font-size:16px}
+.cart-remove{border:0;background:transparent;color:#777;font-size:11px;text-decoration:underline}
+.cart-product-price{font-size:clamp(16px,2vw,22px);white-space:nowrap;align-self:center}
+.cart-summary{margin-top:0;padding:24px 0 0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.cart-summary-total{padding:10px 0 22px}
+.cart-summary-total span{font-size:15px;letter-spacing:0;color:#171717}
+.cart-summary-total strong{font-size:clamp(30px,5vw,48px);letter-spacing:-1px}
+.cart-summary-checkout{min-height:68px;border-radius:38px;font-size:15px;letter-spacing:1px;box-shadow:0 12px 24px #17171720}
+.cart-clear{font-size:14px;color:#171717;padding:18px 8px 4px;text-decoration:none}
+.cart-brand-footer{text-align:center;border-top:1px solid #cfc4b7;margin-top:22px;padding-top:18px;font-size:11px;letter-spacing:4px}
+.cart-empty{padding:55px 10px}
+@media(max-width:600px){
+ .drawer{padding:20px 18px 18px;border-radius:0;width:100%}
+ .cart-brand-head{padding:18px 0 23px}
+ .cart-row{grid-template-columns:92px minmax(0,1fr);gap:13px;padding:17px 0}
+ .cart-product-image{width:92px!important;height:116px!important;border-radius:12px}
+ .cart-product-price{grid-column:2;justify-self:start;margin-top:-3px}
+ .cart-product-name{font-size:16px}
+ .cart-product-controls{gap:10px;margin-top:12px}
+ .cart-options{gap:7px}
+ .cart-options label{font-size:11px}
+ .cart-options select{padding:7px}
+ .cart-brand-footer{font-size:9px;letter-spacing:2px}
+ .cart-summary-checkout{min-height:58px;font-size:12px}
+}
+
 </style>
 </head>
 <body>
@@ -129,7 +175,7 @@ footer{background:#171717;color:white;padding:40px 5vw;display:flex;justify-cont
 <section class="section" id="delivery"><h2>Доставка и заказы</h2><p class="muted">Оформляй заказ прямо на сайте. Доставку и оплату продавец согласует с покупателем отдельно.</p></section>
 </main>
 <footer><div><a class="logo" href="#">VIBESTYLE.</a><p>ТВОЙ СТИЛЬ. ТВОИ ПРАВИЛА.<br>© 2026 VIBESTYLE</p></div><div class="footer-links"><a href="#catalog">Каталог</a><a href="#delivery">Доставка</a></div></footer>
-<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="drawer"><div class="modal-head"><h2>ТВОЯ КОРЗИНА</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div id="cartBottom"></div></div></div>
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="drawer"><div class="cart-brand-head"><div class="cart-brand-name">VIBESTYLE</div><div class="cart-brand-sub">YOUR ORDER</div><button class="close cart-close" onclick="closeCart()" aria-label="Закрыть корзину">×</button></div><div class="cart-items-heading"><span class="cart-bag-icon">▣</span><strong>В КОРЗИНЕ: <span id="cartItemCount">0</span> ТОВАРОВ</strong></div><div id="cartItems"></div><div id="cartBottom"></div><div class="cart-brand-footer">СТИЛЬ&nbsp; • &nbsp;КАЧЕСТВО&nbsp; • &nbsp;УВЕРЕННОСТЬ</div></div></div>
 <div class="modal" id="adminModal"><div class="modal-box"><div class="modal-head"><h2>VIBESTYLE / АДМИН</h2><button class="close" onclick="closeAdmin()">×</button></div><div class="admin-hint">Каталог и заказы загружаются из общей базы Supabase. Доступ к управлению товарами и заказам — только для администраторов.</div><div class="admin-tabs"><button class="admin-tab active" id="tabProducts" onclick="showAdminTab('products')">ТОВАРЫ</button><button class="admin-tab" id="tabOrders" onclick="showAdminTab('orders')">ЗАКАЗЫ</button></div>
 <div id="adminProducts"><div class="admin-card"><h3 id="productFormTitle">Добавить товар</h3><form id="adminProductForm"><input type="hidden" name="id"><div class="admin-grid"><div class="field"><label>НАЗВАНИЕ *</label><input name="name" required></div><div class="field"><label>ЦЕНА, ₽ *</label><input name="price" type="number" min="1" required></div><div class="field"><label>КАТЕГОРИЯ</label><select name="category"><option>Женщинам</option><option>Мужчинам</option></select></div><div class="field"><label>РАЗМЕРЫ</label><input name="size" value="XS–XL"></div></div><div class="field"><label>ССЫЛКА НА ФОТО</label><input name="img" type="url"></div><div class="field"><label>МЕТКА</label><input name="tag"></div><button class="primary" type="submit">Сохранить товар</button> <button class="smallbtn" type="button" onclick="resetProductForm()">Очистить</button></form></div><div class="admin-card"><h3>Товары в каталоге</h3><div id="adminProductList"></div></div></div>
 <div id="adminOrders" style="display:none"><div class="admin-card"><h3>Поступившие заявки</h3><button class="smallbtn" onclick="renderAdminOrders()">Обновить</button><div id="adminOrderList"></div></div></div></div></div>
@@ -371,22 +417,32 @@ function addToCart(id){
  });
  updateCart();
 }function updateCart(){
-  localStorage.setItem('vibestyle_cart',JSON.stringify(cart));
- document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
+ localStorage.setItem('vibestyle_cart',JSON.stringify(cart));
+ const itemCountNow=cart.reduce((sum,item)=>sum+item.qty,0);
+ document.getElementById('cartCount').textContent=itemCountNow;
+ const countLabel=document.getElementById('cartItemCount');
+ if(countLabel)countLabel.textContent=itemCountNow;
  let el=document.getElementById('cartItems'),bt=document.getElementById('cartBottom');
- if(!cart.length){el.innerHTML='<div class="empty">Корзина пока пуста.</div>';bt.innerHTML='';return}
+ if(!cart.length){el.innerHTML='<div class="empty cart-empty">Корзина пока пуста.</div>';bt.innerHTML='';return}
  cart=cart.filter(x=>products.some(p=>Number(p.id)===Number(x.id)));
- if(!cart.length){el.innerHTML='<div class="empty">Товары корзины больше недоступны.</div>';bt.innerHTML='';return}
- el.innerHTML=cart.map(x=>{let p=products.find(y=>Number(y.id)===Number(x.id));return `<div class="cart-row"><img src="${esc(p.img)}"><div><b>${esc(p.name)}</b><p class="muted">${rub(p.price)} · Размер ${esc(x.size)}</p><div class="qty"><button onclick="changeQty(${Number(p.id)},-1)">−</button>${x.qty}<button onclick="changeQty(${Number(p.id)},1)">+</button></div><select onchange="changeSize(${Number(p.id)},this.value)">${['XS','S','M','L','XL','XXL'].map(s=>`<option ${x.size===s?'selected':''}>${s}</option>`).join('')}</select><p class="muted" style="margin-top:8px;">Цвет</p><select onchange="changeColor(${Number(p.id)},this.value)">${['Чёрный','Белый','Серый','Бежевый'].map(c=>`<option ${x.color===c?'selected':''}>${c}</option>`).join('')}</select><button onclick="removeCartItem(${Number(p.id)})" style="margin-top:8px;background:none;border:1px solid #ccc;padding:7px 12px;border-radius:6px;cursor:pointer;">Удалить товар</button></div><b>${rub(p.price*x.qty)}</b></div>`}).join('');
- let total=cart.reduce((s,x)=>s+Number(products.find(p=>Number(p.id)===Number(x.id)).price)*x.qty,0);
+ if(!cart.length){el.innerHTML='<div class="empty cart-empty">Товары корзины больше недоступны.</div>';bt.innerHTML='';return}
+ el.innerHTML=cart.map(x=>{let p=products.find(y=>Number(y.id)===Number(x.id));return `<div class="cart-row">
+   <img class="cart-product-image" src="${esc(p.img)}" alt="${esc(p.name)}">
+   <div class="cart-product-info">
+    <b class="cart-product-name">${esc(p.name)}</b>
+    <div class="cart-options"><label>Размер <select aria-label="Размер" onchange="changeSize(${Number(p.id)},this.value)">${['XS','S','M','L','XL','XXL'].map(s=>`<option ${x.size===s?'selected':''}>${s}</option>`).join('')}</select></label>
+    <label>Цвет <select aria-label="Цвет" onchange="changeColor(${Number(p.id)},this.value)">${['Чёрный','Белый','Серый','Бежевый'].map(c=>`<option ${x.color===c?'selected':''}>${c}</option>`).join('')}</select></label></div>
+    <div class="cart-product-controls"><div class="qty"><button aria-label="Уменьшить количество" onclick="changeQty(${Number(p.id)},-1)">−</button><strong>${x.qty}</strong><button aria-label="Увеличить количество" onclick="changeQty(${Number(p.id)},1)">+</button></div><button class="cart-remove" onclick="removeCartItem(${Number(p.id)})">Удалить</button></div>
+   </div>
+   <strong class="cart-product-price">${rub(p.price*x.qty)}</strong>
+  </div>`}).join('');
+ let total=cart.reduce((sum,x)=>sum+Number(products.find(p=>Number(p.id)===Number(x.id)).price)*x.qty,0);
  const itemCount=cart.reduce((sum,item)=>sum+item.qty,0);
+ if(countLabel)countLabel.textContent=itemCount;
  bt.innerHTML=`<div class="cart-summary">
-   <div class="cart-summary-kicker">VIBESTYLE / YOUR ORDER</div>
-   <div class="cart-summary-title">ВАШ ЗАКАЗ</div>
-   <div class="cart-summary-line"><span>Количество товаров</span><b>${itemCount} шт.</b></div>
    <div class="cart-summary-total"><span>ИТОГО К ОПЛАТЕ</span><strong>${rub(total)}</strong></div>
    <button class="primary checkout cart-summary-checkout" onclick="openCheckout()">ОФОРМИТЬ ЗАКАЗ&nbsp; →</button>
-   <button class="cart-clear" onclick="clearCart()">Очистить корзину</button>
+   <button class="cart-clear" onclick="clearCart()">♧ &nbsp; Очистить корзину</button>
  </div>`;}
 function changeQty(id,d){let x=cart.find(x=>Number(x.id)===Number(id));if(!x)return;x.qty+=d;if(x.qty<1)cart=cart.filter(y=>Number(y.id)!==Number(id));updateCart()}
  function removeCartItem(id){
