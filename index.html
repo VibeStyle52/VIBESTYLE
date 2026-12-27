@@ -179,5 +179,6 @@ function selectDetailSize(el,size){activeSize=size;document.querySelectorAll('.s
 function closeProduct(){document.getElementById('productModal').classList.remove('open');document.body.style.overflow=''}
 function favoriteDetail(el){el.textContent=el.textContent==='♡'?'♥':'♡';el.style.color=el.textContent==='♥'?'#9b3429':'#080808'}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProduct()});
-\nrender();if(innerWidth>760)document.getElementById('cartPanel').style.display='block';
+
+render();if(innerWidth>760)document.getElementById('cartPanel').style.display='block';
 </script></body></html>
