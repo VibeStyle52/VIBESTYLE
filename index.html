@@ -203,6 +203,47 @@
  .swatch{flex-basis:11px;width:11px!important;height:11px!important;min-width:11px}
 }
 
+
+/* richer VIBESTYLE header atmosphere */
+.site-header{
+ background:
+  radial-gradient(ellipse at 12% 115%,#9a795033 0%,transparent 34%),
+  radial-gradient(ellipse at 54% -70%,#d1b58a22 0%,transparent 42%),
+  radial-gradient(ellipse at 92% 50%,#6f594022 0%,transparent 30%),
+  repeating-linear-gradient(128deg,transparent 0 42px,#d8c4a00a 43px,#d8c4a00a 44px,transparent 45px 88px),
+  linear-gradient(105deg,#17130f 0%,#090909 38%,#17130f 72%,#080808 100%)!important;
+ border-bottom:1px solid #c8b69d66!important;
+ box-shadow:inset 0 -7px 22px #0008,0 5px 22px #0006;
+}
+.site-header:before{
+ right:21%;top:-105px;width:330px;height:260px;
+ border:1px solid #d5bd9660;
+ box-shadow:0 0 0 14px #c8b69d0b,0 0 0 31px #c8b69d0a,0 0 0 54px #c8b69d07,0 0 38px #c8b69d12;
+ transform:rotate(-18deg) skewX(-12deg);
+}
+.site-header:after{
+ content:"V / S";right:4.2%;top:24px;
+ color:#d7c09a;font-size:12px;font-weight:900;letter-spacing:5px;
+ opacity:.38;text-shadow:0 0 18px #d9c4a2;
+}
+.site-header .head-sep{background:linear-gradient(180deg,transparent,#cbb28e,#fff0d6,#cbb28e,transparent);opacity:.85}
+.site-header .brand{background:linear-gradient(100deg,#fff8ec 0%,#d7c09a 48%,#fff5e7 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 9px #d7c09a22)}
+.site-header .brand:after{color:#d8bd91}
+.site-header .nav a{background:linear-gradient(145deg,#ffffff08,#00000010);border:1px solid #c8b69d1c}
+.site-header .nav a.active{background:linear-gradient(135deg,#f2e5d1,#c6ad89)!important;color:#15110d;border-color:#f1dfc4;box-shadow:0 4px 18px #c8b18b40,inset 0 1px #fff9}
+.site-header .nav a.active .ico{background:#211b14;color:#eadbc5;border-color:#6f5a40}
+.site-header .head-actions button{background:linear-gradient(145deg,#51423166,#0b0a09);border-color:#bba27b88;box-shadow:inset 0 1px #ffffff18,0 3px 10px #0005}
+.site-header .head-actions button:hover{background:linear-gradient(145deg,#806a4d,#292016);box-shadow:0 0 18px #c8b18b35}
+@media(max-width:760px){
+ .site-header{background:
+  radial-gradient(ellipse at 8% 120%,#9a795033,transparent 42%),
+  radial-gradient(ellipse at 95% 0%,#8a6c472b,transparent 42%),
+  repeating-linear-gradient(128deg,transparent 0 35px,#d8c4a008 36px,#d8c4a008 37px,transparent 38px 72px),
+  linear-gradient(105deg,#17130f,#080808 65%,#17130f)!important}
+ .site-header:before{right:12%;top:-95px;width:210px;height:180px}
+ .site-header:after{right:3%;top:13px;font-size:9px;letter-spacing:3px}
+}
+
 </style></head><body>
 <header class="site-header"><a class="brand" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'})">VIBESTYLE</a><span class="brand-note">YOUR STYLE<br>YOUR RULES</span><div class="head-sep"></div><nav class="nav"><a class="active" href="#"><span class="ico">⌂</span>Главная</a><a href="#products" onclick="showAllProducts()"><span class="ico">▦</span>Каталог</a><a href="#about"><span class="ico">ⓘ</span>О нас</a><a href="#delivery"><span class="ico">♧</span>Доставка</a><a href="#contacts"><span class="ico">✉</span>Контакты</a></nav><div class="head-actions"><button aria-label="Поиск" onclick="toggleSearch()" title="Поиск">⌕</button><button aria-label="Профиль" onclick="alert('Демо-версия профиля')">♙</button><button aria-label="Корзина" onclick="toggleCart()">🛒<span class="count" id="count">2</span></button></div></header>
 <div class="search-panel" id="searchPanel"><div class="search-inner"><span>⌕</span><input id="productSearch" type="search" placeholder="Найти худи, футболку, брюки..." oninput="searchProducts(this.value)"><button onclick="closeSearch()">×</button></div><p id="searchHint">Введите название товара или категорию</p></div>
