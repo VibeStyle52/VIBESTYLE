@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="VIBESTYLE — одежда для твоего ритма">
 <title>VIBESTYLE — Найди свой стиль</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://tlwediaktrkjrplrooui.supabase.co" crossorigin>
+<link rel="dns-prefetch" href="//tlwediaktrkjrplrooui.supabase.co">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="dns-prefetch" href="//images.unsplash.com">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="document.write('<script src=&quot;https://unpkg.com/@supabase/supabase-js@2&quot;><\\/script>')"></script>
 <style>
 
 :root{--black:#080808;--cream:#eadbc5;--cream2:#f2e7d6;--line:#c8b69d;--muted:#a89c8d}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:#f5eee4;font-family:Arial,Helvetica,sans-serif}button,a{font:inherit}button{cursor:pointer}.site-header{height:86px;padding:0 3.5%;display:flex;align-items:center;gap:26px;background:#080808;border-bottom:1px solid #ffffff25;position:relative;z-index:5}.brand{font-size:clamp(20px,2.4vw,34px);font-weight:1000;font-style:italic;letter-spacing:-1.5px;color:#f5eee4;text-decoration:none;white-space:nowrap}.head-sep{height:34px;width:1px;background:#eee3d5;opacity:.7}.nav{display:flex;align-items:center;gap:10px;flex:1}.nav a{display:flex;align-items:center;gap:9px;color:#e8dfd3;text-decoration:none;font-size:14px;font-weight:700;padding:12px 14px;border-radius:28px;white-space:nowrap}.nav a.active{background:var(--cream);color:#111}.nav .ico{font-size:19px}.head-actions{display:flex;align-items:center;gap:22px}.head-actions button{position:relative;border:0;background:none;color:#f5eee4;font-size:25px;padding:4px}.count{position:absolute;top:-3px;right:-7px;background:var(--cream);color:#111;border-radius:50%;font-size:11px;font-weight:bold;min-width:19px;height:19px;display:grid;place-items:center}
@@ -1506,7 +1510,7 @@ function renderProducts(f=filterNow){
  filterNow=f;
  const list=products.filter(p=>f==='Все'||p.category===f);
  document.getElementById('productsGrid').innerHTML=list.length?list.map(p=>`<article class="product-card" data-id="${Number(p.id)}" data-category="${esc(p.category)}" onclick="openProductDetails(${Number(p.id)})">
-  <div class="product-photo"><img src="${esc(p.img)}" alt="${esc(p.name)}">${p.tag?`<span class="product-badge">${esc(p.tag)}</span>`:''}<button class="heart" type="button" aria-label="Добавить в избранное" onclick="event.stopPropagation();toggleFavorite(${Number(p.id)},this)">♡</button></div>
+  <div class="product-photo"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" decoding="async">${p.tag?`<span class="product-badge">${esc(p.tag)}</span>`:''}<button class="heart" type="button" aria-label="Добавить в избранное" onclick="event.stopPropagation();toggleFavorite(${Number(p.id)},this)">♡</button></div>
   <div class="product-info"><div class="product-extra"><span class="product-rating">★★★★★</span><span class="product-meta">${esc(p.size||'ONE SIZE')}</span></div><p class="product-name">${esc(p.name)}</p>
   <div class="product-foot"><span class="product-price">${rub(p.price)}</span><button class="add-btn" onclick="event.stopPropagation();addToCart(${Number(p.id)})"><span>🛒</span> В КОРЗИНУ</button></div></div></article>`).join(''):'<div class="status">В каталоге пока нет товаров.</div>';
  updateFavoriteCounts();
@@ -1623,7 +1627,7 @@ function renderCartFavorites(){
  const items=favorites.map(id=>products.find(p=>Number(p.id)===Number(id))).filter(Boolean);
  document.getElementById('cartTabFavCount').textContent=items.length;
  if(!items.length){grid.innerHTML='<div class="cart-fav-empty"><b>ПОКА НИЧЕГО НЕ СОХРАНЕНО</b>Нажми на сердечко у понравившейся вещи в каталоге.</div>';return}
- grid.innerHTML=items.map(p=>'<article class="cart-fav-card"><div class="cart-fav-photo"><img src="'+esc(p.img)+'" alt="'+esc(p.name)+'"><button class="cart-fav-remove" onclick="toggleFavorite('+Number(p.id)+')" aria-label="Убрать из избранного">×</button></div><div class="cart-fav-info"><div class="cart-fav-name">'+esc(p.name)+'</div><div class="cart-fav-price">'+rub(p.price)+'</div><button class="cart-fav-add" onclick="addToCart('+Number(p.id)+');setCartTab(&#39;basket&#39;)">В КОРЗИНУ →</button></div></article>').join('');
+ grid.innerHTML=items.map(p=>'<article class="cart-fav-card"><div class="cart-fav-photo"><img src="'+esc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async"><button class="cart-fav-remove" onclick="toggleFavorite('+Number(p.id)+')" aria-label="Убрать из избранного">×</button></div><div class="cart-fav-info"><div class="cart-fav-name">'+esc(p.name)+'</div><div class="cart-fav-price">'+rub(p.price)+'</div><button class="cart-fav-add" onclick="addToCart('+Number(p.id)+');setCartTab(&#39;basket&#39;)">В КОРЗИНУ →</button></div></article>').join('');
 }
 function updateCart(){
  localStorage.setItem('vibestyle_cart',JSON.stringify(cart));
