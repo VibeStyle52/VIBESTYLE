@@ -599,6 +599,54 @@ body.cart-open{overflow:hidden}
  .co-editorial-bottom b{font-size:9px}
 }
 
+
+/* Rich fashion backdrop and visual lookbook */
+.checkout-page{background-color:#171512;background-image:radial-gradient(ellipse at 10% 12%,#c5a77b55,transparent 30%),radial-gradient(ellipse at 95% 82%,#b28b5b40,transparent 34%),repeating-linear-gradient(135deg,#ffffff08 0 1px,transparent 1px 34px),linear-gradient(120deg,#171512,#29231b)}
+.checkout-shell{background:linear-gradient(120deg,#f6f0e5ed,#e9deceee 48%,#f4ecdfed),url('https://images.unsplash.com/photo-1529139574466-a303027c1d8?auto=format&fit=crop&w=1600&q=85') right bottom/cover fixed}
+.checkout-shell:before{content:"V";right:-20px;top:230px;font-size:clamp(280px,48vw,620px);color:#7d65451c;text-shadow:0 10px 35px #fff8}
+.checkout-shell:after{background:repeating-linear-gradient(135deg,transparent 0 30px,#a58a6510 31px,transparent 32px 60px),radial-gradient(ellipse at 95% 28%,#a58a651c,transparent 38%);opacity:.8}
+.co-intro{background:linear-gradient(90deg,#f8f2e8a8,transparent 80%)}
+.co-layout{position:relative}
+.co-form{position:relative}
+.co-form:after{content:"";position:absolute;z-index:-1;right:-18px;top:15px;width:9px;height:calc(100% - 30px);background:repeating-linear-gradient(180deg,#9b8057 0 2px,transparent 2px 13px);opacity:.3}
+.co-lookbook{position:relative;margin:0 clamp(20px,4.5vw,58px) clamp(26px,4vw,48px);padding:clamp(20px,3vw,34px);background:linear-gradient(135deg,#e7dac7,#f5eddf 48%,#d9c7ae);border:1px solid #bba382;box-shadow:0 18px 45px #4b382018;overflow:hidden}
+.co-lookbook:before{content:"V";position:absolute;right:2%;top:-90px;font-size:clamp(220px,32vw,390px);font-weight:1000;font-style:italic;color:#8f79551b;line-height:1;pointer-events:none}
+.co-lookbook-head{position:relative;z-index:1;display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
+.co-lookbook-kicker{font-size:8px;letter-spacing:4px;color:#8c704a;font-weight:900}
+.co-lookbook-head h2{font-size:clamp(34px,5vw,58px);line-height:.82;letter-spacing:-2px;margin:12px 0 0;color:#171512}
+.co-lookbook-head h2 i{font-style:normal;color:#96764c}
+.co-lookbook-head p{font-size:8px;line-height:1.9;letter-spacing:2px;text-align:right;color:#76634a;font-weight:900}
+.co-lookbook-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.12fr .88fr 1fr;gap:13px;align-items:stretch}
+.co-look-card{position:relative;min-height:230px;overflow:hidden;background:#9c8b76;isolation:isolate;box-shadow:0 8px 20px #49351e24}
+.co-look-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .65s ease;z-index:-2}
+.co-look-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0b0b05 15%,#0b0b0b20 42%,#080706d9 100%);z-index:-1}
+.co-look-card:hover img{transform:scale(1.06)}
+.co-look-index{position:absolute;left:14px;top:14px;color:#fff4e5;font-size:8px;letter-spacing:2px;border:1px solid #fff8;padding:7px 9px;background:#100e0b35;backdrop-filter:blur(4px)}
+.co-look-card b{position:absolute;left:17px;bottom:40px;color:#fff8ec;font-size:clamp(24px,3vw,37px);line-height:.82;letter-spacing:-1px}
+.co-look-card small{position:absolute;left:18px;bottom:16px;color:#e3d2b8;font-size:7px;letter-spacing:2px}
+.look-two{transform:translateY(15px)}
+.look-three{transform:translateY(-8px)}
+.co-lookbook-foot{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;margin-top:27px;padding-top:13px;border-top:1px solid #a68d6a80;color:#7e6748;font-size:8px;letter-spacing:2px}
+.co-lookbook-foot b{font-size:13px;letter-spacing:4px;color:#211b14}
+@media(max-width:760px){
+ .checkout-page{background-attachment:scroll}
+ .checkout-shell{background:linear-gradient(120deg,#f6f0e5ed,#e9deceee 48%,#f4ecdfed),url('https://images.unsplash.com/photo-1529139574466-a303027c1d8?auto=format&fit=crop&w=900&q=80') right bottom/cover}
+ .co-form:after{display:none}
+ .co-lookbook{margin:0 14px 22px;padding:17px 13px}
+ .co-lookbook-head{align-items:start;margin-bottom:15px}
+ .co-lookbook-head h2{font-size:34px}
+ .co-lookbook-head p{font-size:6px;letter-spacing:1px}
+ .co-lookbook-grid{grid-template-columns:1fr 1fr;gap:9px}
+ .co-look-card{min-height:165px}
+ .look-two{transform:translateY(10px)}
+ .look-three{grid-column:1/-1;min-height:175px;transform:none;width:72%;margin:0 auto}
+ .co-look-index{left:8px;top:8px;font-size:6px;padding:5px 6px}
+ .co-look-card b{left:10px;bottom:31px;font-size:25px}
+ .co-look-card small{left:10px;bottom:11px;font-size:6px}
+ .co-lookbook-foot{margin-top:19px;font-size:6px;letter-spacing:1px;gap:5px}
+ .co-lookbook-foot b{font-size:9px;letter-spacing:2px}
+}
+
 </style></head><body>
 <header class="site-header"><a class="brand" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'})">VIBESTYLE</a><span class="brand-note">YOUR STYLE<br>YOUR RULES</span><div class="head-sep"></div><nav class="nav"><a class="active" href="#"><span class="ico">⌂</span>Главная</a><a href="#products" onclick="showAllProducts()"><span class="ico">▦</span>Каталог</a><a href="#favorites" onclick="openFavorites()"><span class="ico">♡</span>Избранное <span class="fav-nav-count" id="favoriteNavCount">0</span></a><a href="#about"><span class="ico">ⓘ</span>О нас</a><a href="#delivery"><span class="ico">♧</span>Доставка</a><a href="#contacts"><span class="ico">✉</span>Контакты</a></nav><div class="head-actions"><button aria-label="Поиск" onclick="toggleSearch()" title="Поиск">⌕</button><button aria-label="Профиль" onclick="openProfile()">♙</button><button aria-label="Корзина" onclick="toggleCart()">🛒<span class="count" id="count">2</span></button></div></header>
 <div class="search-panel" id="searchPanel"><div class="search-inner"><span>⌕</span><input id="productSearch" type="search" placeholder="Найти худи, футболку, брюки..." oninput="searchProducts(this.value)"><button onclick="closeSearch()">×</button></div><p id="searchHint">Введите название товара или категорию</p></div>
@@ -651,11 +699,15 @@ body.cart-open{overflow:hidden}
 <section class="co-section"><div class="co-section-head"><span class="co-number">03</span><h3>СПОСОБ ОПЛАТЫ</h3></div><div class="co-options"><label class="co-option"><input type="radio" name="payment" value="Банковская карта онлайн" checked><span><b>БАНКОВСКАЯ КАРТА</b><small>Онлайн-оплата после подключения платёжной системы</small></span></label><label class="co-option"><input type="radio" name="payment" value="При получении"><span><b>ПРИ ПОЛУЧЕНИИ</b><small>Если способ доступен для выбранной доставки</small></span></label></div></section>
 <section class="co-section"><div class="co-section-head"><span class="co-number">04</span><h3>КОММЕНТАРИЙ К ЗАКАЗУ</h3></div><div class="co-field"><label for="coComment">ПОЖЕЛАНИЯ (НЕОБЯЗАТЕЛЬНО)</label><textarea id="coComment" name="comment" placeholder="Например, удобное время доставки..."></textarea></div></section></form>
 <aside class="co-summary"><h3>ТВОЙ ЗАКАЗ</h3><div class="co-items" id="coItems"></div><div class="co-totals"><div class="co-total-line"><span>Товары</span><b id="coSubtotal">—</b></div><div class="co-total-line"><span>Доставка</span><b id="coShipping">Рассчитывается</b></div><div class="co-total-line co-grand"><span>ИТОГО</span><strong id="coGrand">—</strong></div></div><button class="co-submit" type="submit" form="checkoutForm">ПОДТВЕРДИТЬ ЗАКАЗ&nbsp; →</button><button class="co-back" type="button" onclick="closeCheckout()">← ВЕРНУТЬСЯ В КОРЗИНУ</button><div class="co-demo-note">ДЕМО-ВЕРСИЯ: данные не отправляются, заказ не создаётся и оплата не проводится. Реальную отправку подключим отдельно после согласования.</div></aside></div>
-<div class="co-editorial">
- <div class="co-editorial-top"><span>VIBESTYLE / THE NEW STANDARD</span><span>COLLECTION 2026&nbsp; — &nbsp;01 / 04</span></div>
- <div class="co-editorial-main"><div class="co-editorial-copy"><span class="co-editorial-kicker">YOUR STYLE. YOUR RULES.</span><h2>MAKE<br><i>IT</i> YOURS<span>.</span></h2><p>Не просто одежда. Твой характер, твой ритм, твои правила.</p><div class="co-editorial-line"><b>V / S</b><span>VIBESTYLE STREET CULTURE</span></div></div><div class="co-editorial-art"><div class="co-art-orbit orbit-one"></div><div class="co-art-orbit orbit-two"></div><div class="co-art-disc"></div><div class="co-art-v">V</div><div class="co-art-cross">✳</div><div class="co-art-caption">EST. FOR<br>THE BOLD</div></div></div>
- <div class="co-editorial-bottom"><span>01 &nbsp; SELECT YOUR PIECES</span><span>02 &nbsp; MAKE IT PERSONAL</span><span>03 &nbsp; OWN YOUR LOOK</span><b>VIBESTYLE®</b></div>
-</div></div>
+<section class="co-lookbook">
+ <div class="co-lookbook-head"><div><span class="co-lookbook-kicker">VIBESTYLE / VISUAL DIARY</span><h2>THE STREET<br><i>IS YOURS.</i></h2></div><p>СОБЕРИ СВОЙ ОБРАЗ.<br>ЗАДАЙ СВОИ ПРАВИЛА.</p></div>
+ <div class="co-lookbook-grid">
+  <article class="co-look-card look-one"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8?auto=format&fit=crop&w=900&q=88" alt="Streetwear образ"><span class="co-look-index">01 / ATTITUDE</span><b>OWN<br>THE MOMENT</b><small>VIBESTYLE STREET EDIT</small></article>
+  <article class="co-look-card look-two"><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=88" alt="Худи в уличном стиле"><span class="co-look-index">02 / COMFORT</span><b>DAILY<br>UNIFORM</b><small>MADE FOR EVERY DAY</small></article>
+  <article class="co-look-card look-three"><img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=88" alt="Современный streetwear"><span class="co-look-index">03 / EXPRESSION</span><b>NO<br>RULES</b><small>FIND YOUR OWN WAY</small></article>
+ </div>
+ <div class="co-lookbook-foot"><span>✳ &nbsp; NOT HERE TO FIT IN.</span><b>VIBESTYLE®</b><span>HERE TO STAND OUT. &nbsp; ✳</span></div>
+</section></div>
 <section class="co-success" id="checkoutSuccess"><div class="co-success-mark">✓</div><div class="co-kicker">VIBESTYLE / THANK YOU</div><h2>ВСЁ ГОТОВО!</h2><p>Ты прошёл демонстрационное оформление заказа. Сейчас это только предварительный просмотр — заказ не отправлен, а оплата не списана.</p><button type="button" onclick="finishCheckout()">ВЕРНУТЬСЯ В МАГАЗИН</button></section>
 </div></div><script>
 // Move the cart out of the hero so its fixed layer is never clipped by the banner.
