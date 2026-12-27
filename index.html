@@ -1799,7 +1799,7 @@ function filterAdminProducts(){
  const q=(document.getElementById('adminProductSearch')?.value||'').trim().toLowerCase();
  const rows=adminProductsCache.filter(p=>(p.name||'').toLowerCase().includes(q)||(p.category||'').toLowerCase().includes(q));
  const el=document.getElementById('adminProductList');
- el.innerHTML=rows.map(p=>`<div class="admin-list-item"><span><b>${esc(p.name)}</b><br><span class="muted">${esc(p.category)} · ${rub(p.price)} · ${esc(p.size||'')}</span></span><span><button class="smallbtn" onclick="editProduct(${Number(p.id)})">ИЗМЕНИТЬ</button> <button class="smallbtn" onclick="deleteProduct(${Number(p.id)})">УДАЛИТЬ</button></span></div>`).join('')||'<div class="admin-order-empty">По этому запросу ничего не найдено.</div>';
+ el.innerHTML=rows.map(p=>`<div class="admin-list-item"><span><b>${esc(p.name)}</b><br><span class="muted">${esc(p.category)} · ${rub(p.price)} · ${esc(p.size||'')} · Остаток: ${Number(p.stock||0)} шт.</span></span><span><button class="smallbtn" onclick="editProduct(${Number(p.id)})">ИЗМЕНИТЬ</button> <button class="smallbtn" onclick="deleteProduct(${Number(p.id)})">УДАЛИТЬ</button></span></div>`).join('')||'<div class="admin-order-empty">По этому запросу ничего не найдено.</div>';
 }
 document.getElementById('adminProductForm').addEventListener('submit',async e=>{
  e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),button=f.querySelector('button[type="submit"]');
