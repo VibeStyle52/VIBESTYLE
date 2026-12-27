@@ -557,6 +557,48 @@ body.cart-open{overflow:hidden}
  .co-success:before{left:0}.co-success:after{right:0}
 }
 
+
+/* Checkout lower editorial composition */
+.co-editorial{position:relative;overflow:hidden;margin:0 clamp(20px,4.5vw,58px) clamp(24px,4vw,48px);min-height:300px;background:radial-gradient(ellipse at 75% 55%,#5a4934 0%,transparent 35%),linear-gradient(110deg,#090908,#191713 58%,#292218);color:#f0e5d5;border:1px solid #947b56;box-shadow:0 15px 35px #24190d22}
+.co-editorial:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 34px,#d2b88a16 35px,#d2b88a16 36px,transparent 37px 70px);mask-image:linear-gradient(90deg,transparent,#000 25%,#000)}
+.co-editorial-top,.co-editorial-bottom{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:15px 22px;font-size:8px;letter-spacing:2.5px;color:#c5b18e}
+.co-editorial-top{border-bottom:1px solid #b49a7138}
+.co-editorial-main{position:relative;z-index:1;display:grid;grid-template-columns:1fr .85fr;align-items:center;min-height:218px;padding:22px clamp(22px,5vw,65px)}
+.co-editorial-kicker{font-size:9px;letter-spacing:4px;color:#c9ae83}
+.co-editorial-copy h2{font-size:clamp(54px,8vw,100px);line-height:.76;letter-spacing:-5px;margin:17px 0;color:#f5eee4;font-weight:1000}
+.co-editorial-copy h2 i{color:#c6a77a;font-style:normal}
+.co-editorial-copy h2 span{color:#c6a77a}
+.co-editorial-copy p{font-size:11px;color:#c8bba7;letter-spacing:.6px;margin:18px 0 0}
+.co-editorial-line{display:flex;align-items:center;gap:12px;margin-top:22px}
+.co-editorial-line b{font-size:19px;font-style:italic;color:#d7c09a}
+.co-editorial-line span{font-size:8px;letter-spacing:3px;color:#a9987d}
+.co-editorial-art{height:200px;position:relative;display:grid;place-items:center;overflow:hidden}
+.co-art-orbit{position:absolute;width:205px;height:205px;border:1px solid #c5a77b70;border-radius:50%;transform:rotate(-25deg) scaleX(1.5)}
+.orbit-two{width:155px;height:235px;transform:rotate(38deg) scaleX(1.15);border-color:#e4d3b04d}
+.co-art-disc{position:absolute;width:145px;height:145px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bca17a,#59452e 55%,#15120e 76%);box-shadow:0 0 65px #c7a77738,inset -12px -15px 25px #0009}
+.co-art-v{position:relative;z-index:2;font-size:clamp(90px,13vw,145px);font-weight:1000;font-style:italic;line-height:1;color:#f2e7d6;text-shadow:0 8px 18px #0009;transform:rotate(-9deg)}
+.co-art-cross{position:absolute;z-index:3;right:13%;top:12%;font-size:32px;color:#ddc39a}
+.co-art-caption{position:absolute;z-index:3;right:3%;bottom:8%;font-size:8px;line-height:1.6;letter-spacing:2px;color:#d1bd9d;text-align:right}
+.co-editorial-bottom{border-top:1px solid #b49a7138;padding:13px 22px;color:#b9a889}
+.co-editorial-bottom b{font-size:12px;letter-spacing:3px;color:#eee2d0}
+@media(max-width:760px){
+ .co-editorial{margin:0 14px 22px;min-height:0}
+ .co-editorial-main{grid-template-columns:1fr .75fr;min-height:190px;padding:18px 17px}
+ .co-editorial-copy h2{font-size:clamp(43px,12vw,70px);letter-spacing:-3px}
+ .co-editorial-copy p{font-size:9px;max-width:210px;line-height:1.5}
+ .co-editorial-kicker{font-size:7px;letter-spacing:2px}
+ .co-editorial-art{height:155px}
+ .co-art-disc{width:105px;height:105px}
+ .co-art-orbit{width:140px;height:140px}
+ .orbit-two{width:115px;height:170px}
+ .co-art-v{font-size:95px}
+ .co-art-cross{right:4%;font-size:23px}
+ .co-art-caption{font-size:6px;right:0}
+ .co-editorial-top,.co-editorial-bottom{padding:11px 13px;font-size:6px;letter-spacing:1px;gap:8px}
+ .co-editorial-bottom{flex-wrap:wrap}
+ .co-editorial-bottom b{font-size:9px}
+}
+
 </style></head><body>
 <header class="site-header"><a class="brand" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'})">VIBESTYLE</a><span class="brand-note">YOUR STYLE<br>YOUR RULES</span><div class="head-sep"></div><nav class="nav"><a class="active" href="#"><span class="ico">⌂</span>Главная</a><a href="#products" onclick="showAllProducts()"><span class="ico">▦</span>Каталог</a><a href="#favorites" onclick="openFavorites()"><span class="ico">♡</span>Избранное <span class="fav-nav-count" id="favoriteNavCount">0</span></a><a href="#about"><span class="ico">ⓘ</span>О нас</a><a href="#delivery"><span class="ico">♧</span>Доставка</a><a href="#contacts"><span class="ico">✉</span>Контакты</a></nav><div class="head-actions"><button aria-label="Поиск" onclick="toggleSearch()" title="Поиск">⌕</button><button aria-label="Профиль" onclick="openProfile()">♙</button><button aria-label="Корзина" onclick="toggleCart()">🛒<span class="count" id="count">2</span></button></div></header>
 <div class="search-panel" id="searchPanel"><div class="search-inner"><span>⌕</span><input id="productSearch" type="search" placeholder="Найти худи, футболку, брюки..." oninput="searchProducts(this.value)"><button onclick="closeSearch()">×</button></div><p id="searchHint">Введите название товара или категорию</p></div>
@@ -608,7 +650,12 @@ body.cart-open{overflow:hidden}
 <section class="co-section"><div class="co-section-head"><span class="co-number">02</span><h3>ДОСТАВКА</h3></div><div class="co-options"><label class="co-option"><input type="radio" name="delivery" value="Курьерская доставка" checked><span><b>КУРЬЕРОМ</b><small>Доставка по указанному адресу</small></span></label><label class="co-option"><input type="radio" name="delivery" value="Пункт выдачи"><span><b>ПУНКТ ВЫДАЧИ</b><small>Забрать в удобном пункте</small></span></label></div><div class="co-grid" style="margin-top:12px"><div class="co-field full"><label for="coAddress">АДРЕС ДОСТАВКИ *</label><input id="coAddress" name="address" autocomplete="street-address" placeholder="Город, улица, дом, квартира" required></div><div class="co-field"><label for="coCity">ГОРОД *</label><input id="coCity" name="city" autocomplete="address-level2" placeholder="Город" required></div><div class="co-field"><label for="coPostcode">ИНДЕКС</label><input id="coPostcode" name="postcode" autocomplete="postal-code" placeholder="Почтовый индекс"></div></div></section>
 <section class="co-section"><div class="co-section-head"><span class="co-number">03</span><h3>СПОСОБ ОПЛАТЫ</h3></div><div class="co-options"><label class="co-option"><input type="radio" name="payment" value="Банковская карта онлайн" checked><span><b>БАНКОВСКАЯ КАРТА</b><small>Онлайн-оплата после подключения платёжной системы</small></span></label><label class="co-option"><input type="radio" name="payment" value="При получении"><span><b>ПРИ ПОЛУЧЕНИИ</b><small>Если способ доступен для выбранной доставки</small></span></label></div></section>
 <section class="co-section"><div class="co-section-head"><span class="co-number">04</span><h3>КОММЕНТАРИЙ К ЗАКАЗУ</h3></div><div class="co-field"><label for="coComment">ПОЖЕЛАНИЯ (НЕОБЯЗАТЕЛЬНО)</label><textarea id="coComment" name="comment" placeholder="Например, удобное время доставки..."></textarea></div></section></form>
-<aside class="co-summary"><h3>ТВОЙ ЗАКАЗ</h3><div class="co-items" id="coItems"></div><div class="co-totals"><div class="co-total-line"><span>Товары</span><b id="coSubtotal">—</b></div><div class="co-total-line"><span>Доставка</span><b id="coShipping">Рассчитывается</b></div><div class="co-total-line co-grand"><span>ИТОГО</span><strong id="coGrand">—</strong></div></div><button class="co-submit" type="submit" form="checkoutForm">ПОДТВЕРДИТЬ ЗАКАЗ&nbsp; →</button><button class="co-back" type="button" onclick="closeCheckout()">← ВЕРНУТЬСЯ В КОРЗИНУ</button><div class="co-demo-note">ДЕМО-ВЕРСИЯ: данные не отправляются, заказ не создаётся и оплата не проводится. Реальную отправку подключим отдельно после согласования.</div></aside></div></div>
+<aside class="co-summary"><h3>ТВОЙ ЗАКАЗ</h3><div class="co-items" id="coItems"></div><div class="co-totals"><div class="co-total-line"><span>Товары</span><b id="coSubtotal">—</b></div><div class="co-total-line"><span>Доставка</span><b id="coShipping">Рассчитывается</b></div><div class="co-total-line co-grand"><span>ИТОГО</span><strong id="coGrand">—</strong></div></div><button class="co-submit" type="submit" form="checkoutForm">ПОДТВЕРДИТЬ ЗАКАЗ&nbsp; →</button><button class="co-back" type="button" onclick="closeCheckout()">← ВЕРНУТЬСЯ В КОРЗИНУ</button><div class="co-demo-note">ДЕМО-ВЕРСИЯ: данные не отправляются, заказ не создаётся и оплата не проводится. Реальную отправку подключим отдельно после согласования.</div></aside></div>
+<div class="co-editorial">
+ <div class="co-editorial-top"><span>VIBESTYLE / THE NEW STANDARD</span><span>COLLECTION 2026&nbsp; — &nbsp;01 / 04</span></div>
+ <div class="co-editorial-main"><div class="co-editorial-copy"><span class="co-editorial-kicker">YOUR STYLE. YOUR RULES.</span><h2>MAKE<br><i>IT</i> YOURS<span>.</span></h2><p>Не просто одежда. Твой характер, твой ритм, твои правила.</p><div class="co-editorial-line"><b>V / S</b><span>VIBESTYLE STREET CULTURE</span></div></div><div class="co-editorial-art"><div class="co-art-orbit orbit-one"></div><div class="co-art-orbit orbit-two"></div><div class="co-art-disc"></div><div class="co-art-v">V</div><div class="co-art-cross">✳</div><div class="co-art-caption">EST. FOR<br>THE BOLD</div></div></div>
+ <div class="co-editorial-bottom"><span>01 &nbsp; SELECT YOUR PIECES</span><span>02 &nbsp; MAKE IT PERSONAL</span><span>03 &nbsp; OWN YOUR LOOK</span><b>VIBESTYLE®</b></div>
+</div></div>
 <section class="co-success" id="checkoutSuccess"><div class="co-success-mark">✓</div><div class="co-kicker">VIBESTYLE / THANK YOU</div><h2>ВСЁ ГОТОВО!</h2><p>Ты прошёл демонстрационное оформление заказа. Сейчас это только предварительный просмотр — заказ не отправлен, а оплата не списана.</p><button type="button" onclick="finishCheckout()">ВЕРНУТЬСЯ В МАГАЗИН</button></section>
 </div></div><script>
 // Move the cart out of the hero so its fixed layer is never clipped by the banner.
