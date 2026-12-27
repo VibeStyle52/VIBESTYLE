@@ -825,6 +825,23 @@ body.cart-open{overflow:hidden}
 /* Keep the existing Supabase cart, checkout, profile and admin overlays usable. */
 .drawer{background:#eee7d8;color:#17130d}.drawer .modal-head{border-bottom:1px solid #c8b99d}.drawer .primary{background:#17130d;color:#f3e7cb;border-color:#17130d}.modal-box{border-radius:14px}
 @media(max-width:700px){.site-header .nav{display:none}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Product cards: match the approved preview, compact and consistent */
+.products-section .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.products-section .product-card{min-width:0;border-radius:12px;box-shadow:none}
+.products-section .product-photo{position:relative;aspect-ratio:1.18;height:auto}
+.products-section .product-photo img{width:100%;height:100%;object-fit:cover}
+.products-section .product-info{padding:10px 12px 12px}
+.products-section .product-info:before{margin-bottom:7px}
+.products-section .product-extra{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px;color:#756653;font-size:9px;letter-spacing:.7px}
+.products-section .product-rating{color:#8e704c;font-size:10px;letter-spacing:1px}
+.products-section .product-name{font-size:13px;line-height:1.25;margin:0 0 9px;min-height:32px}
+.products-section .product-foot{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.products-section .product-price{font-size:16px;white-space:nowrap}
+.products-section .add-btn{font-size:9px;padding:8px 10px;border-radius:20px}
+.products-section .add-btn span{font-size:12px;margin-right:3px}
+.products-section .heart{position:absolute;right:9px;top:7px;font-size:23px;color:#080808}
+@media(max-width:760px){.products-section .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.products-section .product-photo{aspect-ratio:1.05}.products-section .product-info{padding:9px}.products-section .product-name{font-size:11px;min-height:28px}.products-section .product-price{font-size:14px}.products-section .add-btn{font-size:8px;padding:8px 8px}.products-section .product-extra{font-size:8px}}
 </style>
 </head>
 <body>
@@ -1059,9 +1076,9 @@ function renderProducts(f=filterNow){
  filterNow=f;
  const list=products.filter(p=>f==='Все'||p.category===f);
  document.getElementById('products').innerHTML=list.length?list.map(p=>`<article class="product-card" data-category="${esc(p.category)}">
-  <div class="product-photo"><img src="${esc(p.img)}" alt="${esc(p.name)}">${p.tag?`<span class="product-badge">${esc(p.tag)}</span>`:''}</div>
-  <div class="product-info"><p class="product-name">${esc(p.name)}</p><div class="product-foot"><span class="product-price">${rub(p.price)}</span><span class="product-meta">${esc(p.size||'')}</span></div>
-  <button class="add-btn" onclick="addToCart(${Number(p.id)})">🛒 В КОРЗИНУ</button></div></article>`).join(''):'<div class="status">В каталоге пока нет товаров.</div>';
+  <div class="product-photo"><img src="${esc(p.img)}" alt="${esc(p.name)}">${p.tag?`<span class="product-badge">${esc(p.tag)}</span>`:''}<span class="heart" aria-hidden="true">♡</span></div>
+  <div class="product-info"><div class="product-extra"><span class="product-rating">★★★★★</span><span class="product-meta">${esc(p.size||'ONE SIZE')}</span></div><p class="product-name">${esc(p.name)}</p>
+  <div class="product-foot"><span class="product-price">${rub(p.price)}</span><button class="add-btn" onclick="addToCart(${Number(p.id)})"><span>🛒</span> В КОРЗИНУ</button></div></div></article>`).join(''):'<div class="status">В каталоге пока нет товаров.</div>';
 }
 function setFilter(f,b){document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderProducts(f)}
 async function loadProducts(){
