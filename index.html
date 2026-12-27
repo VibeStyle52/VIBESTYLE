@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="VIBESTYLE — одежда для твоего ритма">
 <title>VIBESTYLE — Найди свой стиль</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
 const YOOKASSA_STATUS_URL='https://tlwediaktrkjrplrooui.supabase.co/functions/v1/get-yookassa-payment-status';
 async function showYooKassaReturn(){
  const params=new URLSearchParams(location.search);
@@ -183,7 +184,7 @@ footer{background:#171717;color:white;padding:40px 5vw;display:flex;justify-cont
   <script>
 'use strict';
 const SUPABASE_URL='https://tlwediaktrkjrplrooui.supabase.co';
-const SUPABASE_FUNCTION_URL='https://tlwediaktrkjrplrooui.supabase.co/functions/v1/Create-order-v2';
+const TEST_ORDER_URL='https://tlwediaktrkjrplrooui.supabase.co/functions/v1/create-test-order';
 const YOOKASSA_FUNCTION_URL='https://tlwediaktrkjrplrooui.supabase.co/functions/v1/create-yookassa-payment';
 const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsd2VkaWFrdHJranJwbHJvb3VpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzQ5NzYsImV4cCI6MjExMzcxMDk3Nn0.P1Wt0HY9alIEjx8KKplVfKNltperATjpBCyhDSqIaM0';
 if(!window.supabase) alert('Не загрузилась библиотека Supabase. Проверь подключение к интернету и обнови страницу.');
@@ -417,7 +418,7 @@ document.getElementById('checkoutForm').addEventListener('submit',async e=>{
  const payload={customer_name:d.name,phone:d.phone,email:d.email||null,address:d.address,delivery_method:'Согласуется отдельно',items,total,comment:d.comment||''};
  b.disabled=true;b.textContent='СОЗДАЁМ ЗАКАЗ...';
  try{
-  const r=await fetch(SUPABASE_FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+SUPABASE_ANON_KEY,'apikey':SUPABASE_ANON_KEY},body:JSON.stringify(payload)});
+  const r=await fetch(TEST_ORDER_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+SUPABASE_ANON_KEY,'apikey':SUPABASE_ANON_KEY},body:JSON.stringify(payload)});
   let j={};try{j=await r.json()}catch(_){}
   if(!r.ok||j.success===false)throw Error(j.message||j.error||'Ошибка сервера '+r.status);
   if(!j.order_id)throw Error('Заказ создан, но сервер не вернул номер заказа.');
