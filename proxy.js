@@ -14,7 +14,8 @@ const server = http.createServer(async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', ALLOWED_ORIGIN);
   res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS,HEAD');
-  res.setHeader('Access-Control-Allow-Headers', 'apikey,authorization,content-type,prefer,range,x-client-info,x-upsert');
+  res.setHeader('Access-Control-Allow-Headers', req.headers['access-control-request-headers'] || 'apikey,authorization,content-type,prefer,range,x-client-info,x-upsert,x-supabase-api-version');
+  res.setHeader('Access-Control-Max-Age', '86400');
   res.setHeader('Access-Control-Expose-Headers', 'content-range,range,etag');
   if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
 
@@ -57,7 +58,7 @@ const server = http.createServer(async (req, res) => {
       method: req.method,
       headers,
       body: ['GET','HEAD'].includes(req.method) ? undefined : body,
-      redirect: 'manual'
+      redirect: 'follow'
     });
     const outHeaders = {};
     for (const key of ['content-type','cache-control','content-range','accept-ranges','etag','last-modified']) {
