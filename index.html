@@ -1069,6 +1069,70 @@ body.cart-open{overflow:hidden}
  .product-detail-top>div{padding:24px 18px 22px!important}
  .product-detail-top>img.product-detail-image{border-right:0!important;border-bottom:1px solid #b9a487!important}
 }
+
+/* VIBESTYLE product detail — unified with the main storefront */
+.vibe-product-layout{display:grid;grid-template-columns:1.04fr .96fr;background:#eee3d3;color:#171411}
+.vibe-product-visual{position:relative;min-height:570px;background:#d7c8b5;overflow:hidden}
+.vibe-product-visual .product-detail-image{display:block;width:100%;height:100%;min-height:570px;max-height:760px;object-fit:cover;border:0;border-radius:0}
+.vibe-photo-label{position:absolute;left:22px;top:22px;padding:10px 13px;background:#171411;color:#f2e7d8;font-size:9px;font-weight:900;letter-spacing:1.7px}
+.vibe-photo-index{position:absolute;right:20px;bottom:20px;background:#eee3d3eF;color:#171411;padding:8px 11px;font-size:10px;font-weight:900;letter-spacing:1px}
+.vibe-photo-index i{color:#a1845d;font-style:normal;padding:0 4px}
+.vibe-product-info{padding:48px 40px 30px;display:flex;flex-direction:column;align-items:stretch}
+.vibe-product-category{font-size:9px;letter-spacing:1.4px;color:#8a7355;font-weight:900;margin-top:12px;text-transform:uppercase}
+.vibe-product-category span{color:#b18c5d;padding:0 4px}
+.vibe-product-info .product-detail-name{font-size:clamp(28px,3vw,42px);line-height:1.04;letter-spacing:-1.2px;margin:12px 0}
+.vibe-product-info .detail-rating-line{gap:8px;margin:5px 0 10px;flex-wrap:wrap}
+.vibe-product-info .detail-rating-line b{font-size:10px;letter-spacing:.7px;color:#211a13}
+.vibe-product-info .detail-rating-line small{font-size:10px;color:#86745e}
+.vibe-product-info .detail-stars{font-size:15px}
+.vibe-product-price-row{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d1bea5;padding-bottom:13px;margin-bottom:12px}
+.vibe-product-info .product-detail-price{font-size:31px;letter-spacing:-.7px;margin:8px 0}
+.vibe-product-price-row>span{font-size:8px;letter-spacing:1.5px;font-weight:900;color:#8a7355}
+.vibe-product-info .product-detail-desc{font-size:12px;line-height:1.75;color:#625442;margin:0;max-width:470px}
+.vibe-product-divider{height:1px;background:#d1bea5;margin:20px 0 2px}
+.vibe-product-info .detail-option-head{margin:18px 0 10px}
+.vibe-product-info .detail-size-btn{border-radius:2px;min-width:49px;background:#f7f0e6}
+.vibe-product-info .detail-size-btn.active{background:#171411;color:#f5eadb}
+.vibe-color-head>span:last-child{font-size:10px;color:#75634e}
+.vibe-product-info .detail-color-option{color:#4d4031}
+.vibe-product-info .detail-stock-line{font-size:9px;letter-spacing:1px;color:#6e7c56;margin-top:19px}
+.vibe-product-info .detail-cta-row{margin-top:13px}
+.vibe-product-info .detail-cta-row .product-detail-actions button:first-child{width:100%;min-height:54px;border-radius:2px;background:#171411;color:#f5eadb;border:1px solid #171411;letter-spacing:1.2px;font-size:10px;transition:background .2s,color .2s}
+.vibe-product-info .detail-cta-row .product-detail-actions button:first-child:hover{background:#a98b63;border-color:#a98b63;color:#171411}
+.vibe-product-info .detail-fav{border-radius:2px;background:transparent;border:1px solid #b9a587;color:#171411}
+.vibe-product-footnote{border-top:1px solid #d1bea5;margin-top:20px;padding-top:13px;font-size:8px;letter-spacing:1.7px;font-weight:900;color:#8a7355}
+.vibe-product-footnote span{color:#ad8958;margin-right:6px}
+.product-detail-box{background:#eee3d3;border:1px solid #bda98e;border-radius:3px;box-shadow:0 28px 90px #0009}
+.product-detail-close{border-radius:2px;background:#171411;color:#f5eadb}
+.product-detail-lower.vibe-reviews{padding:28px 32px 32px;background:#171411;color:#f2e7d8}
+.product-detail-lower .vibe-reviews-head h3{color:#f2e7d8}
+.product-detail-lower .vibe-reviews-head p{color:#bca98f}
+.product-detail-lower .vibe-reviews-kicker{color:#b89565}
+.product-detail-lower .vibe-rating-banner{border-color:#5a4a37;background:#211e19}
+.product-detail-lower .vibe-rating-number{color:#f2e7d8}
+.product-detail-lower .vibe-rating-detail b,.product-detail-lower .vibe-rating-detail span,.product-detail-lower .vibe-rating-side{color:#c6b69e}
+.product-detail-lower .vibe-review-form{background:#eee3d3;color:#171411;border-color:#a98b63}
+.product-detail-lower .vibe-form-heading{color:#171411}
+.product-detail-lower .vibe-review-fields input,.product-detail-lower .vibe-review-fields select,.product-detail-lower .vibe-review-fields textarea{background:#fffaf2;border-color:#c8b69d;color:#171411}
+.product-detail-lower .vibe-review-fields button{background:#171411;color:#f5eadb}
+.product-detail-lower .detail-local-note{color:#8d795f}
+.product-detail-lower .vibe-review-list-head{color:#c8b69d;border-color:#5a4a37}
+.product-detail-lower .detail-review{border-color:#514332}
+.product-detail-lower .detail-review b,.product-detail-lower .detail-review p{color:#f2e7d8}
+.product-detail-lower .detail-review small{color:#bca98f}
+.product-detail-lower .detail-no-reviews{color:#c6b69e}
+@media(max-width:760px){
+ .product-detail-modal{padding:7px}
+ .product-detail-box{max-height:calc(100dvh - 14px);border-radius:3px}
+ .vibe-product-layout{grid-template-columns:1fr}
+ .vibe-product-visual{min-height:0;height:auto;max-height:410px;aspect-ratio:1/1}
+ .vibe-product-visual .product-detail-image{min-height:0;height:100%;max-height:410px;aspect-ratio:1/1}
+ .vibe-product-info{padding:24px 19px 22px}
+ .vibe-product-info .product-detail-name{font-size:29px}
+ .vibe-product-info .product-detail-price{font-size:28px}
+ .product-detail-lower.vibe-reviews{padding:23px 18px 24px}
+ .vibe-product-info .detail-cta-row .product-detail-actions button:first-child{font-size:9px}
+}
 </style>
 </head>
 <body>
@@ -1361,7 +1425,8 @@ function openProductDetails(id){
  const content=document.getElementById('productDetailContent');
  const sizeButtons=sizes.map(size=>'<button type="button" class="detail-size-btn '+(activeDetailSize===size?'active':'')+'" data-size="'+esc(size)+'" onclick="selectDetailSize(\''+esc(size)+'\')">'+esc(size)+'</button>').join('');
  const colorButtons=detailColors.map(c=>'<button type="button" class="detail-color-option '+(activeDetailColor===c.name?'active':'')+'" data-color="'+esc(c.name)+'" onclick="selectDetailColor(\''+esc(c.name)+'\')"><span class="detail-color-dot" style="background:'+c.hex+'"></span>'+esc(c.name)+'</button>').join('');
- content.innerHTML='<div class="product-detail-top"><img class="product-detail-image" src="'+esc(p.img||'')+'" alt="'+esc(p.name)+'"><div><div class="product-detail-kicker">VIBESTYLE / SELECT YOUR STYLE</div><h2 class="product-detail-name">'+esc(p.name)+'</h2><div class="detail-rating-line"><span class="detail-stars">'+reviewStars(avg)+'</span><b>'+(reviews.length?avg.toFixed(1).replace('.',',')+'/5':'Новый товар')+'</b><small>('+reviews.length+' отзывов)</small></div><div class="product-detail-price">'+rub(p.price)+'</div><p class="product-detail-desc">Выбери свой размер и цвет — мы бережно подготовим вещь к отправке. Стиль, комфорт и уверенность в каждой детали.</p><div class="product-detail-chips"><span class="product-detail-chip">'+esc(p.category||'VIBESTYLE')+'</span>'+(p.tag?'<span class="product-detail-chip">'+esc(p.tag)+'</span>':'')+'<span class="product-detail-chip">VIBESTYLE EDITION</span></div><div class="detail-option-head"><span class="detail-section-label">ВЫБЕРИ РАЗМЕР</span><button type="button" class="size-guide-open" onclick="openSizeGuide()">ТАБЛИЦА РАЗМЕРОВ ↗</button></div><div class="detail-size-grid">'+sizeButtons+'</div><div class="detail-option-head"><span class="detail-section-label">ЦВЕТ</span><span id="detailSelectedColor" style="font-size:10px;color:#75634e">'+esc(activeDetailColor)+'</span></div><div class="detail-color-grid">'+colorButtons+'</div><div class="detail-stock-line">Можно добавить в корзину</div><div class="detail-cta-row"><div class="product-detail-actions"><button type="button" onclick="addSelectedProductToCart('+Number(p.id)+')">ДОБАВИТЬ В КОРЗИНУ →</button></div><button type="button" class="detail-fav" onclick="toggleFavorite('+Number(p.id)+');openProductDetails('+Number(p.id)+')" aria-label="Избранное">'+(favorites.includes(Number(p.id))?'♥':'♡')+'</button></div></div></div><section class="product-detail-lower vibe-reviews"><div class="vibe-reviews-head"><div><span class="vibe-reviews-kicker">VIBESTYLE / COMMUNITY</span><h3>ОЦЕНКИ <i>&</i> ОТЗЫВЫ</h3><p>ТВОЙ ВЗГЛЯД. ТВОЙ СТИЛЬ. ТВОЁ МНЕНИЕ.</p></div><div class="vibe-reviews-mark">V<span>★</span></div></div><div class="vibe-rating-banner"><div class="vibe-rating-number">'+(reviews.length?avg.toFixed(1).replace('.',','):'—')+'<small>/ 5</small></div><div class="vibe-rating-detail"><div class="vibe-rating-stars">'+reviewStars(avg)+'</div><b>'+(reviews.length?'ОЦЕНКА ПОКУПАТЕЛЕЙ':'БУДЬ ПЕРВЫМ')+'</b><span>'+(reviews.length?reviews.length+' '+(reviews.length===1?'ОТЗЫВ':(reviews.length<5?'ОТЗЫВА':'ОТЗЫВОВ')):'Пока никто не оставил отзыв')+'</span></div><div class="vibe-rating-side">ТВОЁ МНЕНИЕ<br><strong>ВАЖНО</strong></div></div><div class="vibe-review-form"><div class="vibe-form-heading"><span>01 / ПОДЕЛИСЬ ВПЕЧАТЛЕНИЕМ</span><b>ОСТАВИТЬ ОТЗЫВ <i>✳</i></b></div><div class="vibe-review-fields"><input id="detailReviewName" maxlength="40" placeholder="ТВОЁ ИМЯ"><select id="detailReviewRating" aria-label="Оценка"><option value="5">★★★★★　5 / ОТЛИЧНО</option><option value="4">★★★★☆　4 / ХОРОШО</option><option value="3">★★★☆☆　3 / НОРМАЛЬНО</option><option value="2">★★☆☆☆　2 / НЕ ОЧЕНЬ</option><option value="1">★☆☆☆☆　1 / ПЛОХО</option></select><textarea id="detailReviewText" maxlength="600" placeholder="РАССКАЖИ, ЧТО ТЕБЕ ПОНРАВИЛОСЬ..."></textarea><button onclick="submitProductReview('+Number(p.id)+')">ОПУБЛИКОВАТЬ ОТЗЫВ <span>↗</span></button></div><div class="detail-local-note">✦ Отзывы пока сохраняются только в этом браузере и не видны другим покупателям.</div></div><div class="vibe-review-list-head"><span>02 / ГОЛОС ПОКУПАТЕЛЕЙ</span><span>VIBESTYLE SELECT</span></div><div id="detailReviewsList" class="vibe-review-list">'+renderProductReviews(reviews)+'</div></section>';
+ const description=p.description||'Выбери размер и цвет — мы подготовим вещь к отправке. VIBESTYLE — стиль, качество и уверенность.';
+ content.innerHTML='<div class="vibe-product-layout"><div class="vibe-product-visual"><img class="product-detail-image" src="'+esc(p.img||'')+'" alt="'+esc(p.name)+'"><span class="vibe-photo-label">VIBESTYLE / NEW SELECTION</span><span class="vibe-photo-index">01 <i>/</i> 01</span></div><div class="vibe-product-info"><div class="product-detail-kicker">VIBESTYLE — ТВОЙ ВЫБОР</div><div class="vibe-product-category">'+esc(p.category||'COLLECTION')+(p.tag?' <span>•</span> '+esc(p.tag):'')+'</div><h2 class="product-detail-name">'+esc(p.name)+'</h2><div class="detail-rating-line"><span class="detail-stars">'+reviewStars(avg)+'</span><b>'+(reviews.length?avg.toFixed(1).replace('.',',')+'/5':'НОВИНКА')+'</b><small>'+(reviews.length?reviews.length+' отзывов':'пока без отзывов')+'</small></div><div class="vibe-product-price-row"><div class="product-detail-price">'+rub(p.price)+'</div><span>VIBESTYLE SELECT</span></div><p class="product-detail-desc">'+esc(description)+'</p><div class="vibe-product-divider"></div><div class="detail-option-head"><span class="detail-section-label">РАЗМЕР</span><button type="button" class="size-guide-open" onclick="openSizeGuide()">ТАБЛИЦА РАЗМЕРОВ ↗</button></div><div class="detail-size-grid">'+sizeButtons+'</div><div class="detail-option-head vibe-color-head"><span class="detail-section-label">ЦВЕТ</span><span id="detailSelectedColor">'+esc(activeDetailColor)+'</span></div><div class="detail-color-grid">'+colorButtons+'</div><div class="detail-stock-line">ГОТОВО К ДОБАВЛЕНИЮ В КОРЗИНУ</div><div class="detail-cta-row"><div class="product-detail-actions"><button type="button" onclick="addSelectedProductToCart('+Number(p.id)+')">ДОБАВИТЬ В КОРЗИНУ <span>↗</span></button></div><button type="button" class="detail-fav" onclick="toggleFavorite('+Number(p.id)+');openProductDetails('+Number(p.id)+')" aria-label="Избранное">'+(favorites.includes(Number(p.id))?'♥':'♡')+'</button></div><div class="vibe-product-footnote"><span>✦</span> СТИЛЬ • КАЧЕСТВО • УВЕРЕННОСТЬ</div></div></div><section class="product-detail-lower vibe-reviews"><div class="vibe-reviews-head"><div><span class="vibe-reviews-kicker">VIBESTYLE / COMMUNITY</span><h3>ОЦЕНКИ <i>&</i> ОТЗЫВЫ</h3><p>ТВОЙ ВЗГЛЯД. ТВОЙ СТИЛЬ. ТВОЁ МНЕНИЕ.</p></div><div class="vibe-reviews-mark">V<span>★</span></div></div><div class="vibe-rating-banner"><div class="vibe-rating-number">'+(reviews.length?avg.toFixed(1).replace('.',','):'—')+'<small>/ 5</small></div><div class="vibe-rating-detail"><div class="vibe-rating-stars">'+reviewStars(avg)+'</div><b>'+(reviews.length?'ОЦЕНКА ПОКУПАТЕЛЕЙ':'БУДЬ ПЕРВЫМ')+'</b><span>'+(reviews.length?reviews.length+' '+(reviews.length===1?'ОТЗЫВ':(reviews.length<5?'ОТЗЫВА':'ОТЗЫВОВ')):'Пока никто не оставил отзыв')+'</span></div><div class="vibe-rating-side">ТВОЁ МНЕНИЕ<br><strong>ВАЖНО</strong></div></div><div class="vibe-review-form"><div class="vibe-form-heading"><span>01 / ПОДЕЛИСЬ ВПЕЧАТЛЕНИЕМ</span><b>ОСТАВИТЬ ОТЗЫВ <i>✳</i></b></div><div class="vibe-review-fields"><input id="detailReviewName" maxlength="40" placeholder="ТВОЁ ИМЯ"><select id="detailReviewRating" aria-label="Оценка"><option value="5">★★★★★　5 / ОТЛИЧНО</option><option value="4">★★★★☆　4 / ХОРОШО</option><option value="3">★★★☆☆　3 / НОРМАЛЬНО</option><option value="2">★★☆☆☆　2 / НЕ ОЧЕНЬ</option><option value="1">★☆☆☆☆　1 / ПЛОХО</option></select><textarea id="detailReviewText" maxlength="600" placeholder="РАССКАЖИ, ЧТО ТЕБЕ ПОНРАВИЛОСЬ..."></textarea><button onclick="submitProductReview('+Number(p.id)+')">ОПУБЛИКОВАТЬ ОТЗЫВ <span>↗</span></button></div><div class="detail-local-note">✦ Отзывы пока сохраняются только в этом браузере и не видны другим покупателям.</div></div><div class="vibe-review-list-head"><span>02 / ГОЛОС ПОКУПАТЕЛЕЙ</span><span>VIBESTYLE SELECT</span></div><div id="detailReviewsList" class="vibe-review-list">'+renderProductReviews(reviews)+'</div></section>';
  document.getElementById('productDetailModal').classList.add('open');document.body.style.overflow='hidden';
 }
 function renderProductReviews(reviews){
