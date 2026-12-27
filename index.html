@@ -158,6 +158,7 @@ footer{background:#171717;color:white;padding:40px 5vw;display:flex;justify-cont
 'use strict';
 const SUPABASE_URL='https://tlwediaktrkjrplrooui.supabase.co';
 const SUPABASE_FUNCTION_URL='https://tlwediaktrkjrplrooui.supabase.co/functions/v1/Create-order-v2';
+const YOOKASSA_FUNCTION_URL='https://tlwediaktrkjrplrooui.supabase.co/functions/v1/create-yookassa-payment';
 const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsd2VkaWFrdHJranJwbHJvb3VpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzQ5NzYsImV4cCI6MjExMzcxMDk3Nn0.P1Wt0HY9alIEjx8KKplVfKNltperATjpBCyhDSqIaM0';
 if(!window.supabase) alert('Не загрузилась библиотека Supabase. Проверь подключение к интернету и обнови страницу.');
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
@@ -388,14 +389,19 @@ document.getElementById('checkoutForm').addEventListener('submit',async e=>{
  const items=cart.map(x=>{const p=products.find(p=>Number(p.id)===Number(x.id));return{id:p.id,name:p.name,price:Number(p.price),quantity:x.qty,size:x.size,color:x.color,line_total:Number(p.price)*x.qty}});
  const total=items.reduce((s,x)=>s+x.line_total,0);
  const payload={customer_name:d.name,phone:d.phone,email:d.email||null,address:d.address,delivery_method:'Согласуется отдельно',items,total,comment:d.comment||''};
- b.disabled=true;b.textContent='ОТПРАВЛЯЕМ...';
+ b.disabled=true;b.textContent='СОЗДАЁМ ЗАКАЗ...';
  try{
   const r=await fetch(SUPABASE_FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+SUPABASE_ANON_KEY,'apikey':SUPABASE_ANON_KEY},body:JSON.stringify(payload)});
   let j={};try{j=await r.json()}catch(_){}
   if(!r.ok||j.success===false)throw Error(j.message||j.error||'Ошибка сервера '+r.status);
-  document.getElementById('successBox').style.display='block';
-document.getElementById('successBox').textContent='Заказ №'+(j.order_id||j.id||'не указан')+' успешно оформлен! Сохраните номер для отслеживания.';  f.style.display='none';cart=[];updateCart();
- }catch(err){alert('Не удалось отправить заказ: '+(err.message||err))}
+  if(!j.order_id)throw Error('Заказ создан, но сервер не вернул номер заказа.');
+  b.textContent='ГОТОВИМ ОПЛАТУ...';
+  const pr=await fetch(YOOKASSA_FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+SUPABASE_ANON_KEY,'apikey':SUPABASE_ANON_KEY},body:JSON.stringify({order_id:j.order_id})});
+  let pj={};try{pj=await pr.json()}catch(_){}
+  if(!pr.ok||!pj.confirmation_url)throw Error(pj.error||'Заказ создан, но тестовую оплату создать не удалось. Номер заказа: '+j.order_id);
+  localStorage.setItem('vibestyle_test_payment',JSON.stringify({order_id:j.order_id,payment_id:pj.payment_id}));
+  window.location.href=pj.confirmation_url;
+ }catch(err){alert('Не удалось перейти к оплате: '+(err.message||err))}
  finally{b.disabled=false;b.textContent='Подготовить заказ'}
 });
 function resetProductForm(){let f=document.getElementById('adminProductForm');f.reset();f.elements.id.value='';f.elements.size.value='XS–XL';document.getElementById('productFormTitle').textContent='Добавить товар'}
