@@ -884,6 +884,71 @@ body.cart-open{overflow:hidden}
 .product-card{cursor:pointer}.product-card .add-btn,.product-card .heart{position:relative;z-index:4}
 .product-detail-modal{display:none;position:fixed;inset:0;z-index:1200;background:#080706d9;backdrop-filter:blur(7px);padding:18px;overflow:auto;align-items:center;justify-content:center}.product-detail-modal.open{display:flex}.product-detail-box{width:min(980px,100%);max-height:calc(100dvh - 36px);overflow:auto;background:linear-gradient(135deg,#f3e8d9,#e7d7c2);color:#211a13;border:1px solid #bca88f;border-radius:17px;box-shadow:0 25px 90px #0009;position:relative}.product-detail-close{position:sticky;top:10px;float:right;z-index:5;margin:10px 10px -52px 0;width:42px;height:42px;border:0;border-radius:50%;background:#171411;color:#f5eadb;font-size:27px}.product-detail-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;padding:26px}.product-detail-image{width:100%;aspect-ratio:.95;object-fit:cover;border-radius:12px;background:#d8c8b4}.product-detail-kicker{font-size:10px;letter-spacing:2px;color:#8a7256;font-weight:900;margin:8px 0}.product-detail-name{font-size:clamp(23px,4vw,36px);line-height:1.05;margin:8px 0 12px}.product-detail-price{font-size:28px;font-weight:1000;margin:10px 0}.product-detail-desc{font-size:13px;line-height:1.7;color:#665440}.product-detail-chips{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}.product-detail-chip{border:1px solid #c5b194;border-radius:20px;padding:7px 11px;font-size:10px;color:#5d4c38}.product-detail-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.product-detail-actions button{padding:13px 17px;border:1px solid #171411;background:#171411;color:#f5eadb;font-size:10px;font-weight:900;letter-spacing:.8px}.product-detail-actions .detail-fav{background:transparent;color:#211a13}.product-detail-lower{padding:0 26px 26px}.detail-rating-line{display:flex;align-items:center;gap:10px;margin:8px 0 18px}.detail-stars{color:#a87937;letter-spacing:2px;font-size:19px}.detail-section-title{font-size:15px;letter-spacing:1.3px;font-weight:1000;margin:18px 0 10px}.detail-review-form{display:grid;gap:9px;background:#f8f0e5;border:1px solid #d2bea3;border-radius:12px;padding:14px}.detail-review-form input,.detail-review-form textarea{width:100%;border:1px solid #c9b79f;background:#fffaf3;color:#211a13;border-radius:7px;padding:11px;font:inherit;font-size:13px}.detail-review-form textarea{min-height:75px;resize:vertical}.detail-review-form select{width:max-content;border:1px solid #c9b79f;background:#fffaf3;padding:9px;border-radius:7px;color:#211a13}.detail-review-form button{justify-self:start;border:0;background:#171411;color:#f5eadb;padding:12px 18px;font-size:10px;font-weight:900;letter-spacing:1px}.detail-review{border-bottom:1px solid #d4c3ad;padding:12px 0}.detail-review b{font-size:12px}.detail-review p{font-size:12px;line-height:1.6;color:#665440;margin:6px 0}.detail-review small{font-size:10px;color:#8b765d}.detail-no-reviews{font-size:12px;color:#806d55;padding:14px 0}.detail-local-note{font-size:10px;color:#89745b;margin-top:9px;line-height:1.5}
 @media(max-width:700px){.product-detail-modal{padding:8px}.product-detail-box{max-height:calc(100dvh - 16px);border-radius:12px}.product-detail-top{grid-template-columns:1fr;gap:12px;padding:15px}.product-detail-image{aspect-ratio:1.15;max-height:320px}.product-detail-lower{padding:0 15px 18px}.product-detail-close{width:38px;height:38px;margin:8px 8px -46px 0}.product-detail-name{font-size:25px}}
+
+/* VIBESTYLE complete product card upgrade */
+.product-detail-box{width:min(1120px,100%);background:#f0e5d5;border:1px solid #c9b394;border-radius:20px}
+.product-detail-top{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:0;padding:0}
+.product-detail-image{height:100%;min-height:570px;max-height:720px;aspect-ratio:auto;border-radius:0;object-fit:cover}
+.product-detail-top>div{padding:48px 42px 32px}
+.product-detail-kicker{display:flex;align-items:center;gap:10px}
+.product-detail-kicker:before{content:"";width:28px;height:2px;background:#a78a66}
+.product-detail-name{font-size:clamp(28px,3.2vw,43px);letter-spacing:-1.3px;margin:15px 0 10px}
+.product-detail-price{font-size:32px;margin:19px 0}
+.product-detail-desc{font-size:13px;max-width:440px}
+.detail-option-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px}
+.detail-option-head .detail-section-label{font-size:10px;font-weight:1000;letter-spacing:1.6px}
+.size-guide-open{border:0;border-bottom:1px solid #9e8768;background:none;color:#66523b;padding:3px 0;font-size:10px;font-weight:900;letter-spacing:.5px}
+.detail-size-grid{display:flex;gap:8px;flex-wrap:wrap}
+.detail-size-btn{min-width:48px;padding:12px 13px;border:1px solid #c4b095;border-radius:5px;background:#f8f1e7;color:#211a13;font-size:12px;font-weight:900}
+.detail-size-btn.active{background:#171411;color:#f5eadb;border-color:#171411;box-shadow:0 3px 9px #0002}
+.detail-size-btn:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.detail-color-grid{display:flex;gap:10px;flex-wrap:wrap}
+.detail-color-option{display:flex;align-items:center;gap:7px;border:1px solid transparent;background:transparent;padding:5px 8px 5px 5px;border-radius:30px;font-size:10px;color:#554737}
+.detail-color-option.active{border-color:#9c876b;background:#f8f1e7}
+.detail-color-dot{width:22px;height:22px;border-radius:50%;border:1px solid #9c8b76;display:block;box-shadow:inset 0 0 0 2px #ffffff55}
+.detail-stock-line{display:flex;align-items:center;gap:8px;font-size:10px;color:#60734e;margin-top:16px;font-weight:900}
+.detail-stock-line:before{content:"";width:7px;height:7px;background:#71875c;border-radius:50%}
+.detail-cta-row{display:flex;gap:9px;margin-top:18px}
+.detail-cta-row .product-detail-actions{flex:1;margin:0}
+.detail-cta-row .product-detail-actions button:first-child{width:100%;min-height:49px;border-radius:3px}
+.detail-cta-row .detail-fav{min-width:52px;border-radius:50%;font-size:19px}
+.detail-points{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:24px;padding-top:18px;border-top:1px solid #d1bea5}
+.detail-point{font-size:9px;line-height:1.5;color:#75634e}
+.detail-point b{display:block;color:#211a13;font-size:10px;margin-bottom:4px;letter-spacing:.5px}
+.detail-extra-info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 28px 25px}
+.detail-info-card{background:#e8dac7;border:1px solid #d3c0a5;padding:15px;border-radius:9px}
+.detail-info-card b{display:block;font-size:10px;letter-spacing:1px;margin-bottom:7px}
+.detail-info-card p{font-size:10px;line-height:1.55;color:#685844;margin:0}
+.size-guide-layer{display:none;position:fixed;inset:0;z-index:1400;background:#080706d9;backdrop-filter:blur(5px);padding:16px;align-items:center;justify-content:center}
+.size-guide-layer.open{display:flex}
+.size-guide-card{width:min(680px,100%);max-height:90vh;overflow:auto;background:#f0e5d5;color:#211a13;border:1px solid #bca88f;border-radius:16px;padding:25px;box-shadow:0 25px 80px #0009}
+.size-guide-head{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.size-guide-head h3{margin:0;font-size:19px;letter-spacing:1px}
+.size-guide-close{border:0;border-radius:50%;width:36px;height:36px;background:#171411;color:#f5eadb;font-size:23px}
+.size-guide-card>p{font-size:11px;line-height:1.6;color:#6b5b48}
+.size-guide-table{width:100%;border-collapse:collapse;margin:15px 0;font-size:11px}
+.size-guide-table th,.size-guide-table td{padding:12px 9px;text-align:center;border-bottom:1px solid #d2c0a7}
+.size-guide-table th{background:#e3d3bd;font-size:10px;letter-spacing:.7px}
+.size-guide-table td:first-child,.size-guide-table th:first-child{text-align:left;font-weight:900}
+.size-guide-tip{background:#e5d6c1;padding:13px;border-left:3px solid #927653;font-size:10px;line-height:1.6;color:#5d4d3a}
+@media(max-width:700px){
+ .product-detail-modal{padding:7px;align-items:flex-start}
+ .product-detail-box{max-height:calc(100dvh - 14px);border-radius:14px}
+ .product-detail-top{grid-template-columns:1fr}
+ .product-detail-image{height:300px;min-height:0;max-height:360px;aspect-ratio:1.2}
+ .product-detail-top>div{padding:23px 18px 22px}
+ .product-detail-name{font-size:27px}
+ .product-detail-price{font-size:28px;margin:14px 0}
+ .detail-option-head{margin:18px 0 9px}
+ .detail-size-btn{min-width:43px;padding:11px 10px}
+ .detail-extra-info{grid-template-columns:1fr;padding:0 16px 18px}
+ .detail-info-card{padding:12px}
+ .product-detail-lower{padding:0 17px 20px}
+ .size-guide-card{padding:17px 12px;border-radius:12px}
+ .size-guide-table{font-size:10px}
+ .size-guide-table th,.size-guide-table td{padding:10px 5px}
+}
+
 </style>
 </head>
 <body>
@@ -901,7 +966,7 @@ body.cart-open{overflow:hidden}
 <div class="cart-workspace"><section class="cart-main" id="cartBasketView"><div class="cart-section-title"><div><span>ТВОИ ВЕЩИ</span><small>ПРОВЕРЬ РАЗМЕР И ЦВЕТ ПЕРЕД ЗАКАЗОМ</small></div><button class="clear-cart" onclick="clearCart()">ОЧИСТИТЬ КОРЗИНУ</button></div><div class="cart-items" id="cartItems"></div><div class="cart-tools" id="cartTools" style="display:none"><button type="button" onclick="copyCartContents()">СКОПИРОВАТЬ СОСТАВ</button><button type="button" onclick="moveAllCartToFavorites()">♡ СОХРАНИТЬ ВСЁ В ИЗБРАННОЕ</button></div></section>
 <section class="cart-main cart-favorites-view" id="cartFavoritesView" style="display:none"><div class="cart-section-title"><div><span>СОХРАНЁННЫЕ ВЕЩИ</span><small>ТВОЯ ЛИЧНАЯ ПОДБОРКА VIBESTYLE</small></div></div><div class="cart-favorites-grid" id="cartFavoritesGrid"></div></section></div>
 <div class="cart-bottom" id="cartBottom"></div><div class="cart-ribbon">VIBESTYLE • СТИЛЬ • КАЧЕСТВО • УВЕРЕННОСТЬ</div></div>
-<div class="product-detail-modal" id="productDetailModal" onclick="if(event.target===this)closeProductDetails()"><div class="product-detail-box"><button class="product-detail-close" onclick="closeProductDetails()" aria-label="Закрыть">×</button><div id="productDetailContent"></div></div></div>
+<div class="product-detail-modal" id="productDetailModal" onclick="if(event.target===this)closeProductDetails()"><div class="product-detail-box"><button class="product-detail-close" onclick="closeProductDetails()" aria-label="Закрыть">×</button><div id="productDetailContent"></div></div></div><div class="size-guide-layer" id="sizeGuideLayer" onclick="if(event.target===this)closeSizeGuide()"><div class="size-guide-card"><div class="size-guide-head"><h3>VIBESTYLE / ТАБЛИЦА РАЗМЕРОВ</h3><button class="size-guide-close" onclick="closeSizeGuide()" aria-label="Закрыть">×</button></div><p>Ориентировочные параметры тела в сантиметрах. У разных моделей посадка может отличаться — если сомневаешься между размерами, выбирай более свободный вариант.</p><table class="size-guide-table"><thead><tr><th>РАЗМЕР</th><th>ГРУДЬ</th><th>ТАЛИЯ</th><th>БЁДРА</th></tr></thead><tbody><tr><td>XS</td><td>80–84</td><td>60–64</td><td>86–90</td></tr><tr><td>S</td><td>84–88</td><td>64–68</td><td>90–94</td></tr><tr><td>M</td><td>88–94</td><td>68–74</td><td>94–100</td></tr><tr><td>L</td><td>94–100</td><td>74–80</td><td>100–106</td></tr><tr><td>XL</td><td>100–108</td><td>80–88</td><td>106–114</td></tr><tr><td>XXL</td><td>108–116</td><td>88–96</td><td>114–122</td></tr></tbody></table><div class="size-guide-tip">Как измерить: грудь — по самой широкой части, талию — по естественной линии талии, бёдра — по самой широкой части. Это универсальная ориентировочная таблица, не подтверждённая производителем конкретной вещи.</div></div></div>
 <div class="modal" id="adminModal"><div class="modal-box"><div class="modal-head"><h2>VIBESTYLE / АДМИН</h2><button class="close" onclick="closeAdmin()">×</button></div><div class="admin-hint">Каталог и заказы загружаются из общей базы Supabase. Доступ к управлению товарами и заказам — только для администраторов.</div><div class="admin-tabs"><button class="admin-tab active" id="tabProducts" onclick="showAdminTab('products')">ТОВАРЫ</button><button class="admin-tab" id="tabOrders" onclick="showAdminTab('orders')">ЗАКАЗЫ</button></div>
 <div id="adminProducts"><div class="admin-card"><h3 id="productFormTitle">Добавить товар</h3><form id="adminProductForm"><input type="hidden" name="id"><div class="admin-grid"><div class="field"><label>НАЗВАНИЕ *</label><input name="name" required></div><div class="field"><label>ЦЕНА, ₽ *</label><input name="price" type="number" min="1" required></div><div class="field"><label>КАТЕГОРИЯ</label><select name="category"><option>Женщинам</option><option>Мужчинам</option></select></div><div class="field"><label>РАЗМЕРЫ</label><input name="size" value="XS–XL"></div></div><div class="field"><label>ССЫЛКА НА ФОТО</label><input name="img" type="url"></div><div class="field"><label>МЕТКА</label><input name="tag"></div><button class="primary" type="submit">Сохранить товар</button> <button class="smallbtn" type="button" onclick="resetProductForm()">Очистить</button></form></div><div class="admin-card"><h3>Товары в каталоге</h3><div id="adminProductList"></div></div></div>
 <div id="adminOrders" style="display:none"><div class="admin-card"><h3>Поступившие заявки</h3><button class="smallbtn" onclick="renderAdminOrders()">Обновить</button><div id="adminOrderList"></div></div></div></div></div>
@@ -1144,11 +1209,40 @@ async function loadProducts(){
 const productReviewKey='vibestyle_product_reviews_v1';
 function getProductReviews(id){try{const all=JSON.parse(localStorage.getItem(productReviewKey)||'{}');return Array.isArray(all[id])?all[id]:[]}catch(_){return []}}
 function reviewStars(n){const k=Math.max(0,Math.min(5,Math.round(Number(n)||0)));return '★'.repeat(k)+'☆'.repeat(5-k)}
+let activeDetailProductId=null;
+let activeDetailSize='';
+let activeDetailColor='Чёрный';
+const detailColors=[{name:'Чёрный',hex:'#171717'},{name:'Белый',hex:'#f8f5ed'},{name:'Серый',hex:'#858585'},{name:'Бежевый',hex:'#c8b398'},{name:'Коричневый',hex:'#65452f'}];
+function getAvailableSizes(p){
+ const raw=String(p.size||'XS–XL').toUpperCase().replace(/Ё/g,'Е');
+ const sizes=['XXS','XS','S','M','L','XL','XXL','XXXL','ONE SIZE'];
+ if(raw.includes('ONE SIZE')||raw.includes('ЕДИНЫЙ'))return ['ONE SIZE'];
+ const found=sizes.filter(v=>new RegExp('(^|[^A-Z])'+v+'([^A-Z]|$)').test(raw));
+ if(found.length)return found;
+ const range=raw.match(/(XXS|XXL|XXXL|XS|S|M|L|XL)\s*[–—-]\s*(XXS|XXL|XXXL|XS|S|M|L|XL)/);
+ if(range){const order=['XXS','XS','S','M','L','XL','XXL','XXXL'];return order.slice(order.indexOf(range[1]),order.indexOf(range[2])+1)}
+ return ['XS','S','M','L','XL'];
+}
+function selectDetailSize(size){activeDetailSize=size;document.querySelectorAll('.detail-size-btn').forEach(b=>b.classList.toggle('active',b.dataset.size===size))}
+function selectDetailColor(color){activeDetailColor=color;document.querySelectorAll('.detail-color-option').forEach(b=>b.classList.toggle('active',b.dataset.color===color));const n=document.getElementById('detailSelectedColor');if(n)n.textContent=color}
+function openSizeGuide(){document.getElementById('sizeGuideLayer').classList.add('open')}
+function closeSizeGuide(){document.getElementById('sizeGuideLayer').classList.remove('open')}
+function addSelectedProductToCart(id){
+ if(!activeDetailSize){alert('Сначала выбери размер.');return}
+ addToCart(id,activeDetailSize,activeDetailColor);
+ closeProductDetails();
+ openCart('basket');
+}
 function openProductDetails(id){
  const p=products.find(x=>Number(x.id)===Number(id));if(!p)return;
+ activeDetailProductId=Number(id);
+ const sizes=getAvailableSizes(p);
+ if(!sizes.includes(activeDetailSize))activeDetailSize=sizes[0];
  const reviews=getProductReviews(id),avg=reviews.length?reviews.reduce((sum,r)=>sum+Number(r.rating||0),0)/reviews.length:0;
  const content=document.getElementById('productDetailContent');
- content.innerHTML='<div class="product-detail-top"><img class="product-detail-image" src="'+esc(p.img||'')+'" alt="'+esc(p.name)+'"><div><div class="product-detail-kicker">VIBESTYLE / PRODUCT DETAILS</div><h2 class="product-detail-name">'+esc(p.name)+'</h2><div class="detail-rating-line"><span class="detail-stars">'+reviewStars(avg)+'</span><b>'+(reviews.length?avg.toFixed(1).replace('.',',')+'/5':'Пока без оценок')+'</b><small>('+reviews.length+' отзывов)</small></div><div class="product-detail-price">'+rub(p.price)+'</div><p class="product-detail-desc">Стильная вещь из каталога VIBESTYLE. Добавь её в корзину, сохрани в избранное или оставь отзыв.</p><div class="product-detail-chips"><span class="product-detail-chip">'+esc(p.category||'VIBESTYLE')+'</span><span class="product-detail-chip">Размеры: '+esc(p.size||'уточняются')+'</span>'+(p.tag?'<span class="product-detail-chip">'+esc(p.tag)+'</span>':'')+'</div><div class="product-detail-actions"><button onclick="addToCart('+Number(p.id)+');closeProductDetails()">ДОБАВИТЬ В КОРЗИНУ →</button><button class="detail-fav" onclick="toggleFavorite('+Number(p.id)+');openProductDetails('+Number(p.id)+')">'+(favorites.includes(Number(p.id))?'♥ В ИЗБРАННОМ':'♡ В ИЗБРАННОЕ')+'</button></div></div></div><div class="product-detail-lower"><div class="detail-section-title">ОЦЕНКИ И ОТЗЫВЫ</div><div class="detail-review-form"><b>ОСТАВИТЬ СВОЙ ОТЗЫВ</b><input id="detailReviewName" maxlength="40" placeholder="Твоё имя"><select id="detailReviewRating" aria-label="Оценка"><option value="5">★★★★★ — Отлично</option><option value="4">★★★★☆ — Хорошо</option><option value="3">★★★☆☆ — Нормально</option><option value="2">★★☆☆☆ — Не очень</option><option value="1">★☆☆☆☆ — Плохо</option></select><textarea id="detailReviewText" maxlength="600" placeholder="Поделись впечатлением о товаре..."></textarea><button onclick="submitProductReview('+Number(p.id)+')">ОПУБЛИКОВАТЬ ОТЗЫВ</button></div><div class="detail-local-note">Пока отзывы сохраняются только в этом браузере и не видны другим покупателям. Публичные отзывы подключим отдельно к общей базе.</div><div id="detailReviewsList">'+renderProductReviews(reviews)+'</div></div>';
+ const sizeButtons=sizes.map(size=>'<button type="button" class="detail-size-btn '+(activeDetailSize===size?'active':'')+'" data-size="'+esc(size)+'" onclick="selectDetailSize(\''+esc(size)+'\')">'+esc(size)+'</button>').join('');
+ const colorButtons=detailColors.map(c=>'<button type="button" class="detail-color-option '+(activeDetailColor===c.name?'active':'')+'" data-color="'+esc(c.name)+'" onclick="selectDetailColor(\''+esc(c.name)+'\')"><span class="detail-color-dot" style="background:'+c.hex+'"></span>'+esc(c.name)+'</button>').join('');
+ content.innerHTML='<div class="product-detail-top"><img class="product-detail-image" src="'+esc(p.img||'')+'" alt="'+esc(p.name)+'"><div><div class="product-detail-kicker">VIBESTYLE / SELECT YOUR STYLE</div><h2 class="product-detail-name">'+esc(p.name)+'</h2><div class="detail-rating-line"><span class="detail-stars">'+reviewStars(avg)+'</span><b>'+(reviews.length?avg.toFixed(1).replace('.',',')+'/5':'Новый товар')+'</b><small>('+reviews.length+' отзывов)</small></div><div class="product-detail-price">'+rub(p.price)+'</div><p class="product-detail-desc">Выбери свой размер и цвет — мы бережно подготовим вещь к отправке. Стиль, комфорт и уверенность в каждой детали.</p><div class="product-detail-chips"><span class="product-detail-chip">'+esc(p.category||'VIBESTYLE')+'</span>'+(p.tag?'<span class="product-detail-chip">'+esc(p.tag)+'</span>':'')+'<span class="product-detail-chip">VIBESTYLE EDITION</span></div><div class="detail-option-head"><span class="detail-section-label">ВЫБЕРИ РАЗМЕР</span><button type="button" class="size-guide-open" onclick="openSizeGuide()">ТАБЛИЦА РАЗМЕРОВ ↗</button></div><div class="detail-size-grid">'+sizeButtons+'</div><div class="detail-option-head"><span class="detail-section-label">ЦВЕТ</span><span id="detailSelectedColor" style="font-size:10px;color:#75634e">'+esc(activeDetailColor)+'</span></div><div class="detail-color-grid">'+colorButtons+'</div><div class="detail-stock-line">Можно добавить в корзину</div><div class="detail-cta-row"><div class="product-detail-actions"><button type="button" onclick="addSelectedProductToCart('+Number(p.id)+')">ДОБАВИТЬ В КОРЗИНУ →</button></div><button type="button" class="detail-fav" onclick="toggleFavorite('+Number(p.id)+');openProductDetails('+Number(p.id)+')" aria-label="Избранное">'+(favorites.includes(Number(p.id))?'♥':'♡')+'</button></div><div class="detail-points"><div class="detail-point"><b>01 / ПОДБОР</b>Выбери размер и цвет</div><div class="detail-point"><b>02 / ЗАКАЗ</b>Проверь детали в корзине</div><div class="detail-point"><b>03 / ДОСТАВКА</b>Согласуем отправку</div></div></div></div><div class="detail-extra-info"><div class="detail-info-card"><b>ПОСАДКА И КОМФОРТ</b><p>Ориентируйся на привычную посадку и таблицу размеров. Если любишь свободный стиль — рассмотри размер больше.</p></div><div class="detail-info-card"><b>ПЕРЕД ПОКУПКОЙ</b><p>Проверь выбранные размер и цвет перед добавлением товара в корзину.</p></div><div class="detail-info-card"><b>VIBESTYLE CARE</b><p>Следуй рекомендациям на ярлыке изделия, чтобы вещь дольше сохраняла форму и цвет.</p></div></div><div class="product-detail-lower"><div class="detail-section-title">ОЦЕНКИ И ОТЗЫВЫ</div><div class="detail-review-form"><b>ОСТАВИТЬ СВОЙ ОТЗЫВ</b><input id="detailReviewName" maxlength="40" placeholder="Твоё имя"><select id="detailReviewRating" aria-label="Оценка"><option value="5">★★★★★ — Отлично</option><option value="4">★★★★☆ — Хорошо</option><option value="3">★★★☆☆ — Нормально</option><option value="2">★★☆☆☆ — Не очень</option><option value="1">★☆☆☆☆ — Плохо</option></select><textarea id="detailReviewText" maxlength="600" placeholder="Поделись впечатлением о товаре..."></textarea><button onclick="submitProductReview('+Number(p.id)+')">ОПУБЛИКОВАТЬ ОТЗЫВ</button></div><div class="detail-local-note">Отзывы пока сохраняются только в этом браузере и не видны другим покупателям.</div><div id="detailReviewsList">'+renderProductReviews(reviews)+'</div></div>';
  document.getElementById('productDetailModal').classList.add('open');document.body.style.overflow='hidden';
 }
 function renderProductReviews(reviews){
@@ -1163,17 +1257,12 @@ function submitProductReview(id){
  localStorage.setItem(productReviewKey,JSON.stringify(all));openProductDetails(id);
 }
 function closeProductDetails(){document.getElementById('productDetailModal').classList.remove('open');document.body.style.overflow=''}
-function addToCart(id){
+function addToCart(id,size,color){
  const p=products.find(x=>Number(x.id)===Number(id));
  if(!p)return;
  let x=cart.find(x=>Number(x.id)===Number(id));
- if(x)x.qty++;
- else cart.push({
-  id:p.id,
-  qty:1,
-  size:(p.size||'XS–XL').split('–')[0],
-  color:p.color||'Чёрный'
- });
+ if(x){x.qty++;if(size)x.size=size;if(color)x.color=color}
+ else cart.push({id:p.id,qty:1,size:size||(p.size||'XS–XL').split('–')[0],color:color||p.color||'Чёрный'});
  updateCart();
 }
 
