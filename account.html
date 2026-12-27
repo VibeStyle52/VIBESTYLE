@@ -1568,6 +1568,56 @@ body.cart-open{overflow:hidden}
 @media print{body.receipt-print{background:#fff!important}body.receipt-print>*:not(#digitalReceiptModal){display:none!important}body.receipt-print #digitalReceiptModal{display:block!important;position:static!important;inset:auto!important;padding:0!important;background:#fff!important;backdrop-filter:none!important;overflow:visible!important}body.receipt-print .vs-receipt-shell{width:100%!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;border:0!important;padding:8mm!important;margin:0 auto!important}body.receipt-print .vs-receipt-close,body.receipt-print .vs-receipt-actions{display:none!important}@page{size:A5 portrait;margin:8mm}}
 
 body{background:#080808;color:#f5eee4;min-height:100vh}.account-page{min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:34px 16px}.account-shell{width:min(1100px,100%);background:#f2e7d6;color:#17130d;border:1px solid #c8b69d;border-radius:16px;overflow:hidden}.profile-topline{position:relative}.account-back{display:grid;place-items:center;text-decoration:none;color:#f4e8d8;background:#15120f;border-radius:50%;width:36px;height:36px;font-size:24px}.profile-tabs{flex-wrap:wrap}.profile-tab{cursor:pointer}.profile-panel{display:none}.profile-panel.active{display:block}.profile-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-orders{min-height:100px}.profile-auth-view{min-height:580px}@media(max-width:650px){.account-page{padding:10px 7px}.account-shell{border-radius:10px}.profile-auth-view{grid-template-columns:1fr!important}.profile-auth-art{min-height:220px!important}.profile-tabs{gap:6px}.profile-tab{font-size:9px!important;padding:10px 8px!important}}
+
+/* Standalone account layout — full-width dashboard, not a floating modal */
+html,body{min-height:100%;background:#090909}
+.account-page{display:block;width:100%;min-height:100vh;padding:0 0 56px;background:#090909}
+.account-shell{width:100%;max-width:none;min-height:100vh;margin:0 auto;border:0;border-radius:0;overflow:visible;background:#eee4d5;color:#171411;box-shadow:none}
+.account-shell .profile-topline{height:58px;padding:0 clamp(18px,4vw,64px);background:#090909;border-bottom:1px solid #6b5942;color:#d4c0a3}
+.account-shell .account-back{margin-left:auto}
+.account-shell .profile-account-view{display:block!important;max-width:1440px;margin:0 auto;padding:0 clamp(18px,4vw,64px) 48px}
+.account-shell .profile-hero{margin:0 -1px;padding:48px 0 34px;border-color:#c9b99f;color:#171411}
+.account-shell .profile-identity p{color:#716657}
+.account-shell .profile-member-tag{color:#8c6b43}
+.account-shell .profile-hero-mark{color:#b69a7544}
+.account-shell .profile-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:22px 0}
+.account-shell .profile-stat{background:#e5d7c3;border:1px solid #cbb99f;padding:20px 22px;color:#171411}
+.account-shell .profile-stat span,.account-shell .profile-stat small{color:#756958}
+.account-shell .profile-tabs{position:sticky;top:0;z-index:4;display:flex;flex-wrap:nowrap;overflow-x:auto;background:#eee4d5;border-top:1px solid #c9b99f;border-bottom:1px solid #c9b99f;gap:4px}
+.account-shell .profile-tab{flex:0 0 auto;color:#716657;padding:18px 19px;font-size:10px}
+.account-shell .profile-tab.active{color:#171411;border-color:#171411;background:#e4d5bf}
+.account-shell .profile-panel{min-height:360px;padding:32px 0 20px;color:#171411}
+.account-shell .profile-panel-heading{margin-bottom:24px}
+.account-shell .profile-panel-heading>div>span{color:#8c6b43}
+.account-shell .profile-panel-heading h3{font-size:clamp(25px,3vw,36px);letter-spacing:-.7px}
+.account-shell .profile-panel-mark{color:#8b7659}
+.account-shell .profile-overview-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.account-shell .profile-feature{min-height:190px;background:#171411;color:#f1e5d5;border:1px solid #574630;padding:24px}
+.account-shell .profile-shop-link{text-decoration:none}
+.account-shell .profile-orders{display:grid;grid-template-columns:1fr;gap:12px;max-width:100%;width:100%}
+.account-shell .profile-order-card{width:100%;background:#171411;color:#f1e5d5;border:1px solid #5b4933}
+.account-shell .profile-order-card summary{grid-template-columns:minmax(0,1fr) auto;gap:9px 18px;padding:20px 22px}
+.account-shell .profile-order-card summary>b{font-size:20px}
+.account-shell .profile-order-body{border-color:#594832}
+.account-shell .profile-order-item{border-color:#30291f}
+.account-shell .profile-details-form,.account-shell .profile-security-note,.account-shell .profile-address-card,.account-shell .profile-address-empty{max-width:760px}
+.account-shell .profile-footer{margin-top:42px;border-top:1px solid #c9b99f;padding:22px 0;color:#786b5b}
+@media(max-width:760px){
+ .account-shell .profile-topline{height:52px;padding:0 16px}
+ .account-shell .profile-account-view{padding:0 16px 34px}
+ .account-shell .profile-hero{padding:32px 0 25px;gap:13px}
+ .account-shell .profile-avatar{width:54px;height:54px;font-size:25px}
+ .account-shell .profile-hero-mark{font-size:48px}
+ .account-shell .profile-stat-grid{gap:8px;padding:14px 0}
+ .account-shell .profile-stat{padding:14px 12px}
+ .account-shell .profile-tab{padding:15px 12px;font-size:9px}
+ .account-shell .profile-panel{min-height:300px;padding-top:25px}
+ .account-shell .profile-overview-grid{grid-template-columns:1fr;gap:10px}
+ .account-shell .profile-feature{min-height:150px}
+ .account-shell .profile-order-card summary{padding:15px;gap:7px 10px}
+ .account-shell .profile-order-item{align-items:flex-start;flex-direction:column;gap:4px}
+ .account-shell .profile-footer{gap:8px;flex-wrap:wrap;font-size:9px}
+}
 </style></head><body><main class="account-page" id="accountPage">
   <div class="profile-shell account-shell">
     <div class="profile-topline"><span>VIBESTYLE / PRIVATE SPACE</span><span>YOUR STYLE · YOUR RULES</span><a class="account-back" href="./index.html" aria-label="Вернуться в магазин">×</a></div>
@@ -1610,8 +1660,7 @@ body{background:#080808;color:#f5eee4;min-height:100vh}.account-page{min-height:
           <button class="profile-feature" onclick="showProfileTab('orders',document.querySelector('.profile-tab:nth-child(2)'))"><span class="profile-feature-no">01</span><b>ИСТОРИЯ ЗАКАЗОВ</b><small>Проверяй состав и статус своих покупок.</small><i>ОТКРЫТЬ →</i></button>
           <button class="profile-feature" onclick="showProfileTab('details',document.querySelector('.profile-tab:nth-child(3)'))"><span class="profile-feature-no">02</span><b>ЛИЧНЫЕ ДАННЫЕ</b><small>Имя и телефон для удобного оформления.</small><i>ИЗМЕНИТЬ →</i></button>
         </div>
-        <button onclick="closeProfile();document.getElementById('products').scrollIntoView({behavior:'smooth'})">В КАТАЛОГ ↗</button></div>
-        <button onclick="openAdmin()">АДМИН-ПАНЕЛЬ →</button></div>
+        <a class="profile-feature profile-shop-link" href="./index.html#products"><span class="profile-feature-no">03</span><b>ВЕРНУТЬСЯ В МАГАЗИН</b><small>Открой каталог и найди свой следующий образ.</small><i>В КАТАЛОГ →</i></a>
       </section>
       <section class="profile-panel" id="profileTabOrders"><div class="profile-panel-heading"><div><span>02 / ORDER HISTORY</span><h3>МОИ ЗАКАЗЫ</h3></div></div><div id="myOrders" class="profile-orders"><p>Загружаем заказы...</p></div></section>
             <section class="profile-panel" id="profileTabDetails"><div class="profile-panel-heading"><div><span>04 / ACCOUNT DETAILS</span><h3>МОИ ДАННЫЕ</h3></div></div><form id="profileDetailsForm" class="profile-details-form"><div class="field"><label>ИМЯ И ФАМИЛИЯ</label><input name="full_name" maxlength="80" placeholder="Как к тебе обращаться"></div><div class="field"><label>ТЕЛЕФОН</label><input name="phone" type="tel" maxlength="30" placeholder="+7 ..."></div><div class="field profile-email-field"><label>ЭЛЕКТРОННАЯ ПОЧТА</label><input id="profileEmailReadonly" type="email" disabled></div><button class="profile-primary" type="submit" id="profileSaveButton">СОХРАНИТЬ ИЗМЕНЕНИЯ →</button><p id="profileSaveMessage" class="profile-auth-message"></p></form><div class="profile-security-note">ДАННЫЕ АККАУНТА<br><span>Почта используется для входа и поиска твоих заказов. Изменить её можно через отдельное подтверждение адреса.</span></div></section>
