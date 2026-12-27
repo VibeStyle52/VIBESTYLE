@@ -289,6 +289,54 @@
  .site-header:after{right:2%;top:8px;transform:none;font-size:7px;letter-spacing:1.3px;opacity:.5}
 }
 
+
+/* VIBESTYLE editorial backdrop behind collections and product cards */
+.category-showcase,.products-section{
+ position:relative;isolation:isolate;overflow:hidden;
+ background-color:#100e0b!important;
+ background-image:
+  radial-gradient(ellipse at 12% 45%,#80634555 0%,transparent 34%),
+  radial-gradient(ellipse at 88% 18%,#5e493333 0%,transparent 35%),
+  repeating-linear-gradient(132deg,transparent 0 54px,#d8c19a0b 55px,#d8c19a0b 56px,transparent 57px 108px),
+  linear-gradient(115deg,#211a12 0%,#11100e 44%,#1b160f 100%)!important;
+}
+.category-showcase:before,.products-section:before{
+ content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 8% 50%,transparent 0 105px,#d6b98a24 106px 107px,transparent 108px 138px,#d6b98a16 139px 140px,transparent 141px),
+  radial-gradient(ellipse at 92% 70%,transparent 0 145px,#d6b98a20 146px 147px,transparent 148px 180px,#d6b98a12 181px 182px,transparent 183px);
+ opacity:.9;
+}
+.category-showcase:after,.products-section:after{
+ content:"V / S";position:absolute;z-index:-1;right:3.5%;top:20px;
+ color:#d7c09a;font-size:clamp(72px,12vw,170px);font-weight:1000;
+ font-style:italic;letter-spacing:-12px;line-height:1;
+ opacity:.055;pointer-events:none;
+}
+.category-showcase{padding-top:34px!important;padding-bottom:30px!important;border-top:1px solid #bda27b55;border-bottom:1px solid #bda27b55}
+.products-section{padding-top:32px!important}
+.products-section .section-heading h2{color:#f3e7d6;text-shadow:0 2px 18px #d6b98a22}
+.products-section .section-heading h2:before{color:#d6b98a}
+.products-section .see-all{color:#eadbc5;border-bottom:1px solid #bda27b;padding:7px 0}
+.products-section .section-categories button{background:#211b14;color:#e8d9c4;border:1px solid #8e7655}
+.products-section .section-categories button.active{background:linear-gradient(135deg,#f0e2cc,#c6a77a);color:#17120c;border-color:#f0e2cc;box-shadow:0 4px 16px #c5a77b33}
+.products-section .product-card{box-shadow:0 12px 30px #0007;border-color:#c8b18d;transition:transform .25s,box-shadow .25s}
+.products-section .product-card:hover{transform:translateY(-5px);box-shadow:0 18px 34px #0009,0 0 0 1px #d5bd9666}
+.category-showcase .category-head h2{color:#f0e3d1}
+.category-showcase .category-head p{color:#c6ae8b}
+.category-showcase .category-tile{box-shadow:0 10px 24px #0007;border-color:#b99d75}
+@media(max-width:760px){
+ .category-showcase,.products-section{
+  background-image:
+   radial-gradient(ellipse at 0% 40%,#80634544 0%,transparent 40%),
+   radial-gradient(ellipse at 100% 80%,#5e493333 0%,transparent 40%),
+   repeating-linear-gradient(132deg,transparent 0 36px,#d8c19a0a 37px,#d8c19a0a 38px,transparent 39px 72px),
+   linear-gradient(115deg,#211a12,#11100e 55%,#1b160f)!important;
+ }
+ .category-showcase:after,.products-section:after{right:4%;top:8px;font-size:82px;letter-spacing:-7px}
+ .products-section{padding-top:25px!important}
+}
+
 </style></head><body>
 <header class="site-header"><a class="brand" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'})">VIBESTYLE</a><span class="brand-note">YOUR STYLE<br>YOUR RULES</span><div class="head-sep"></div><nav class="nav"><a class="active" href="#"><span class="ico">⌂</span>Главная</a><a href="#products" onclick="showAllProducts()"><span class="ico">▦</span>Каталог</a><a href="#about"><span class="ico">ⓘ</span>О нас</a><a href="#delivery"><span class="ico">♧</span>Доставка</a><a href="#contacts"><span class="ico">✉</span>Контакты</a></nav><div class="head-actions"><button aria-label="Поиск" onclick="toggleSearch()" title="Поиск">⌕</button><button aria-label="Профиль" onclick="alert('Демо-версия профиля')">♙</button><button aria-label="Корзина" onclick="toggleCart()">🛒<span class="count" id="count">2</span></button></div></header>
 <div class="search-panel" id="searchPanel"><div class="search-inner"><span>⌕</span><input id="productSearch" type="search" placeholder="Найти худи, футболку, брюки..." oninput="searchProducts(this.value)"><button onclick="closeSearch()">×</button></div><p id="searchHint">Введите название товара или категорию</p></div>
