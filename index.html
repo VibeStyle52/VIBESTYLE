@@ -337,6 +337,27 @@
  .products-section{padding-top:25px!important}
 }
 
+
+/* Product gallery and size guide interactions */
+.detail-gallery{overflow:hidden}
+.gallery-main-wrap{position:relative}
+.gallery-main-wrap .gallery-nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border:1px solid #e8dccb;background:#171411d9;color:#f5eadb;border-radius:50%;font-size:23px;cursor:pointer;z-index:2;display:grid;place-items:center}
+.gallery-main-wrap .gallery-prev{left:14px}.gallery-main-wrap .gallery-next{right:14px}
+.gallery-thumbs{display:flex;gap:8px;padding:12px;background:#d2c4b1;overflow-x:auto}
+.gallery-thumb{width:62px;height:68px;flex:0 0 62px;padding:0;border:2px solid transparent;border-radius:5px;overflow:hidden;background:#eee;cursor:pointer;opacity:.72}
+.gallery-thumb.active{border-color:#171411;opacity:1}
+.gallery-thumb img{width:100%;height:100%;object-fit:cover}
+.detail-size-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 9px}
+.detail-size-head .detail-label{margin:0}
+.size-guide-trigger{border:0;background:transparent;color:#76634d;text-decoration:underline;text-underline-offset:3px;font-size:11px;font-weight:800;cursor:pointer}
+.size-guide{display:none;margin-top:12px;padding:15px;background:#e4d7c5;border:1px solid #c5b49d;border-radius:8px}
+.size-guide.open{display:block}
+.size-guide h4{margin:0 0 8px;font-size:12px;letter-spacing:1px}
+.size-guide p{font-size:11px;line-height:1.5;color:#6b5d4c;margin:0 0 10px}
+.size-guide table{width:100%;border-collapse:collapse;font-size:11px;text-align:center}
+.size-guide th,.size-guide td{padding:8px 5px;border-bottom:1px solid #cbbba5}
+.size-guide th{font-weight:900;color:#4e4031}
+@media(max-width:700px){.gallery-thumb{width:54px;height:58px;flex-basis:54px}.gallery-main-wrap .gallery-nav{width:34px;height:34px}}
 </style></head><body>
 <header class="site-header"><a class="brand" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'})">VIBESTYLE</a><span class="brand-note">YOUR STYLE<br>YOUR RULES</span><div class="head-sep"></div><nav class="nav"><a class="active" href="#"><span class="ico">⌂</span>Главная</a><a href="#products" onclick="showAllProducts()"><span class="ico">▦</span>Каталог</a><a href="#about"><span class="ico">ⓘ</span>О нас</a><a href="#delivery"><span class="ico">♧</span>Доставка</a><a href="#contacts"><span class="ico">✉</span>Контакты</a></nav><div class="head-actions"><button aria-label="Поиск" onclick="toggleSearch()" title="Поиск">⌕</button><button aria-label="Профиль" onclick="openProfile()">♙</button><button aria-label="Корзина" onclick="toggleCart()">🛒<span class="count" id="count">2</span></button></div></header>
 <div class="search-panel" id="searchPanel"><div class="search-inner"><span>⌕</span><input id="productSearch" type="search" placeholder="Найти худи, футболку, брюки..." oninput="searchProducts(this.value)"><button onclick="closeSearch()">×</button></div><p id="searchHint">Введите название товара или категорию</p></div>
@@ -353,7 +374,7 @@
  <div class="product-dialog" role="dialog" aria-modal="true" aria-label="Информация о товаре">
   <button class="modal-close" onclick="closeProduct()" aria-label="Закрыть">×</button>
   <div class="detail-top">
-   <div class="detail-gallery"><img id="detailImage" src="" alt=""><span class="gallery-tag" id="detailBadge">VIBESTYLE DROP</span></div>
+   <div class="detail-gallery"><div class="gallery-main-wrap"><img id="detailImage" src="" alt=""><span class="gallery-tag" id="detailBadge">VIBESTYLE DROP</span><button class="gallery-nav gallery-prev" onclick="changeGallery(-1)" aria-label="Предыдущее фото">‹</button><button class="gallery-nav gallery-next" onclick="changeGallery(1)" aria-label="Следующее фото">›</button></div><div class="gallery-thumbs" id="galleryThumbs"></div></div>
    <div class="detail-info">
     <div class="detail-kicker">VIBESTYLE / КОЛЛЕКЦИЯ 2026</div>
     <h2 class="detail-title" id="detailTitle"></h2>
@@ -361,7 +382,7 @@
     <div class="detail-price" id="detailPrice"></div>
     <p class="detail-description" id="detailDescription"></p>
     <span class="detail-label">ВЫБЕРИ ЦВЕТ</span><div class="detail-colors" id="detailColors"><button class="color-choice selected" style="background:#171717" aria-label="Чёрный"></button><button class="color-choice" style="background:#f8f4ec" aria-label="Молочный"></button><button class="color-choice" style="background:#bca88c" aria-label="Песочный"></button></div>
-    <span class="detail-label">ВЫБЕРИ РАЗМЕР</span><div class="detail-sizes" id="detailSizes"></div>
+    <div class="detail-size-head"><span class="detail-label">ВЫБЕРИ РАЗМЕР</span><button class="size-guide-trigger" onclick="toggleSizeGuide()">ТАБЛИЦА РАЗМЕРОВ ↗</button></div><div class="detail-sizes" id="detailSizes"></div><div class="size-guide" id="sizeGuide"></div>
     <div class="detail-stock">✓ В НАЛИЧИИ · ГОТОВ К ОТПРАВКЕ</div>
     <div class="detail-actions"><button class="detail-add" id="detailAdd">ДОБАВИТЬ В КОРЗИНУ&nbsp; →</button><button class="detail-fav" onclick="favoriteDetail(this)">♡</button></div>
     <div class="detail-benefits"><div><b>✦</b>Продуманный крой</div><div><b>◈</b>Комфорт на каждый день</div><div><b>↗</b>Стиль VIBESTYLE</div></div>
@@ -410,10 +431,21 @@ const productDetails=[
  {description:'Лаконичная вязаная шапка, которая завершит образ в прохладную погоду. Универсальный размер.',specs:'Размер: one size. Материал: трикотаж. Стиль: streetwear. Уход: деликатная стирка.',sizes:['ONE SIZE'],badge:'NEW',reviews:'39 отзывов'},
  {description:'Свободные карго-брюки с выразительным streetwear-силуэтом. Отличная база для повседневных образов.',specs:'Посадка: relaxed fit. Стиль: streetwear. Практичный дизайн с карманами. Уход: стирка при 30°C.',sizes:['XS','S','M','L','XL'],badge:'NEW DROP',reviews:'27 отзывов'}
 ];
+const productGalleries=[
+ ['https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1000&q=85'],
+ ['https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1000&q=85'],
+ ['https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1529139574466-a303027c1d8?auto=format&fit=crop&w=1000&q=85'],
+ ['https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1575428652377-a2d80e2277fc?auto=format&fit=crop&w=1000&q=85'],
+ ['https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1510049209372-3b944b001e2a?auto=format&fit=crop&w=1000&q=85']
+];
+let galleryIndex=0;
+function renderGallery(){const images=productGalleries[activeProduct]||[catalog[activeProduct].img];const main=document.getElementById('detailImage');main.src=images[galleryIndex];main.alt=catalog[activeProduct].name+' — фото '+(galleryIndex+1);document.getElementById('galleryThumbs').innerHTML=images.map((src,i)=>'<button class="gallery-thumb '+(i===galleryIndex?'active':'')+'" onclick="setGallery('+i+')" aria-label="Фото '+(i+1)+'"><img src="'+src+'" alt=""></button>').join('')}
+function setGallery(i){const images=productGalleries[activeProduct]||[];galleryIndex=(i+images.length)%images.length;renderGallery()}
+function changeGallery(direction){const images=productGalleries[activeProduct]||[];setGallery(galleryIndex+direction)}
+function toggleSizeGuide(){const box=document.getElementById('sizeGuide');const d=productDetails[activeProduct];if(box.classList.contains('open')){box.classList.remove('open');return}const rows=activeProduct===3?[['ONE SIZE','Универсальный','54–60']]:activeProduct===4?[['XS','68–72','96–100'],['S','72–76','100–104'],['M','76–82','104–110'],['L','82–88','110–116'],['XL','88–94','116–122']]:activeProduct===1?[['XS','84–88','88–92'],['S','88–92','92–96'],['M','92–98','96–102'],['L','98–104','102–108'],['XL','104–110','108–114']]:[['XS','84–88','88–92'],['S','88–94','92–98'],['M','94–100','98–104'],['L','100–106','104–110'],['XL','106–112','110–116']];const head=activeProduct===3?['РАЗМЕР','ПОСАДКА','ОБХВАТ ГОЛОВЫ']:activeProduct===4?['РАЗМЕР','ТАЛИЯ, СМ','БЁДРА, СМ']:['РАЗМЕР','ГРУДЬ, СМ','ДЛИНА/ОБХВАТ, СМ'];box.innerHTML='<h4>ТАБЛИЦА РАЗМЕРОВ</h4><p>Ориентировочные параметры в сантиметрах. Для свободной посадки учитывай желаемый силуэт.</p><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';box.classList.add('open')}
 let activeProduct=0,activeSize='';
 function openProduct(id){
- activeProduct=id;const p=catalog[id],d=productDetails[id];
- document.getElementById('detailImage').src=p.img;
+ activeProduct=id;const p=catalog[id],d=productDetails[id];galleryIndex=0;renderGallery();document.getElementById('sizeGuide').classList.remove('open');
  document.getElementById('detailTitle').textContent=p.name;
  document.getElementById('detailPrice').textContent=money(p.price);
  document.getElementById('detailDescription').textContent=d.description;
