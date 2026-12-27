@@ -848,38 +848,47 @@ body.cart-open{overflow:hidden}
 .modal-box{border-radius:14px}
 
 
-/* Compact product cards: exact preview layout, without legacy storefront rules */
-.products-section .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.products-section .product-card{min-width:0;max-width:100%;border-radius:16px}
-.products-section .product-photo{height:auto;aspect-ratio:1.18;overflow:hidden}
-.products-section .product-info{padding:10px 12px 12px}
-.products-section .product-name{font-size:13px;line-height:1.25}
-.products-section .product-price{font-size:16px}
-.products-section .add-btn{font-size:9px;padding:8px 10px}
+/* Compact VIBESTYLE product cards — dark editorial treatment */
+.products-section #productsGrid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.products-section #productsGrid>.product-card{min-width:0;width:100%;max-width:100%;overflow:hidden;border:1px solid #79664d;border-radius:12px;background:linear-gradient(145deg,#211b14,#100f0d);color:#f0e4d3;box-shadow:0 8px 22px #0005}
+.products-section #productsGrid .product-photo{height:auto;aspect-ratio:1.08;overflow:hidden;background:#27221b}
+.products-section #productsGrid .product-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.products-section #productsGrid .product-info{padding:10px 12px 12px;background:linear-gradient(145deg,#211b14,#11100e)}
+.products-section #productsGrid .product-extra{color:#bda47e}
+.products-section #productsGrid .product-name{font-size:12px;line-height:1.3;color:#f3e7d7;min-height:2.5em}
+.products-section #productsGrid .product-meta{color:#b4a18a}
+.products-section #productsGrid .product-price{font-size:15px;color:#f3e7d7}
+.products-section #productsGrid .add-btn{font-size:9px;padding:8px 10px;background:#d8c09b;color:#17130d;border:1px solid #d8c09b;border-radius:3px}
+.products-section #productsGrid .heart{position:absolute;z-index:3;right:10px;top:10px;width:34px;height:34px;border:1px solid #d7c09a88;border-radius:50%;background:#15120fbf;color:#f2dfc2;font-size:21px;line-height:1;cursor:pointer}
+.products-section #productsGrid .heart.active{color:#d5a477}
+.favorites-section{scroll-margin-top:20px}
+.favorites-section .favorite-card{background:#201a13;color:#f2e6d5;border-color:#806b4e}
+.favorites-section .favorite-card-info{background:linear-gradient(145deg,#211b14,#11100e)}
+.favorites-section .favorite-card-name,.favorites-section .favorite-card-price{color:#f2e6d5}
+.favorites-section .favorite-buy{background:#d8c09b;color:#17130d}
 .overlay,.modal{z-index:10020}
 .drawer{background:#eee5d6;color:#17130d}
 .modal-box{background:#f2e7d6;color:#17130d;border:1px solid #c8b69d;border-radius:16px}
 .admin-hint{background:#e8dcc9;color:#51432f}
 .field input,.field select,.field textarea{background:#fffaf1;color:#17130d;border-color:#c8b69d}
 @media(max-width:760px){
- .products-section .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .products-section .product-photo{aspect-ratio:1.05}
- .products-section .product-info{padding:9px}
- .products-section .product-name{font-size:11px}
- .products-section .product-price{font-size:14px}
- .products-section .add-btn{font-size:8px;padding:8px}
+ .products-section #productsGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .products-section #productsGrid .product-photo{aspect-ratio:1.02}
+ .products-section #productsGrid .product-info{padding:9px}
+ .products-section #productsGrid .product-name{font-size:11px}
+ .products-section #productsGrid .product-price{font-size:14px}
+ .products-section #productsGrid .add-btn{font-size:8px;padding:8px 6px}
 }
-
 </style>
 </head>
 <body>
-<header class="site-header"><a class="brand" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'})">VIBESTYLE</a><span class="brand-note">YOUR STYLE<br>YOUR RULES</span><div class="head-sep"></div><nav class="nav"><a class="active" href="#"><span class="ico">⌂</span>Главная</a><a href="#products" onclick="setFilter('Все',this)"><span class="ico">▦</span>Каталог</a><a href="#favorites" onclick="openCart()"><span class="ico">♡</span>Избранное <span class="fav-nav-count" id="favoriteNavCount">0</span></a><a href="#about"><span class="ico">ⓘ</span>О нас</a><a href="#delivery"><span class="ico">♧</span>Доставка</a><a href="#contacts"><span class="ico">✉</span>Контакты</a></nav><div class="head-actions"><button aria-label="Поиск" onclick="toggleSearch()" title="Поиск">⌕</button><button aria-label="Профиль" onclick="openProfile()">♙</button><button aria-label="Корзина" onclick="openCart()">🛒<span class="count" id="cartCount">0</span></button></div></header>
+<header class="site-header"><a class="brand" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'})">VIBESTYLE</a><span class="brand-note">YOUR STYLE<br>YOUR RULES</span><div class="head-sep"></div><nav class="nav"><a class="active" href="#"><span class="ico">⌂</span>Главная</a><a href="#products" onclick="setFilter('Все',this)"><span class="ico">▦</span>Каталог</a><a href="#favorites" onclick="openFavorites()"><span class="ico">♡</span>Избранное <span class="fav-nav-count" id="favoriteNavCount">0</span></a><a href="#about"><span class="ico">ⓘ</span>О нас</a><a href="#delivery"><span class="ico">♧</span>Доставка</a><a href="#contacts"><span class="ico">✉</span>Контакты</a></nav><div class="head-actions"><button aria-label="Поиск" onclick="toggleSearch()" title="Поиск">⌕</button><button aria-label="Профиль" onclick="openProfile()">♙</button><button aria-label="Корзина" onclick="openCart()">🛒<span class="count" id="cartCount">0</span></button></div></header>
 <div class="search-panel" id="searchPanel"><div class="search-inner"><span>⌕</span><input id="productSearch" type="search" placeholder="Найти худи, футболку, брюки..." oninput="searchProducts(this.value)"><button onclick="closeSearch()">×</button></div><p id="searchHint">Введите название товара или категорию</p></div>
 <section class="hero" id="top"><div class="drop-label">NEW DROP&nbsp; / &nbsp;2026</div><div class="hero-copy"><div class="eyebrow">VIBESTYLE —<br>НАЙДИ СВОЙ СТИЛЬ</div><h1>VIBESTYLE</h1><div class="tagline">СТИЛЬ&nbsp; • &nbsp;КАЧЕСТВО&nbsp; • &nbsp;УВЕРЕННОСТЬ</div><button class="hero-cta" onclick="document.getElementById('products').scrollIntoView()">ПЕРЕЙТИ В КАТАЛОГ <span>→</span></button></div><div class="spark">✦</div><button class="hero-arrow hero-prev" onclick="changeHero(-1)" aria-label="Предыдущий слайд">‹</button><button class="hero-arrow hero-next" onclick="changeHero(1)" aria-label="Следующий слайд">›</button><div class="slider-dots"><button class="active" onclick="goHero(0)" aria-label="Слайд 1"></button><button onclick="goHero(1)" aria-label="Слайд 2"></button><button onclick="goHero(2)" aria-label="Слайд 3"></button></div><div class="hero-counter"><span id="heroCurrent">01</span> <i></i> 03</div><div class="hero-side-note">VIBESTYLE&nbsp; / &nbsp;STREET CULTURE</div>
 </section>
 <div class="brand-strip"><span>✦</span><strong>VIBESTYLE</strong><span>✦</span></div>
 <section class="category-showcase"><div class="category-head"><h2>НАЙДИ СВОЙ СТИЛЬ</h2><p>КОЛЛЕКЦИИ VIBESTYLE</p></div><div class="category-grid"><a class="category-tile" href="#products" onclick="setFilter('Все',this)"><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80" alt=""><strong>HOODIES</strong><span>↗</span></a><a class="category-tile" href="#products" onclick="setFilter('Все',this)"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80" alt=""><strong>T-SHIRTS</strong><span>↗</span></a><a class="category-tile" href="#products" onclick="setFilter('Все',this)"><img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80" alt=""><strong>PANTS</strong><span>↗</span></a><a class="category-tile" href="#products" onclick="setFilter('Все',this)"><img src="https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=700&q=80" alt=""><strong>ACCESSORIES</strong><span>↗</span></a></div></section><section class="products-section" id="products"><div class="section-heading"><h2>ПОПУЛЯРНЫЕ ТОВАРЫ</h2><button class="see-all" onclick="setFilter('Все',this)">Смотреть все&nbsp; →</button></div><div class="section-categories" id="categoryFilters"><button class="active" onclick="setFilter('Все',this)">ВСЁ</button><button onclick="setFilter('Все',this)">HOODIES</button><button onclick="setFilter('Все',this)">T-SHIRTS</button><button onclick="setFilter('Все',this)">PANTS</button><button onclick="setFilter('Все',this)">ACCESSORIES</button></div><div class="product-grid" id="productsGrid"><div class="status">Загружаем каталог...</div></div></section>
-<section class="favorites-section" id="favorites"><div class="favorites-head"><div><div class="favorites-kicker">YOUR PERSONAL SELECTION / VIBESTYLE</div><h2>ИЗБРАННОЕ <span style="color:#b99b73">♡</span></h2><p>Вещи, которые понравились. Сохрани свой будущий образ.</p></div><button class="favorites-close" onclick="closeCart()">ЗАКРЫТЬ ×</button></div><div class="favorites-grid" id="favoritesGrid"></div></section><section class="about-section" id="about"><div class="about-inner"><div class="about-kicker">БОЛЬШЕ, ЧЕМ ОДЕЖДА</div><h2>ТВОЙ СТИЛЬ.<br><em>ТВОИ ПРАВИЛА.</em></h2><p>VIBESTYLE — одежда для тех, кто выбирает уверенность, свободу и свой собственный характер. Создавай образы, которые говорят за тебя.</p><div class="about-values"><div><b>01</b><span>СОВРЕМЕННЫЙ ДИЗАЙН</span></div><div><b>02</b><span>КОМФОРТ КАЖДЫЙ ДЕНЬ</span></div><div><b>03</b><span>ТВОЯ ИНДИВИДУАЛЬНОСТЬ</span></div></div></div><div class="about-mark">VS<span>VIBESTYLE</span></div></section><div class="brand-strip" id="delivery"><span>✦</span><strong>VIBESTYLE</strong><span>✦</span></div><section class="footer-info" id="contacts"><div><strong>VIBESTYLE</strong><p>СТИЛЬ • КАЧЕСТВО • УВЕРЕННОСТЬ</p></div><div><b>ДОСТАВКА</b><p>Условия доставки и сроки уточняются при оформлении заказа.</p></div><div><b>КОНТАКТЫ</b><p>По вопросам заказа и сотрудничества свяжитесь с нами.</p></div></section>
+<section class="favorites-section" id="favorites"><div class="favorites-head"><div><div class="favorites-kicker">YOUR PERSONAL SELECTION / VIBESTYLE</div><h2>ИЗБРАННОЕ <span style="color:#b99b73">♡</span></h2><p>Вещи, которые понравились. Сохрани свой будущий образ.</p></div><button class="favorites-close" onclick="closeFavorites()">ЗАКРЫТЬ ×</button></div><div class="favorites-grid" id="favoritesGrid"></div></section><section class="about-section" id="about"><div class="about-inner"><div class="about-kicker">БОЛЬШЕ, ЧЕМ ОДЕЖДА</div><h2>ТВОЙ СТИЛЬ.<br><em>ТВОИ ПРАВИЛА.</em></h2><p>VIBESTYLE — одежда для тех, кто выбирает уверенность, свободу и свой собственный характер. Создавай образы, которые говорят за тебя.</p><div class="about-values"><div><b>01</b><span>СОВРЕМЕННЫЙ ДИЗАЙН</span></div><div><b>02</b><span>КОМФОРТ КАЖДЫЙ ДЕНЬ</span></div><div><b>03</b><span>ТВОЯ ИНДИВИДУАЛЬНОСТЬ</span></div></div></div><div class="about-mark">VS<span>VIBESTYLE</span></div></section><div class="brand-strip" id="delivery"><span>✦</span><strong>VIBESTYLE</strong><span>✦</span></div><section class="footer-info" id="contacts"><div><strong>VIBESTYLE</strong><p>СТИЛЬ • КАЧЕСТВО • УВЕРЕННОСТЬ</p></div><div><b>ДОСТАВКА</b><p>Условия доставки и сроки уточняются при оформлении заказа.</p></div><div><b>КОНТАКТЫ</b><p>По вопросам заказа и сотрудничества свяжитесь с нами.</p></div></section>
 
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="drawer"><div class="modal-head"><h2>ТВОЯ КОРЗИНА</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div id="cartBottom"></div></div></div>
 <div class="modal" id="adminModal"><div class="modal-box"><div class="modal-head"><h2>VIBESTYLE / АДМИН</h2><button class="close" onclick="closeAdmin()">×</button></div><div class="admin-hint">Каталог и заказы загружаются из общей базы Supabase. Доступ к управлению товарами и заказам — только для администраторов.</div><div class="admin-tabs"><button class="admin-tab active" id="tabProducts" onclick="showAdminTab('products')">ТОВАРЫ</button><button class="admin-tab" id="tabOrders" onclick="showAdminTab('orders')">ЗАКАЗЫ</button></div>
@@ -1097,18 +1106,24 @@ async function logoutUser(){
 
   await checkProfileSession();
 }
-    let products=[],cart=JSON.parse(localStorage.getItem('vibestyle_cart')||'[]'),filterNow='Все';
+    let products=[],cart=JSON.parse(localStorage.getItem('vibestyle_cart')||'[]'),favorites=JSON.parse(localStorage.getItem('vibestyle_favorites')||'[]').map(Number),filterNow='Все';
 const rub=n=>new Intl.NumberFormat('ru-RU').format(Number(n)||0)+' ₽';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderProducts(f=filterNow){
  filterNow=f;
  const list=products.filter(p=>f==='Все'||p.category===f);
- document.getElementById('productsGrid').innerHTML=list.length?list.map(p=>`<article class="product-card" data-category="${esc(p.category)}">
-  <div class="product-photo"><img src="${esc(p.img)}" alt="${esc(p.name)}">${p.tag?`<span class="product-badge">${esc(p.tag)}</span>`:''}<span class="heart" aria-hidden="true">♡</span></div>
+ document.getElementById('productsGrid').innerHTML=list.length?list.map(p=>`<article class="product-card" data-id="${Number(p.id)}" data-category="${esc(p.category)}">
+  <div class="product-photo"><img src="${esc(p.img)}" alt="${esc(p.name)}">${p.tag?`<span class="product-badge">${esc(p.tag)}</span>`:''}<button class="heart" type="button" aria-label="Добавить в избранное" onclick="event.stopPropagation();toggleFavorite(${Number(p.id)},this)">♡</button></div>
   <div class="product-info"><div class="product-extra"><span class="product-rating">★★★★★</span><span class="product-meta">${esc(p.size||'ONE SIZE')}</span></div><p class="product-name">${esc(p.name)}</p>
-  <div class="product-foot"><span class="product-price">${rub(p.price)}</span><button class="add-btn" onclick="addToCart(${Number(p.id)})"><span>🛒</span> В КОРЗИНУ</button></div></div></article>`).join(''):'<div class="status">В каталоге пока нет товаров.</div>';
+  <div class="product-foot"><span class="product-price">${rub(p.price)}</span><button class="add-btn" onclick="event.stopPropagation();addToCart(${Number(p.id)})"><span>🛒</span> В КОРЗИНУ</button></div></div></article>`).join(''):'<div class="status">В каталоге пока нет товаров.</div>';
+ updateFavoriteCounts();
 }
-function setFilter(f,b){document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderProducts(f)}
+function setFilter(f,b){document.querySelectorAll('#categoryFilters button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');renderProducts(f)}
+function toggleFavorite(id,button){id=Number(id);favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('vibestyle_favorites',JSON.stringify(favorites));updateFavoriteCounts();renderFavorites()}
+function updateFavoriteCounts(){const nav=document.getElementById('favoriteNavCount');if(nav)nav.textContent=favorites.length;document.querySelectorAll('#productsGrid .product-card').forEach(card=>{const heart=card.querySelector('.heart');if(heart){const active=favorites.includes(Number(card.dataset.id));heart.textContent=active?'♥':'♡';heart.classList.toggle('active',active);heart.setAttribute('aria-label',active?'Убрать из избранного':'Добавить в избранное')}})}
+function openFavorites(){const section=document.getElementById('favorites');if(!section)return;section.style.display='block';renderFavorites();section.scrollIntoView({behavior:'smooth',block:'start'})}
+function closeFavorites(){const section=document.getElementById('favorites');if(section)section.style.display='none';document.getElementById('products').scrollIntoView({behavior:'smooth',block:'start'})}
+function renderFavorites(){const grid=document.getElementById('favoritesGrid');if(!grid)return;const items=favorites.map(id=>products.find(p=>Number(p.id)===Number(id))).filter(Boolean);if(!items.length){grid.innerHTML='<div class="favorites-empty" style="grid-column:1/-1"><strong>ЗДЕСЬ ПОКА НЕТ ИЗБРАННЫХ ВЕЩЕЙ</strong><p>Нажми на сердечко у понравившегося товара — и он появится здесь.</p><button onclick="closeFavorites()">ВЫБРАТЬ ТОВАРЫ →</button></div>';return}grid.innerHTML=items.map(p=>'<article class="favorite-card"><div class="favorite-card-photo"><img src="'+esc(p.img)+'" alt="'+esc(p.name)+'"><button class="favorite-remove" onclick="toggleFavorite('+Number(p.id)+')" aria-label="Убрать из избранного">♥</button></div><div class="favorite-card-info"><div class="favorite-card-name">'+esc(p.name)+'</div><div class="favorite-card-bottom"><span class="favorite-card-price">'+rub(p.price)+'</span><span style="font-size:9px;color:#bda47e">VIBESTYLE</span></div><button class="favorite-buy" onclick="addToCart('+Number(p.id)+')">ДОБАВИТЬ В КОРЗИНУ →</button></div></article>').join('')}
 async function loadProducts(){
  const el=document.getElementById('productsGrid');el.innerHTML='<div class="status">Загружаем каталог...</div>';
  try{const {data,error}=await sb.from('products').select('id,name,category,price,size,tag,img').order('id',{ascending:true});if(error)throw error;products=(data||[]).map(p=>({...p,price:Number(p.price)}));renderProducts();updateCart()}
@@ -1147,7 +1162,7 @@ function changeQty(id,d){let x=cart.find(x=>Number(x.id)===Number(id));if(!x)ret
  cart=[];
  updateCart();
  }
-function changeSize(id,s){let x=cart.find(x=>Number(x.id)===Number(id));if(x)x.size=s}
+function changeSize(id,s){let x=cart.find(x=>Number(x.id)===Number(id));if(x){x.size=s;updateCart()}}
 function changeColor(id,c){
  let x=cart.find(x=>Number(x.id)===Number(id));
  if(x)x.color=c;
