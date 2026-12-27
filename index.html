@@ -1360,7 +1360,40 @@ body.cart-open{overflow:hidden}
  <div id="adminPromos" style="display:none;padding:0 20px 22px"><div class="admin-section-head"><div><span>05 / PROMOTION STUDIO</span><h3>ПРОМОКОДЫ И СКИДКИ</h3></div><button class="smallbtn" onclick="renderAdminPromos()">ОБНОВИТЬ ↻</button></div><div class="admin-card"><h3 id="promoFormTitle">СОЗДАТЬ ПРОМОКОД</h3><form id="promoForm"><input type="hidden" name="id"><div class="admin-grid"><div class="field"><label>ПРОМОКОД *</label><input name="code" required placeholder="VIBE10"></div><div class="field"><label>ТИП СКИДКИ</label><select name="discount_type"><option value="percent">Процент, %</option><option value="fixed">Фиксированная сумма, ₽</option></select></div><div class="field"><label>РАЗМЕР СКИДКИ *</label><input name="discount_value" type="number" min="1" step="0.01" required></div><div class="field"><label>МИНИМАЛЬНЫЙ ЗАКАЗ, ₽</label><input name="min_order" type="number" min="0" value="0"></div><div class="field"><label>ЛИМИТ ИСПОЛЬЗОВАНИЙ</label><input name="usage_limit" type="number" min="1" placeholder="Без лимита"></div><div class="field"><label>ДЕЙСТВУЕТ ДО</label><input name="expires_at" type="datetime-local"></div></div><button class="primary" type="submit">СОХРАНИТЬ ПРОМОКОД</button> <button class="smallbtn" type="button" onclick="resetPromoForm()">ОЧИСТИТЬ</button></form></div><div class="admin-card"><div id="promoList"></div></div></div>
  <div id="adminCustomers" style="display:none;padding:0 20px 22px"><div class="admin-section-head"><div><span>06 / CUSTOMER BOOK</span><h3>КЛИЕНТЫ МАГАЗИНА</h3></div><button class="smallbtn" onclick="renderAdminCustomers()">ОБНОВИТЬ ↻</button></div><div class="admin-card"><input id="customerSearch" class="admin-search" placeholder="Имя, телефон или email..." oninput="filterAdminCustomers()"><div id="customerSummary" class="admin-counter"></div><div id="customerList"></div></div></div>
  <div id="adminSettings" style="display:none;padding:0 20px 22px"><div class="admin-section-head"><div><span>07 / STOREFRONT EDITOR</span><h3>УПРАВЛЕНИЕ ВИТРИНОЙ</h3></div><button class="smallbtn" onclick="loadAdminSettings()">ОБНОВИТЬ ↻</button></div><div class="admin-card"><h3>ГЛАВНЫЙ ЭКРАН</h3><form id="storeSettingsForm"><div class="field"><label>ЗАГОЛОВОК БАННЕРА</label><input name="hero_title" placeholder="VIBESTYLE"></div><div class="field"><label>ПОДЗАГОЛОВОК</label><input name="hero_subtitle" placeholder="СТИЛЬ • КАЧЕСТВО • УВЕРЕННОСТЬ"></div><div class="field"><label>МЕТКА КОЛЛЕКЦИИ</label><input name="drop_label" placeholder="NEW DROP / 2026"></div><div class="field"><label>ТЕКСТ О МАГАЗИНЕ</label><textarea name="about_text" rows="3"></textarea></div><button class="primary" type="submit">СОХРАНИТЬ И ОПУБЛИКОВАТЬ</button></form><p class="muted" style="font-size:10px;line-height:1.6">Настройки сохраняются в базе и применяются на сайте. Фото баннера можно будет подключить отдельным полем.</p></div></div></div></div>
-<div class="modal" id="checkoutModal"><div class="modal-box"><div class="modal-head"><h2>Оформление заказа</h2><button class="close" onclick="closeCheckout()">×</button></div><p class="notice">Заполни данные — заявка будет отправлена продавцу.</p><form id="checkoutForm"><div class="field"><label>ИМЯ И ФАМИЛИЯ *</label><input name="name" required></div><div class="field"><label>ТЕЛЕФОН *</label><input name="phone" type="tel" required></div><div class="field"><label>ЭЛЕКТРОННАЯ ПОЧТА</label><input name="email" type="email"></div><div class="field"><label>АДРЕС ДОСТАВКИ *</label><textarea name="address" required></textarea></div><div class="field"><label>КОММЕНТАРИЙ К ЗАКАЗУ</label><textarea name="comment"></textarea></div><label class="notice"><input type="checkbox" required> Согласен(на) на обработку данных для связи по заказу.</label><button type="submit" class="primary checkout" style="margin-top:18px">Подготовить заказ</button></form><div class="success" id="successBox"></div></div></div>
+<div class="checkout-page" id="checkoutPage" onclick="if(event.target===this)closeCheckout()">
+ <div class="checkout-shell">
+  <div class="co-top"><div class="co-brand">VIBESTYLE<small>СТИЛЬ • КАЧЕСТВО • УВЕРЕННОСТЬ</small></div><button class="co-close" type="button" onclick="closeCheckout()" aria-label="Закрыть">×</button></div>
+  <div id="checkoutContent">
+   <div class="co-intro"><div class="co-kicker">VIBESTYLE / ORDER</div><h1 class="co-title">Оформление заказа</h1><div class="co-subtitle">Остался последний шаг — заполни данные, а мы свяжемся с тобой для подтверждения заказа.</div><div class="co-progress"><span></span><span></span><span></span></div></div>
+   <div class="co-layout">
+    <form class="co-form" id="checkoutForm">
+     <section class="co-section"><div class="co-section-head"><span class="co-number">01</span><h3>КОНТАКТНЫЕ ДАННЫЕ</h3></div><div class="co-grid">
+      <div class="co-field full"><label>ИМЯ И ФАМИЛИЯ *</label><input name="name" autocomplete="name" placeholder="Как к тебе обращаться" required></div>
+      <div class="co-field"><label>ТЕЛЕФОН *</label><input name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></div>
+      <div class="co-field"><label>ЭЛЕКТРОННАЯ ПОЧТА</label><input name="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
+     </div></section>
+     <section class="co-section"><div class="co-section-head"><span class="co-number">02</span><h3>ПОЛУЧЕНИЕ ЗАКАЗА</h3></div>
+      <div class="co-options">
+       <label class="co-option"><input type="radio" name="delivery" value="Доставка" checked onchange="toggleCheckoutAddress()"><span><b>ДОСТАВКА</b><small>Укажи адрес или удобный пункт получения. Детали согласуем после заявки.</small></span></label>
+       <label class="co-option"><input type="radio" name="delivery" value="Самовывоз" onchange="toggleCheckoutAddress()"><span><b>САМОВЫВОЗ</b><small>Место и время получения согласуем отдельно.</small></span></label>
+      </div>
+      <div class="co-grid" style="margin-top:13px"><div class="co-field full" id="checkoutAddressField"><label>АДРЕС / ПУНКТ ПОЛУЧЕНИЯ *</label><textarea name="address" autocomplete="street-address" placeholder="Город, улица, дом или пункт выдачи" required></textarea></div>
+       <div class="co-field full"><label>КОММЕНТАРИЙ К ЗАКАЗУ</label><textarea name="comment" placeholder="Пожелания по доставке или заказу (необязательно)"></textarea></div>
+      </div>
+     </section>
+     <section class="co-section"><div class="co-section-head"><span class="co-number">03</span><h3>ПОДТВЕРЖДЕНИЕ</h3></div>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:10px;line-height:1.6;color:#796b59"><input type="checkbox" name="consent" required style="margin-top:2px;accent-color:#171512">Согласен(на) на обработку данных для связи и оформления заказа.</label>
+      <p style="font-size:9px;color:#8b7b65;line-height:1.6;margin:13px 0 0">Нажимая кнопку, ты отправляешь заявку. Способ и условия оплаты, а также детали доставки подтвердим отдельно.</p>
+     </section>
+    </form>
+    <aside class="co-summary"><h3>ТВОЙ ЗАКАЗ <span style="float:right;color:#bba47f;font-size:9px">V / 01</span></h3><div class="co-items" id="checkoutItems"></div><div class="co-totals"><div class="co-total-line"><span>Товары</span><b id="checkoutSubtotal">0 ₽</b></div><div class="co-total-line"><span>Доставка</span><span>Согласуем отдельно</span></div><div class="co-total-line co-grand"><span>ИТОГО</span><b id="checkoutTotal">0 ₽</b></div></div>
+     <button type="submit" form="checkoutForm" class="co-submit" id="checkoutSubmit">ПОДТВЕРДИТЬ ЗАКАЗ →</button><button type="button" class="co-back" onclick="closeCheckout();openCart()">← ВЕРНУТЬСЯ В КОРЗИНУ</button><div class="co-demo-note">VIBESTYLE · YOUR STYLE, YOUR CHOICE<br>После отправки заявки мы свяжемся с тобой для подтверждения.</div>
+    </aside>
+   </div>
+  </div>
+  <div class="co-success" id="checkoutSuccess"><div class="co-success-mark">✓</div><div class="co-kicker" style="justify-content:center">VIBESTYLE / THANK YOU</div><h2>Заявка отправлена!</h2><p id="checkoutSuccessText">Мы свяжемся с тобой для подтверждения заказа.</p><button type="button" onclick="closeCheckout()">ВЕРНУТЬСЯ В МАГАЗИН</button></div>
+ </div>
+</div>
 <div class="modal profile-modal" id="profileModal" onclick="if(event.target===this)closeProfile()">
   <div class="profile-shell">
     <div class="profile-topline"><span>VIBESTYLE / PRIVATE SPACE</span><span>YOUR STYLE · YOUR RULES</span><button onclick="closeProfile()" aria-label="Закрыть">×</button></div>
@@ -1766,23 +1799,40 @@ function changeColor(id,c){
 }
  function openCart(tab='basket'){document.getElementById('cartPanel').classList.add('open');document.body.classList.add('cart-open');updateCart();setCartTab(tab)}
 function closeCart(){document.getElementById('cartPanel').classList.remove('open');document.body.classList.remove('cart-open')}
-function openCheckout(){if(cart.length)document.getElementById('checkoutModal').classList.add('show')}
-function closeCheckout(){document.getElementById('checkoutModal').classList.remove('show')}
+function renderCheckoutSummary(){
+ const el=document.getElementById('checkoutItems');if(!el)return;
+ const valid=cart.map(x=>({x,p:products.find(p=>Number(p.id)===Number(x.id))})).filter(v=>v.p);
+ const total=valid.reduce((sum,v)=>sum+Number(v.p.price)*v.x.qty,0);
+ el.innerHTML=valid.map(({x,p})=>'<div class="co-item"><img src="'+esc(proxiedImage(p.img))+'" alt="'+esc(p.name)+'"><div><b>'+esc(p.name)+'</b><small>Размер: '+esc(x.size||'—')+' · Цвет: '+esc(x.color||'—')+'<br>Количество: '+Number(x.qty)+'</small></div><strong>'+rub(Number(p.price)*x.qty)+'</strong></div>').join('')||'<p style="font-size:11px;color:#c9b99f">Корзина пуста</p>';
+ document.getElementById('checkoutSubtotal').textContent=rub(total);document.getElementById('checkoutTotal').textContent=rub(total);
+}
+function toggleCheckoutAddress(){
+ const pickup=document.querySelector('input[name="delivery"]:checked')?.value==='Самовывоз';
+ const field=document.querySelector('#checkoutAddressField'),input=document.querySelector('#checkoutForm [name="address"]');
+ if(field&&input){field.style.display=pickup?'none':'flex';input.required=!pickup;if(pickup)input.value='Самовывоз — место и время согласуем отдельно';else if(input.value.startsWith('Самовывоз —'))input.value=''}
+}
+function openCheckout(){
+ if(!cart.length)return;
+ renderCheckoutSummary();document.getElementById('checkoutContent').style.display='';document.getElementById('checkoutSuccess').classList.remove('show');
+ document.getElementById('checkoutPage').classList.add('open');document.body.classList.add('checkout-open');closeCart();toggleCheckoutAddress();
+}
+function closeCheckout(){document.getElementById('checkoutPage').classList.remove('open');document.body.classList.remove('checkout-open')}
 document.getElementById('checkoutForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!cart.length)return alert('Корзина пуста');
- const f=e.target,b=f.querySelector('button[type="submit"]'),d=Object.fromEntries(new FormData(f));
+ const f=e.target,b=document.getElementById('checkoutSubmit'),d=Object.fromEntries(new FormData(f));
  const items=cart.map(x=>{const p=products.find(p=>Number(p.id)===Number(x.id));return{id:p.id,name:p.name,price:Number(p.price),quantity:x.qty,size:x.size,color:x.color,line_total:Number(p.price)*x.qty}});
- const total=items.reduce((s,x)=>s+x.line_total,0);
- const payload={customer_name:d.name,phone:d.phone,email:d.email||null,address:d.address,delivery_method:'Согласуется отдельно',items,total,comment:d.comment||''};
- b.disabled=true;b.textContent='ОТПРАВЛЯЕМ...';
+ const total=items.reduce((sum,x)=>sum+x.line_total,0),delivery=d.delivery||'Доставка';
+ const payload={customer_name:d.name,phone:d.phone,email:d.email||null,address:d.address||'Самовывоз — место и время согласуем отдельно',delivery_method:delivery,items,total,comment:d.comment||''};
+ b.disabled=true;b.textContent='ОТПРАВЛЯЕМ ЗАЯВКУ...';
  try{
   const r=await fetch(SUPABASE_FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+SUPABASE_ANON_KEY,'apikey':SUPABASE_ANON_KEY},body:JSON.stringify(payload)});
   let j={};try{j=await r.json()}catch(_){}
   if(!r.ok||j.success===false)throw Error(j.message||j.error||'Ошибка сервера '+r.status);
-  document.getElementById('successBox').style.display='block';
-document.getElementById('successBox').textContent='Заказ №'+(j.order_id||j.id||'не указан')+' успешно оформлен! Сохраните номер для отслеживания.';  f.style.display='none';cart=[];updateCart();
+  document.getElementById('checkoutContent').style.display='none';
+  document.getElementById('checkoutSuccessText').textContent='Заказ №'+(j.order_id||j.id||'не указан')+' успешно оформлен. Мы свяжемся с тобой для подтверждения.';
+  document.getElementById('checkoutSuccess').classList.add('show');cart=[];updateCart();
  }catch(err){alert('Не удалось отправить заказ: '+(err.message||err))}
- finally{b.disabled=false;b.textContent='Подготовить заказ'}
+ finally{b.disabled=false;b.textContent='ПОДТВЕРДИТЬ ЗАКАЗ →'}
 });
 function resetProductForm(){let f=document.getElementById('adminProductForm');f.reset();f.elements.id.value='';f.elements.size.value='XS–XL';document.getElementById('productFormTitle').textContent='Добавить товар'}
 function editProduct(id){let p=products.find(x=>Number(x.id)===Number(id)),f=document.getElementById('adminProductForm');if(!p)return;f.elements.id.value=p.id;f.elements.name.value=p.name;f.elements.price.value=p.price;f.elements.category.value=p.category;f.elements.size.value=p.size||'';if(f.elements.stock)f.elements.stock.value=p.stock??0;f.elements.img.value=p.img||'';f.elements.tag.value=p.tag||'';f.elements.gallery.value=(p.gallery||[]).map(x=>(x.color||'Чёрный')+' | '+x.url).join('\n');document.getElementById('productFormTitle').textContent='Изменить товар';document.getElementById('adminProducts').scrollIntoView({behavior:'smooth'})}
