@@ -1292,6 +1292,8 @@ body.cart-open{overflow:hidden}
 .profile-favorites-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.profile-favorite-card{display:grid;grid-template-columns:95px 1fr;gap:12px;padding:10px;background:#151310;border:1px solid #594832;min-width:0}.profile-favorite-card img{width:95px;height:120px;object-fit:cover;background:#27221b}.profile-favorite-card>div{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}.profile-favorite-card b{font-size:11px}.profile-favorite-card span{font-size:9px;color:#a99b89}.profile-favorite-card strong{font-size:14px;margin-top:auto}.profile-favorite-card button{background:transparent;border:0;border-bottom:1px solid #9c7d57;color:#c6a77d;padding:5px 0;font-size:8px;font-weight:900}
 .profile-empty{display:grid;justify-items:center;gap:10px;padding:35px 20px;border:1px dashed #70583b;text-align:center;background:#13110e}.profile-empty b{font-size:12px;color:#e3d1b8}.profile-empty span{max-width:420px;color:#a99b89;font-size:11px;line-height:1.6}.profile-empty button{background:#e8d7bf;color:#111;border:0;padding:12px 15px;font-size:9px;font-weight:900}
 .profile-details-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px}.profile-details-form .field{margin:0}.profile-email-field{grid-column:1/-1}.profile-details-form .profile-primary{grid-column:1/-1;max-width:320px}.profile-security-note{margin-top:20px;padding:13px;border-left:2px solid #a7865b;background:#171411;color:#c6a77d;font-size:9px;letter-spacing:1px;font-weight:900}.profile-security-note span{display:block;margin-top:6px;color:#a99b89;font-size:10px;line-height:1.6;letter-spacing:0;font-weight:400}.profile-logout{margin-top:18px;background:transparent;border:1px solid #725a3c;color:#cdb99e;padding:12px 15px;font-size:9px;font-weight:900;letter-spacing:1px}
+.profile-details-form .field textarea{width:100%;resize:vertical;min-height:84px;background:#0d0c0b;border:1px solid #65513a;color:#f4e8d7;padding:13px;font:inherit;font-size:12px;outline:none}
+.profile-address-list{display:grid;gap:10px;margin-bottom:18px}.profile-address-card{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:15px 17px;background:#151310;border:1px solid #594832}.profile-address-card p{margin:0;color:#e8d7bf;font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.profile-address-card button{flex:0 0 auto;background:transparent;border:1px solid #725a3c;color:#c6a77d;padding:8px 10px;font-size:8px;font-weight:900}.profile-address-empty{padding:18px;border:1px dashed #70583b;color:#a99b89;font-size:11px;line-height:1.6}
 .profile-loading{padding:22px;color:#b99a72;font-size:10px;letter-spacing:1.5px}.profile-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px;padding:15px 0 2px;border-top:1px solid #594832;color:#b99a72;font-size:8px;letter-spacing:1.5px}.profile-footer span:first-child{font-size:17px;font-weight:1000;font-style:italic;color:#eadbc5}.profile-footer b{font-size:8px}
 @media(max-width:700px){.profile-modal{padding:0;align-items:flex-start}.profile-shell{width:100%;max-height:100dvh;height:100dvh;border:0}.profile-topline{height:42px;padding:0 13px;font-size:7px;letter-spacing:1px}.profile-auth-view{grid-template-columns:1fr;min-height:0}.profile-auth-art{min-height:220px;padding:25px 22px;border-right:0;border-bottom:1px solid #594832}.profile-auth-art>span{font-size:88px;letter-spacing:-8px}.profile-auth-art h2{font-size:27px;margin:5px 0 9px}.profile-auth-art p{font-size:10px;max-width:310px;margin:0}.profile-auth-sign{bottom:14px;left:22px;font-size:7px}.profile-auth-form{padding:24px 22px}.profile-auth-form h3{font-size:22px}.profile-auth-form .field{margin-bottom:12px}.profile-auth-form .field input{padding:12px}.profile-account-view{padding:0 14px 16px}.profile-hero{gap:12px;padding:20px 0 17px}.profile-avatar{width:51px;height:51px;font-size:24px}.profile-identity h2{font-size:22px}.profile-identity p{font-size:10px}.profile-kicker{font-size:7px;letter-spacing:1px}.profile-hero-mark{font-size:42px}.profile-hero-mark span{font-size:6px}.profile-stat-grid{gap:6px;padding:12px 0}.profile-stat{padding:11px 9px}.profile-stat span{font-size:7px;letter-spacing:.6px}.profile-stat b{font-size:16px}.profile-stat small{font-size:8px}.profile-tab{padding:13px 10px;font-size:8px}.profile-panel{padding-top:17px}.profile-panel-heading h3{font-size:20px}.profile-overview-grid{grid-template-columns:1fr;gap:8px}.profile-feature{min-height:115px;padding:14px}.profile-feature b{margin:11px 0 5px}.profile-feature i{padding-top:9px}.profile-latest,.profile-admin-entry{align-items:flex-start;flex-direction:column;padding:15px}.profile-latest button,.profile-admin-entry button{width:100%}.profile-favorites-grid{grid-template-columns:1fr}.profile-favorite-card{grid-template-columns:84px 1fr}.profile-favorite-card img{width:84px;height:105px}.profile-order-card summary{padding:13px}.profile-order-item{font-size:10px}.profile-details-form{grid-template-columns:1fr}.profile-email-field,.profile-details-form .profile-primary{grid-column:auto}.profile-footer{flex-wrap:wrap;font-size:7px}.profile-footer b{order:3;width:100%;text-align:center}.profile-outline{font-size:8px;padding:10px}}
 
@@ -1453,6 +1455,7 @@ body.cart-open{overflow:hidden}
         </form>
         <p id="authMessage" class="profile-auth-message" aria-live="polite"></p>
         <button class="profile-switch" onclick="toggleAuthMode()" id="authToggle">Ещё нет аккаунта? Создать</button>
+        <button class="profile-switch" onclick="sendPasswordReset()" type="button">Забыли пароль?</button>
       </div>
     </div>
     <div id="accountView" class="profile-account-view" style="display:none">
@@ -1471,6 +1474,8 @@ body.cart-open{overflow:hidden}
         <button class="profile-tab" onclick="showProfileTab('orders',this)">МОИ ЗАКАЗЫ</button>
         <button class="profile-tab" onclick="showProfileTab('favorites',this)">ИЗБРАННОЕ</button>
         <button class="profile-tab" onclick="showProfileTab('details',this)">МОИ ДАННЫЕ</button>
+        <button class="profile-tab" onclick="showProfileTab('addresses',this)">АДРЕСА</button>
+        <button class="profile-tab" onclick="showProfileTab('security',this)">БЕЗОПАСНОСТЬ</button>
       </nav>
       <section class="profile-panel active" id="profileTabOverview">
         <div class="profile-panel-heading"><div><span>01 / PERSONAL DASHBOARD</span><h3>ТВОЙ VIBESTYLE</h3></div><span class="profile-panel-mark">VS — 2026</span></div>
@@ -1484,7 +1489,9 @@ body.cart-open{overflow:hidden}
       </section>
       <section class="profile-panel" id="profileTabOrders"><div class="profile-panel-heading"><div><span>02 / ORDER HISTORY</span><h3>МОИ ЗАКАЗЫ</h3></div></div><div id="myOrders" class="profile-orders"><p>Загружаем заказы...</p></div></section>
       <section class="profile-panel" id="profileTabFavorites"><div class="profile-panel-heading"><div><span>03 / SAVED SELECTION</span><h3>ИЗБРАННЫЕ ВЕЩИ</h3></div><button class="profile-outline" onclick="openCart();setCartTab('favorites')">ОТКРЫТЬ ИЗБРАННОЕ ↗</button></div><div id="profileFavorites" class="profile-favorites-grid"></div></section>
-      <section class="profile-panel" id="profileTabDetails"><div class="profile-panel-heading"><div><span>04 / ACCOUNT DETAILS</span><h3>МОИ ДАННЫЕ</h3></div></div><form id="profileDetailsForm" class="profile-details-form"><div class="field"><label>ИМЯ И ФАМИЛИЯ</label><input name="full_name" maxlength="80" placeholder="Как к тебе обращаться"></div><div class="field"><label>ТЕЛЕФОН</label><input name="phone" type="tel" maxlength="30" placeholder="+7 ..."></div><div class="field profile-email-field"><label>ЭЛЕКТРОННАЯ ПОЧТА</label><input id="profileEmailReadonly" type="email" disabled></div><button class="profile-primary" type="submit" id="profileSaveButton">СОХРАНИТЬ ИЗМЕНЕНИЯ →</button><p id="profileSaveMessage" class="profile-auth-message"></p></form><div class="profile-security-note">ДАННЫЕ АККАУНТА<br><span>Почта используется для входа и поиска твоих заказов. Изменить её можно через отдельное подтверждение адреса.</span></div><button class="profile-logout" onclick="logoutUser()">ВЫЙТИ ИЗ АККАУНТА ↗</button></section>
+      <section class="profile-panel" id="profileTabDetails"><div class="profile-panel-heading"><div><span>04 / ACCOUNT DETAILS</span><h3>МОИ ДАННЫЕ</h3></div></div><form id="profileDetailsForm" class="profile-details-form"><div class="field"><label>ИМЯ И ФАМИЛИЯ</label><input name="full_name" maxlength="80" placeholder="Как к тебе обращаться"></div><div class="field"><label>ТЕЛЕФОН</label><input name="phone" type="tel" maxlength="30" placeholder="+7 ..."></div><div class="field profile-email-field"><label>ЭЛЕКТРОННАЯ ПОЧТА</label><input id="profileEmailReadonly" type="email" disabled></div><button class="profile-primary" type="submit" id="profileSaveButton">СОХРАНИТЬ ИЗМЕНЕНИЯ →</button><p id="profileSaveMessage" class="profile-auth-message"></p></form><div class="profile-security-note">ДАННЫЕ АККАУНТА<br><span>Почта используется для входа и поиска твоих заказов. Изменить её можно через отдельное подтверждение адреса.</span></div></section>
+      <section class="profile-panel" id="profileTabAddresses"><div class="profile-panel-heading"><div><span>05 / DELIVERY BOOK</span><h3>АДРЕСА ДОСТАВКИ</h3></div></div><div id="profileAddressesList" class="profile-address-list"></div><form id="profileAddressForm" class="profile-details-form"><div class="field"><label>НОВЫЙ АДРЕС ДОСТАВКИ</label><textarea name="address" maxlength="350" rows="3" placeholder="Город, улица, дом, квартира, индекс..." required></textarea></div><button class="profile-primary" type="submit" id="profileAddressAdd">ДОБАВИТЬ АДРЕС →</button><p id="profileAddressMessage" class="profile-auth-message"></p></form></section>
+      <section class="profile-panel" id="profileTabSecurity"><div class="profile-panel-heading"><div><span>06 / ACCOUNT SECURITY</span><h3>БЕЗОПАСНОСТЬ</h3></div></div><form id="profilePasswordForm" class="profile-details-form"><div class="field"><label>НОВЫЙ ПАРОЛЬ</label><input name="password" type="password" minlength="8" autocomplete="new-password" placeholder="Минимум 8 символов" required></div><div class="field"><label>ПОВТОРИ НОВЫЙ ПАРОЛЬ</label><input name="password_confirm" type="password" minlength="8" autocomplete="new-password" placeholder="Повтори пароль" required></div><button class="profile-primary" type="submit" id="profilePasswordSave">ОБНОВИТЬ ПАРОЛЬ →</button><p id="profilePasswordMessage" class="profile-auth-message"></p></form><div class="profile-security-note">ЗАЩИТА АККАУНТА<br><span>Никому не сообщай пароль. Для входа используй только свою электронную почту.</span></div><button class="profile-logout" onclick="logoutUser()">ВЫЙТИ ИЗ АККАУНТА ↗</button></section>
       <div class="profile-footer"><span>VIBESTYLE</span><b>СТИЛЬ • КАЧЕСТВО • УВЕРЕННОСТЬ</b><span>PRIVATE SPACE / 2026</span></div>
     </div>
   </div>
@@ -1526,6 +1533,7 @@ function toggleAuthMode(){
     
 function profileSafe(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 let profileOrdersCache=[];
+let profileAddresses=[];
 function showProfileTab(tab,button){
   document.querySelectorAll('.profile-tab').forEach(x=>x.classList.remove('active'));
   if(button)button.classList.add('active');
@@ -1533,6 +1541,23 @@ function showProfileTab(tab,button){
   const panel=document.getElementById('profileTab'+tab.charAt(0).toUpperCase()+tab.slice(1));
   if(panel)panel.classList.add('active');
   if(tab==='favorites')renderProfileFavorites();
+  if(tab==='addresses')renderProfileAddresses();
+}
+function renderProfileAddresses(){
+  const el=document.getElementById('profileAddressesList');if(!el)return;
+  if(!profileAddresses.length){el.innerHTML='<div class="profile-address-empty">Здесь пока нет сохранённых адресов. Добавь адрес доставки — он будет доступен в твоём аккаунте.</div>';return}
+  el.innerHTML=profileAddresses.map((address,index)=>'<div class="profile-address-card"><p>'+profileSafe(address)+'</p><button type="button" onclick="removeProfileAddress('+index+')">УДАЛИТЬ</button></div>').join('');
+}
+async function persistProfileAddresses(message){
+  const {error}=await sb.auth.updateUser({data:{saved_addresses:profileAddresses}});
+  if(error)throw error;
+  renderProfileAddresses();
+  const msg=document.getElementById('profileAddressMessage');if(msg)msg.textContent=message||'АДРЕСА СОХРАНЕНЫ';
+}
+async function removeProfileAddress(index){
+  if(!Number.isInteger(index)||index<0||index>=profileAddresses.length)return;
+  profileAddresses.splice(index,1);
+  try{await persistProfileAddresses('АДРЕС УДАЛЁН')}catch(err){const msg=document.getElementById('profileAddressMessage');if(msg)msg.textContent='ОШИБКА: '+err.message}
 }
 function renderProfileFavorites(){
   const el=document.getElementById('profileFavorites');if(!el)return;
@@ -1555,6 +1580,8 @@ async function checkProfileSession(){
   document.getElementById('profileDetailsForm').elements.full_name.value=meta.full_name||meta.name||'';
   document.getElementById('profileDetailsForm').elements.phone.value=meta.phone||'';
   document.getElementById('profileEmailReadonly').value=user.email||'';
+  profileAddresses=Array.isArray(meta.saved_addresses)?meta.saved_addresses.filter(x=>typeof x==='string').slice(0,10):[];
+  renderProfileAddresses();
   document.getElementById('profileFavCount').textContent=favorites.length;
   const adminEntry=document.getElementById('profileAdminEntry');
   adminEntry.style.display='none';
@@ -1572,7 +1599,7 @@ async function checkProfileSession(){
   if(!profileOrdersCache.length){ordersBox.innerHTML='<div class="profile-empty"><b>ТВОЯ ПЕРВАЯ ПОКУПКА ВПЕРЕДИ</b><span>Здесь появятся заказы, оформленные с этой электронной почтой.</span><button onclick="closeProfile();document.getElementById(\'products\').scrollIntoView({behavior:\'smooth\'})">ВЫБРАТЬ ВЕЩИ →</button></div>'}
   else{
     ordersBox.innerHTML=profileOrdersCache.map(o=>{
-      const id=profileSafe(o.id),date=o.created_at?new Date(o.created_at).toLocaleDateString('ru-RU'):'';
+      const id=profileSafe(typeof makeVibeOrderCode==='function'?makeVibeOrderCode(o.id):o.id),date=o.created_at?new Date(o.created_at).toLocaleDateString('ru-RU'):'';
       const items=Array.isArray(o.items)?o.items.map(it=>'<div class="profile-order-item"><span>'+profileSafe(it.name||it.title||it.product_name||'Товар')+'</span><small>'+Number(it.qty||it.quantity||1)+' шт. · '+profileSafe(it.size||'—')+' · '+profileSafe(it.color||'—')+'</small></div>').join(''):'';
       return '<details class="profile-order-card"><summary><span class="profile-order-no">ЗАКАЗ / '+id+'</span><b>'+rub(o.total)+'</b><span class="profile-order-status">'+profileSafe(statuses[o.status]||o.status||'ПРИНЯТ')+'</span><small>'+date+'</small></summary><div class="profile-order-body">'+items+'<button onclick="GenCopyOrder(\''+id+'\')">СКОПИРОВАТЬ НОМЕР ЗАКАЗА ↗</button></div></details>';
     }).join('');
@@ -1611,6 +1638,31 @@ document.getElementById('authForm').addEventListener('submit',async function(e){
   }
 });
 
+document.getElementById('profileAddressForm').addEventListener('submit',async function(e){
+  e.preventDefault();const button=document.getElementById('profileAddressAdd'),msg=document.getElementById('profileAddressMessage');
+  const value=this.elements.address.value.trim();if(!value)return;
+  if(profileAddresses.length>=10){msg.textContent='МОЖНО СОХРАНИТЬ НЕ БОЛЬШЕ 10 АДРЕСОВ';return}
+  button.disabled=true;msg.textContent='СОХРАНЯЕМ...';
+  try{profileAddresses.push(value);await persistProfileAddresses('АДРЕС ДОБАВЛЕН');this.reset()}
+  catch(err){profileAddresses.pop();msg.textContent='ОШИБКА: '+err.message}
+  finally{button.disabled=false}
+});
+document.getElementById('profilePasswordForm').addEventListener('submit',async function(e){
+  e.preventDefault();const button=document.getElementById('profilePasswordSave'),msg=document.getElementById('profilePasswordMessage');
+  const password=this.elements.password.value,confirm=this.elements.password_confirm.value;
+  if(password!==confirm){msg.textContent='ПАРОЛИ НЕ СОВПАДАЮТ';return}
+  button.disabled=true;msg.textContent='ОБНОВЛЯЕМ ПАРОЛЬ...';
+  try{const {error}=await sb.auth.updateUser({password});if(error)throw error;this.reset();msg.textContent='ПАРОЛЬ УСПЕШНО ОБНОВЛЁН'}
+  catch(err){msg.textContent='ОШИБКА: '+err.message}
+  finally{button.disabled=false}
+});
+async function sendPasswordReset(){
+  const email=document.querySelector('#authForm [name="email"]').value.trim(),msg=document.getElementById('authMessage');
+  if(!email){msg.textContent='СНАЧАЛА ВВЕДИ ЭЛЕКТРОННУЮ ПОЧТУ';return}
+  msg.textContent='ОТПРАВЛЯЕМ ПИСЬМО...';
+  try{const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:window.location.href.split('#')[0]});if(error)throw error;msg.textContent='ССЫЛКА ДЛЯ СБРОСА ПАРОЛЯ ОТПРАВЛЕНА НА ПОЧТУ'}
+  catch(err){msg.textContent='ОШИБКА: '+err.message}
+}
 document.getElementById('profileDetailsForm').addEventListener('submit',async function(e){
   e.preventDefault();const button=document.getElementById('profileSaveButton'),msg=document.getElementById('profileSaveMessage');
   button.disabled=true;msg.textContent='СОХРАНЯЕМ...';
