@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+ <defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6f1e8"/><stop offset="1" stop-color="#e8dfd2"/></linearGradient>
+  <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#aaa"/><stop offset=".48" stop-color="#858585"/><stop offset="1" stop-color="#858585"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="30"/></filter>
+ </defs>
+ <rect width="1200" height="1500" fill="url(#bg)"/>
+ <circle cx="970" cy="210" r="220" fill="#fff" opacity=".22"/>
+ <text x="78" y="105" fill="#7e7468" font-family="Arial,sans-serif" font-size="25" letter-spacing="8">VIBESTYLE / ESSENTIAL</text>
+ <text x="78" y="1390" fill="#8b8175" font-family="Arial,sans-serif" font-size="24" letter-spacing="7">СЕРЫЙ  /  CORE COLLECTION</text>
+ <ellipse cx="600" cy="1190" rx="340" ry="62" fill="#665b50" opacity=".2" filter="url(#shadow)"/>
+ <g transform="translate(0 10)">
+  <path d="M405 330 L510 270 Q600 345 690 270 L795 330 L970 500 L850 650 L770 585 L770 1160 Q600 1215 430 1160 L430 585 L350 650 L230 500 Z" fill="url(#cloth)" stroke="#5b554f" stroke-opacity=".24" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M510 270 Q600 410 690 270" fill="none" stroke="#aaa" stroke-width="24" stroke-linecap="round"/>
+  <path d="M510 270 Q600 382 690 270" fill="none" stroke="#171717" stroke-opacity=".16" stroke-width="5"/>
+  <path d="M430 585 L430 1160 M770 585 L770 1160" stroke="#aaa" stroke-opacity=".28" stroke-width="7"/>
+  <path d="M450 1135 Q600 1178 750 1135" fill="none" stroke="#aaa" stroke-opacity=".5" stroke-width="5"/>
+  <path d="M350 650 L405 585 M850 650 L795 585" stroke="#fff" stroke-opacity=".15" stroke-width="7"/>
+  <text x="600" y="760" text-anchor="middle" fill="#f4f0e9" opacity=".78" font-family="Arial,sans-serif" font-size="38" letter-spacing="13">VIBE</text>
+  <text x="600" y="807" text-anchor="middle" fill="#f4f0e9" opacity=".55" font-family="Arial,sans-serif" font-size="13" letter-spacing="7">ESSENTIAL</text>
+ </g>
+ </svg>
