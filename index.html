@@ -647,6 +647,62 @@ body.cart-open{overflow:hidden}
  .co-lookbook-foot b{font-size:9px;letter-spacing:2px}
 }
 
+
+/* Seamless VIBESTYLE signature artwork — no photo cards */
+.checkout-page{background-color:#171512;background-image:radial-gradient(ellipse at 12% 9%,#bca17a55,transparent 28%),radial-gradient(ellipse at 88% 76%,#9c7d533d,transparent 31%),repeating-linear-gradient(135deg,#ffffff08 0 1px,transparent 1px 38px),linear-gradient(125deg,#151310,#282219)}
+.checkout-shell{background-color:#eee5d7;background-image:radial-gradient(ellipse at 92% 18%,#bda47a35,transparent 29%),radial-gradient(ellipse at 5% 74%,#c6ad8740,transparent 34%),repeating-linear-gradient(135deg,transparent 0 46px,#987e5810 47px,transparent 48px 92px),linear-gradient(120deg,#f5efe5,#e8ddce 55%,#f2eadc);background-attachment:local}
+.checkout-shell:before{content:"V";right:-20px;top:230px;font-size:clamp(280px,48vw,620px);color:#7d65451c;text-shadow:0 10px 35px #fff8}
+.checkout-shell:after{background:radial-gradient(ellipse at 95% 35%,#b49a7122,transparent 40%),repeating-linear-gradient(0deg,transparent 0 115px,#a58a650c 116px,transparent 117px);opacity:1}
+.co-signature{position:relative;isolation:isolate;overflow:hidden;margin:0 clamp(20px,4.5vw,58px) clamp(28px,4.5vw,52px);padding:0 clamp(2px,1vw,12px);color:#262017;background:radial-gradient(ellipse at 78% 48%,#c7b18b52,transparent 33%),linear-gradient(110deg,#f0e7d8aa,#e8ddcd44 48%,#f5eddf88)}
+.co-signature:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(135deg,transparent 0 28px,#8f77531a 29px,transparent 30px 56px);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 85%,transparent)}
+.co-signature-rule{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid #a48b6680;border-bottom:1px solid #a48b6680;color:#8b7453;font-size:8px;letter-spacing:3px;font-weight:900}
+.co-signature-rule i{height:1px;flex:1;background:linear-gradient(90deg,#a48b66,transparent)}
+.co-signature-stage{position:relative;min-height:235px;display:flex;align-items:center;justify-content:space-between;padding:27px clamp(14px,4vw,48px);overflow:hidden}
+.co-signature-watermark{position:absolute;right:21%;top:-130px;font-size:390px;line-height:1;font-weight:1000;font-style:italic;color:#9b80551b;transform:rotate(-12deg);pointer-events:none}
+.co-signature-ring{position:absolute;border:1px solid #9c805538;border-radius:50%;pointer-events:none}
+.ring-a{width:330px;height:330px;right:6%;top:-42px}
+.ring-b{width:245px;height:245px;right:10%;top:1px;border-style:dashed;opacity:.65}
+.co-signature-copy{position:relative;z-index:2}
+.co-signature-overline{font-size:8px;letter-spacing:4px;color:#8c704a;font-weight:900}
+.co-signature-copy h2{font-size:clamp(38px,6vw,68px);line-height:.86;letter-spacing:-2.5px;margin:15px 0;color:#211b14;font-weight:1000}
+.co-signature-copy h2 em{font-style:normal;color:#9b7c51}
+.co-signature-copy p{font-size:11px;color:#76664f;letter-spacing:.3px;margin:15px 0 0}
+.co-signature-symbol{position:relative;z-index:2;width:190px;height:190px;margin-right:8%;display:grid;place-items:center}
+.co-signature-symbol:before{content:"";position:absolute;inset:14px;border:1px solid #a48a637a;border-radius:50%;box-shadow:0 0 0 9px #a48a6312,0 0 0 22px #a48a630b}
+.co-signature-symbol:after{content:"";position:absolute;inset:0;border:1px dashed #a48a6360;border-radius:50%;transform:rotate(25deg) scaleX(.72)}
+.co-signature-symbol span{font-size:126px;line-height:1;font-weight:1000;font-style:italic;color:#8e7149;text-shadow:2px 6px 0 #fff8;transform:rotate(-12deg)}
+.co-signature-symbol i{position:absolute;right:10px;top:12px;color:#9d8055;font-size:28px;font-style:normal}
+.co-signature-symbol small{position:absolute;right:-30px;bottom:15px;font-size:7px;line-height:1.6;letter-spacing:2px;color:#806b4e}
+.co-signature-values{position:relative;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #a48b666b;border-bottom:1px solid #a48b666b}
+.co-signature-values>div{display:grid;grid-template-columns:32px 1fr;column-gap:9px;align-content:center;padding:17px 15px;min-height:66px}
+.co-signature-values>div+div{border-left:1px solid #a48b664f}
+.co-signature-values b{grid-row:span 2;font-size:20px;line-height:1;color:#a18459;font-weight:500}
+.co-signature-values span{font-size:9px;letter-spacing:1.4px;font-weight:900;color:#352b1e}
+.co-signature-values small{font-size:9px;color:#88765d;margin-top:4px}
+.co-signature-bottom{display:flex;justify-content:space-between;gap:12px;padding:14px 0 4px;color:#8b7554;font-size:7px;letter-spacing:2px}
+@media(max-width:760px){
+ .checkout-shell{background-image:radial-gradient(ellipse at 92% 18%,#bda47a35,transparent 29%),radial-gradient(ellipse at 5% 74%,#c6ad8740,transparent 34%),repeating-linear-gradient(135deg,transparent 0 32px,#987e5810 33px,transparent 34px 64px),linear-gradient(120deg,#f5efe5,#e8ddce 55%,#f2eadc)}
+ .co-signature{margin:0 14px 24px;padding:0 2px}
+ .co-signature-rule{gap:8px;font-size:6px;letter-spacing:1.5px;padding:11px 0}
+ .co-signature-stage{min-height:185px;padding:20px 10px}
+ .co-signature-watermark{font-size:255px;top:-75px;right:12%}
+ .ring-a{width:220px;height:220px;right:0;top:-18px}
+ .ring-b{width:165px;height:165px;right:9%;top:10px}
+ .co-signature-copy h2{font-size:clamp(33px,9vw,48px);letter-spacing:-1.5px;margin:12px 0}
+ .co-signature-copy p{font-size:8px;max-width:210px;line-height:1.5}
+ .co-signature-overline{font-size:6px;letter-spacing:2px}
+ .co-signature-symbol{width:112px;height:112px;margin-right:1%}
+ .co-signature-symbol:before{inset:9px;box-shadow:0 0 0 6px #a48a6312,0 0 0 14px #a48a630b}
+ .co-signature-symbol span{font-size:78px}
+ .co-signature-symbol i{right:1px;top:0;font-size:19px}
+ .co-signature-symbol small{right:-10px;bottom:0;font-size:5px;letter-spacing:1px}
+ .co-signature-values>div{grid-template-columns:20px 1fr;column-gap:5px;padding:12px 6px;min-height:60px}
+ .co-signature-values b{font-size:15px}
+ .co-signature-values span{font-size:6px;letter-spacing:.7px}
+ .co-signature-values small{font-size:6px;line-height:1.3}
+ .co-signature-bottom{font-size:5px;letter-spacing:1px;padding:11px 0 2px}
+}
+
 </style></head><body>
 <header class="site-header"><a class="brand" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'})">VIBESTYLE</a><span class="brand-note">YOUR STYLE<br>YOUR RULES</span><div class="head-sep"></div><nav class="nav"><a class="active" href="#"><span class="ico">⌂</span>Главная</a><a href="#products" onclick="showAllProducts()"><span class="ico">▦</span>Каталог</a><a href="#favorites" onclick="openFavorites()"><span class="ico">♡</span>Избранное <span class="fav-nav-count" id="favoriteNavCount">0</span></a><a href="#about"><span class="ico">ⓘ</span>О нас</a><a href="#delivery"><span class="ico">♧</span>Доставка</a><a href="#contacts"><span class="ico">✉</span>Контакты</a></nav><div class="head-actions"><button aria-label="Поиск" onclick="toggleSearch()" title="Поиск">⌕</button><button aria-label="Профиль" onclick="openProfile()">♙</button><button aria-label="Корзина" onclick="toggleCart()">🛒<span class="count" id="count">2</span></button></div></header>
 <div class="search-panel" id="searchPanel"><div class="search-inner"><span>⌕</span><input id="productSearch" type="search" placeholder="Найти худи, футболку, брюки..." oninput="searchProducts(this.value)"><button onclick="closeSearch()">×</button></div><p id="searchHint">Введите название товара или категорию</p></div>
@@ -699,14 +755,19 @@ body.cart-open{overflow:hidden}
 <section class="co-section"><div class="co-section-head"><span class="co-number">03</span><h3>СПОСОБ ОПЛАТЫ</h3></div><div class="co-options"><label class="co-option"><input type="radio" name="payment" value="Банковская карта онлайн" checked><span><b>БАНКОВСКАЯ КАРТА</b><small>Онлайн-оплата после подключения платёжной системы</small></span></label><label class="co-option"><input type="radio" name="payment" value="При получении"><span><b>ПРИ ПОЛУЧЕНИИ</b><small>Если способ доступен для выбранной доставки</small></span></label></div></section>
 <section class="co-section"><div class="co-section-head"><span class="co-number">04</span><h3>КОММЕНТАРИЙ К ЗАКАЗУ</h3></div><div class="co-field"><label for="coComment">ПОЖЕЛАНИЯ (НЕОБЯЗАТЕЛЬНО)</label><textarea id="coComment" name="comment" placeholder="Например, удобное время доставки..."></textarea></div></section></form>
 <aside class="co-summary"><h3>ТВОЙ ЗАКАЗ</h3><div class="co-items" id="coItems"></div><div class="co-totals"><div class="co-total-line"><span>Товары</span><b id="coSubtotal">—</b></div><div class="co-total-line"><span>Доставка</span><b id="coShipping">Рассчитывается</b></div><div class="co-total-line co-grand"><span>ИТОГО</span><strong id="coGrand">—</strong></div></div><button class="co-submit" type="submit" form="checkoutForm">ПОДТВЕРДИТЬ ЗАКАЗ&nbsp; →</button><button class="co-back" type="button" onclick="closeCheckout()">← ВЕРНУТЬСЯ В КОРЗИНУ</button><div class="co-demo-note">ДЕМО-ВЕРСИЯ: данные не отправляются, заказ не создаётся и оплата не проводится. Реальную отправку подключим отдельно после согласования.</div></aside></div>
-<section class="co-lookbook">
- <div class="co-lookbook-head"><div><span class="co-lookbook-kicker">VIBESTYLE / VISUAL DIARY</span><h2>THE STREET<br><i>IS YOURS.</i></h2></div><p>СОБЕРИ СВОЙ ОБРАЗ.<br>ЗАДАЙ СВОИ ПРАВИЛА.</p></div>
- <div class="co-lookbook-grid">
-  <article class="co-look-card look-one"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8?auto=format&fit=crop&w=900&q=88" alt="Streetwear образ"><span class="co-look-index">01 / ATTITUDE</span><b>OWN<br>THE MOMENT</b><small>VIBESTYLE STREET EDIT</small></article>
-  <article class="co-look-card look-two"><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=88" alt="Худи в уличном стиле"><span class="co-look-index">02 / COMFORT</span><b>DAILY<br>UNIFORM</b><small>MADE FOR EVERY DAY</small></article>
-  <article class="co-look-card look-three"><img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=88" alt="Современный streetwear"><span class="co-look-index">03 / EXPRESSION</span><b>NO<br>RULES</b><small>FIND YOUR OWN WAY</small></article>
+<section class="co-signature">
+ <div class="co-signature-rule"><span>VIBESTYLE</span><i></i><span>BEYOND THE ORDINARY</span></div>
+ <div class="co-signature-stage">
+  <div class="co-signature-watermark">V</div><div class="co-signature-ring ring-a"></div><div class="co-signature-ring ring-b"></div>
+  <div class="co-signature-copy"><span class="co-signature-overline">YOUR STYLE / YOUR RULES</span><h2>НЕ СЛЕДУЙ<br>ЗА <em>ТОЛПОЙ.</em></h2><p>Создавай свой стиль. Каждый день — новая история.</p></div>
+  <div class="co-signature-symbol"><span>V</span><i>✳</i><small>STREET<br>IDENTITY</small></div>
  </div>
- <div class="co-lookbook-foot"><span>✳ &nbsp; NOT HERE TO FIT IN.</span><b>VIBESTYLE®</b><span>HERE TO STAND OUT. &nbsp; ✳</span></div>
+ <div class="co-signature-values">
+  <div><b>01</b><span>СВОЙ ХАРАКТЕР</span><small>Не похожий ни на кого</small></div>
+  <div><b>02</b><span>СВОЙ КОМФОРТ</span><small>Свобода в каждом движении</small></div>
+  <div><b>03</b><span>СВОИ ПРАВИЛА</span><small>Выбирай то, что близко тебе</small></div>
+ </div>
+ <div class="co-signature-bottom"><span>✦ VIBESTYLE STREET CULTURE</span><span>EST. 2026&nbsp; / &nbsp;MADE TO STAND OUT</span></div>
 </section></div>
 <section class="co-success" id="checkoutSuccess"><div class="co-success-mark">✓</div><div class="co-kicker">VIBESTYLE / THANK YOU</div><h2>ВСЁ ГОТОВО!</h2><p>Ты прошёл демонстрационное оформление заказа. Сейчас это только предварительный просмотр — заказ не отправлен, а оплата не списана.</p><button type="button" onclick="finishCheckout()">ВЕРНУТЬСЯ В МАГАЗИН</button></section>
 </div></div><script>
