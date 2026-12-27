@@ -2397,43 +2397,56 @@ const heroSection=document.getElementById('top');if(heroSection){goHero(0);start
 </script>
 <script id="vibestyle-page-memory">
 (function(){
- const KEY='vibestyle_page_memory_v1';
- let state={y:0,hash:'',filter:'Все',cartTab:'basket',profileTab:'overview'};
- let userInteracted=false,restoreRunning=false;
+ const KEY='vibestyle_page_memory_v2';
+ const validFilters=['Все','tshirts','hoodies','shorts','pants','sweatshirts','jackets','headwear','accessories','sets'];
+ const validCartTabs=['basket','favorites','orders'];
+ const validProfileTabs=['overview','orders','details','addresses','security'];
+ let state={y:0,hash:'',filter:'Все',cartTab:'basket',profileTab:'overview',cartOpen:false,profileOpen:false,searchOpen:false};
+ let userInteracted=false,restoring=false,saveTimer=0;
  try{state={...state,...JSON.parse(sessionStorage.getItem(KEY)||'{}')}}catch(e){}
- try{if(!['Все','tshirts','hoodies','shorts','pants','sweatshirts','jackets','headwear','accessories','sets'].includes(state.filter))state.filter=localStorage.getItem('vibestyle_catalog_filter')||'Все'}catch(e){}
+ try{
+  const f=localStorage.getItem('vibestyle_catalog_filter');
+  if(f&&validFilters.includes(f))state.filter=f;
+  const c=localStorage.getItem('vibestyle_cart_tab');
+  if(c&&validCartTabs.includes(c))state.cartTab=c;
+  const p=localStorage.getItem('vibestyle_profile_tab');
+  if(p&&validProfileTabs.includes(p))state.profileTab=p;
+ }catch(e){}
  function save(){
   try{
    state.y=Math.max(0,window.scrollY||0);state.hash=location.hash||'';
-   const activeFilter=localStorage.getItem('vibestyle_catalog_filter');if(activeFilter)state.filter=activeFilter;
-   const cartActive=document.querySelector('.cart-tab.active');if(cartActive)state.cartTab=cartActive.id==='cartTabFavorites'?'favorites':cartActive.id==='cartTabOrders'?'orders':'basket';
-   const profileActive=document.querySelector('.profile-tab.active');if(profileActive)state.profileTab=(profileActive.getAttribute('onclick')||'').match(/showProfileTab\('([^']+)'/)?.[1]||state.profileTab;
+   const f=localStorage.getItem('vibestyle_catalog_filter');if(f&&validFilters.includes(f))state.filter=f;
+   const c=document.querySelector('.cart-tab.active');if(c)state.cartTab=c.id==='cartTabFavorites'?'favorites':c.id==='cartTabOrders'?'orders':'basket';
+   const p=document.querySelector('.profile-tab.active');if(p){const m=(p.getAttribute('onclick')||'').match(/showProfileTab\('([^']+)'/);if(m&&validProfileTabs.includes(m[1]))state.profileTab=m[1]}
+   state.cartOpen=!!document.getElementById('cartPanel')?.classList.contains('open');
+   state.profileOpen=!!document.getElementById('profileModal')?.classList.contains('show');
+   state.searchOpen=!!document.getElementById('searchPanel')?.classList.contains('open');
    sessionStorage.setItem(KEY,JSON.stringify(state));
   }catch(e){}
  }
- let saveTimer=null;
- window.addEventListener('scroll',()=>{clearTimeout(saveTimer);saveTimer=setTimeout(save,100)},{passive:true});
- window.addEventListener('pagehide',save);
- window.addEventListener('beforeunload',save);
- ['wheel','touchstart','pointerdown','keydown'].forEach(name=>window.addEventListener(name,()=>{userInteracted=true},{passive:true,once:true}));
+ function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(save,120)}
+ window.addEventListener('scroll',scheduleSave,{passive:true});
+ ['pagehide','beforeunload','visibilitychange','hashchange','popstate'].forEach(ev=>window.addEventListener(ev,save));
+ document.addEventListener('click',()=>setTimeout(save,80),true);
+ ['wheel','touchstart','pointerdown','keydown'].forEach(name=>window.addEventListener(name,()=>{if(!restoring)userInteracted=true},{passive:true,once:true}));
  if('scrollRestoration' in history)history.scrollRestoration='manual';
  function restore(){
-  if(restoreRunning||userInteracted)return;restoreRunning=true;
+  if(restoring)return;restoring=true;
   try{
-   if(typeof setFilter==='function'&&state.filter)setFilter(state.filter);
-   const target=Math.max(0,Number(state.y)||0);
-   window.scrollTo(0,target);
-   setTimeout(()=>{if(!userInteracted)window.scrollTo(0,target)},250);
-   setTimeout(()=>{if(!userInteracted)window.scrollTo(0,target);restoreRunning=false},1100);
-  }catch(e){restoreRunning=false}
+   if(typeof setFilter==='function'&&validFilters.includes(state.filter))setFilter(state.filter);
+   if(state.cartOpen&&typeof openCart==='function')openCart(validCartTabs.includes(state.cartTab)?state.cartTab:'basket');
+   if(state.profileOpen&&typeof openProfile==='function'){
+    openProfile();
+    if(validProfileTabs.includes(state.profileTab))showProfileTab(state.profileTab,document.querySelectorAll('.profile-tab')[validProfileTabs.indexOf(state.profileTab)]);
+   }
+   if(state.searchOpen&&typeof openSearch==='function')openSearch();
+  }catch(e){console.warn('VIBESTYLE page restore:',e)}
+  const target=Math.max(0,Number(state.y)||0);
+  [100,450,1000,1700].forEach(delay=>setTimeout(()=>{if(!userInteracted)window.scrollTo(0,target);if(delay===1700)restoring=false},delay));
+  setTimeout(save,1800);
  }
- if(document.readyState==='complete')setTimeout(restore,80);
- else window.addEventListener('load',()=>setTimeout(restore,80),{once:true});
- window.addEventListener('DOMContentLoaded',()=>{
-  try{if(typeof setCartTab==='function'&&['basket','favorites','orders'].includes(state.cartTab))setCartTab(state.cartTab);
-   if(typeof showProfileTab==='function'&&['overview','orders','details','addresses','security'].includes(state.profileTab))showProfileTab(state.profileTab,document.querySelectorAll('.profile-tab')[['overview','orders','details','addresses','security'].indexOf(state.profileTab)]);
-  }catch(e){}
- });
+ if(document.readyState==='complete')setTimeout(restore,150);
+ else window.addEventListener('load',()=>setTimeout(restore,150),{once:true});
 })();
 </script></body>
 </html>
