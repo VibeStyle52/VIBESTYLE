@@ -1371,8 +1371,8 @@ body.cart-open{overflow:hidden}
 const SUPABASE_URL='https://tlwediaktrkjrplrooui.supabase.co';
 const SUPABASE_FUNCTION_URL='https://tlwediaktrkjrplrooui.supabase.co/functions/v1/Create-order-v2';
 const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsd2VkaWFrdHJranJwbHJvb3VpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzQ5NzYsImV4cCI6MjExMzcxMDk3Nn0.P1Wt0HY9alIEjx8KKplVfKNltperATjpBCyhDSqIaM0';
-if(!window.supabase) alert('Не загрузилась библиотека Supabase. Проверь подключение к интернету и обнови страницу.');
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const sb=window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+if(!sb) console.warn('VIBESTYLE: Supabase SDK недоступен; каталог продолжит работать в резервном режиме.');
 let isRegisterMode=false;
 
 let profileRefreshTimer=null;
@@ -1521,31 +1521,38 @@ function updateFavoriteCounts(){const nav=document.getElementById('favoriteNavCo
 function openFavorites(){const section=document.getElementById('favorites');if(!section)return;section.style.display='block';renderFavorites();section.scrollIntoView({behavior:'smooth',block:'start'})}
 function closeFavorites(){const section=document.getElementById('favorites');if(section)section.style.display='none';document.getElementById('products').scrollIntoView({behavior:'smooth',block:'start'})}
 function renderFavorites(){const grid=document.getElementById('favoritesGrid');if(!grid)return;const items=favorites.map(id=>products.find(p=>Number(p.id)===Number(id))).filter(Boolean);if(!items.length){grid.innerHTML='<div class="favorites-empty" style="grid-column:1/-1"><strong>ЗДЕСЬ ПОКА НЕТ ИЗБРАННЫХ ВЕЩЕЙ</strong><p>Нажми на сердечко у понравившегося товара — и он появится здесь.</p><button onclick="closeFavorites()">ВЫБРАТЬ ТОВАРЫ →</button></div>';return}grid.innerHTML=items.map(p=>'<article class="favorite-card"><div class="favorite-card-photo"><img src="'+esc(p.img)+'" alt="'+esc(p.name)+'"><button class="favorite-remove" onclick="toggleFavorite('+Number(p.id)+')" aria-label="Убрать из избранного">♥</button></div><div class="favorite-card-info"><div class="favorite-card-name">'+esc(p.name)+'</div><div class="favorite-card-bottom"><span class="favorite-card-price">'+rub(p.price)+'</span><span style="font-size:9px;color:#bda47e">VIBESTYLE</span></div><button class="favorite-buy" onclick="addToCart('+Number(p.id)+')">ДОБАВИТЬ В КОРЗИНУ →</button></div></article>').join('')}
+const CATALOG_FALLBACK=[
+{id:1,name:'Футболка Essential',category:'Женщинам',price:2000,size:'XS–XL',tag:'БЕСТСЕЛЛЕР',img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80',gallery:[]},
+{id:2,name:'Худи Everyday',category:'Мужчинам',price:3290,size:'S–XXL',tag:'НОВИНКА',img:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80',gallery:[]},
+{id:3,name:'Рубашка свободного кроя',category:'Женщинам',price:2790,size:'XS–XL',tag:'',img:'https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=80',gallery:[]},
+{id:4,name:'Базовый свитшот',category:'Мужчинам',price:2990,size:'S–XXL',tag:'',img:'https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=700&q=80',gallery:[]},
+{id:5,name:'Топ Minimal',category:'Женщинам',price:1190,size:'XS–L',tag:'',img:'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=700&q=80',gallery:[]},
+{id:6,name:'Куртка Urban',category:'Мужчинам',price:5990,size:'S–XXL',tag:'НОВИНКА',img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80',gallery:[]},
+{id:7,name:'Брюки Relax',category:'Женщинам',price:2590,size:'XS–XL',tag:'',img:'https://images.unsplash.com/photo-1506629905607-d9c297d8f3b4?auto=format&fit=crop&w=700&q=80',gallery:[]},
+{id:8,name:'Футболка Basic',category:'Мужчинам',price:1390,size:'S–XXL',tag:'',img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80',gallery:[]}
+];
+function applyCatalogData(data){
+ products=(data||[]).map(p=>({...p,price:Number(p.price)}));
+ renderProducts();
+ try{updateCart()}catch(cartError){console.error('VIBESTYLE cart refresh:',cartError)}
+}
 async function loadProducts(){
  const el=document.getElementById('productsGrid');
  if(!el)return;
- el.innerHTML='<div class="status">Загружаем каталог...</div>';
+ // Сразу показываем резервный каталог: посетитель не зависит от доступности внешнего API.
+ try{applyCatalogData(CATALOG_FALLBACK)}catch(renderError){console.error('VIBESTYLE fallback render:',renderError)}
  const endpoint=SUPABASE_URL+'/rest/v1/products?select=id,name,category,price,size,tag,img,gallery&order=id.asc';
- let lastError=null;
- for(let attempt=1;attempt<=2;attempt++){
-  const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),12000);
-  try{
-   const response=await fetch(endpoint,{method:'GET',headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Accept':'application/json'},cache:'no-store',signal:controller.signal});
-   if(!response.ok){const detail=await response.text();throw new Error('Сервер каталога ответил '+response.status+(detail?' — '+detail.slice(0,180):''))}
-   const data=await response.json();
-   if(!Array.isArray(data))throw new Error('Сервер вернул неверный формат каталога');
-   products=data.map(p=>({...p,price:Number(p.price)}));
-   renderProducts();
-   try{updateCart()}catch(cartError){console.error('VIBESTYLE cart refresh:',cartError)}
-   return;
-  }catch(err){
-   lastError=err.name==='AbortError'?new Error('Сервер каталога не ответил за 12 секунд'):err;
-   if(attempt===1)await new Promise(resolve=>setTimeout(resolve,700));
-  }finally{clearTimeout(timer)}
- }
- el.innerHTML='<div class="status">Не удалось загрузить каталог: '+esc(lastError?.message||lastError||'ошибка соединения')+'. Обнови страницу чуть позже.</div>';
- console.error('VIBESTYLE catalog load failed:',lastError);
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),7000);
+ try{
+  const response=await fetch(endpoint,{method:'GET',headers:{'apikey':SUPABASE_ANON_KEY,'Accept':'application/json'},cache:'no-store',signal:controller.signal});
+  if(!response.ok)throw new Error('Сервер каталога ответил '+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data))throw new Error('Сервер вернул неверный формат каталога');
+  applyCatalogData(data);
+ }catch(err){
+  console.warn('VIBESTYLE: используется резервный каталог; обновление из базы недоступно:',err);
+ }finally{clearTimeout(timer)}
 }
 
 const productReviewKey='vibestyle_product_reviews_v1';
