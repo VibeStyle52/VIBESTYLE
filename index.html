@@ -703,6 +703,28 @@ body.cart-open{overflow:hidden}
  .co-signature-bottom{font-size:5px;letter-spacing:1px;padding:11px 0 2px}
 }
 
+
+/* WOW background beneath checkout data */
+.checkout-shell{position:relative;isolation:isolate;background-color:#eee4d4;background-image:radial-gradient(ellipse at 12% 18%,#c9ae8055 0,transparent 27%),radial-gradient(ellipse at 88% 40%,#a88a5b3b 0,transparent 31%),radial-gradient(ellipse at 50% 100%,#bca17a45 0,transparent 38%),repeating-linear-gradient(135deg,transparent 0 42px,#96784d13 43px,transparent 44px 84px),linear-gradient(120deg,#f8f1e6 0%,#e7dac7 52%,#f3eadc 100%)}
+.checkout-shell:after{content:"";position:absolute;inset:105px 0 0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 88% 24%,#fff9 0 2%,transparent 23%),radial-gradient(ellipse at 5% 56%,#b28e5a24,transparent 30%),repeating-linear-gradient(90deg,transparent 0 119px,#9e83551a 120px,transparent 121px),repeating-linear-gradient(0deg,transparent 0 119px,#9e835510 120px,transparent 121px);mask-image:linear-gradient(180deg,transparent,#000 10%,#000 85%,transparent)}
+.co-layout{isolation:isolate;padding:12px clamp(20px,4.5vw,58px) 28px;margin:0 clamp(0px,0vw,0px);position:relative}
+.co-layout:before{content:"";position:absolute;z-index:-1;inset:0 2.5% 0;background:linear-gradient(115deg,#cbb58e35,transparent 34%,#fff5 68%,#9f80512a),radial-gradient(ellipse at 78% 32%,#b69a7138,transparent 34%);border:1px solid #aa916b55;clip-path:polygon(0 0,100% 0,100% 94%,96% 100%,4% 100%,0 94%);box-shadow:inset 0 0 50px #fff5}
+.co-layout:after{content:"V";position:absolute;z-index:-1;right:4%;top:5%;font-size:clamp(240px,36vw,460px);font-weight:1000;font-style:italic;line-height:1;color:#92744c18;transform:rotate(-13deg);pointer-events:none}
+.co-form,.co-summary{position:relative;z-index:1}
+.co-section{background:linear-gradient(135deg,#fffdf8e8,#f8f2e8e8 65%,#eee3d2e8);border:1px solid #bba889;box-shadow:0 8px 22px #59462b12,inset 0 1px 0 #fff;backdrop-filter:blur(5px)}
+.co-section-head{border-bottom:1px solid #b59c7655}
+.co-summary{box-shadow:0 18px 38px #21170d45,0 0 0 1px #bda47a}
+.co-field input,.co-field textarea{background:#fffaf1d9;border:1px solid #c8b99f;box-shadow:inset 0 2px 5px #5b43200a}
+.co-option{background:linear-gradient(135deg,#fffaf1d9,#e9dececc);border:1px solid #c3b294}
+.co-option:has(input:checked){background:linear-gradient(135deg,#eadbc3,#f9f0e2);border-color:#806744;box-shadow:inset 0 0 0 1px #806744,0 4px 12px #8b70451c}
+@media(max-width:760px){
+ .checkout-shell{background-image:radial-gradient(ellipse at 12% 18%,#c9ae8055 0,transparent 27%),radial-gradient(ellipse at 88% 40%,#a88a5b3b 0,transparent 31%),radial-gradient(ellipse at 50% 100%,#bca17a45 0,transparent 38%),repeating-linear-gradient(135deg,transparent 0 30px,#96784d13 31px,transparent 32px 60px),linear-gradient(120deg,#f8f1e6 0%,#e7dac7 52%,#f3eadc 100%)}
+ .co-layout{padding:8px 14px 20px}
+ .co-layout:before{inset:0 2px 0}
+ .co-layout:after{font-size:210px;right:0;top:10%}
+ .co-section{backdrop-filter:blur(3px)}
+}
+
 </style></head><body>
 <header class="site-header"><a class="brand" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'})">VIBESTYLE</a><span class="brand-note">YOUR STYLE<br>YOUR RULES</span><div class="head-sep"></div><nav class="nav"><a class="active" href="#"><span class="ico">⌂</span>Главная</a><a href="#products" onclick="showAllProducts()"><span class="ico">▦</span>Каталог</a><a href="#favorites" onclick="openFavorites()"><span class="ico">♡</span>Избранное <span class="fav-nav-count" id="favoriteNavCount">0</span></a><a href="#about"><span class="ico">ⓘ</span>О нас</a><a href="#delivery"><span class="ico">♧</span>Доставка</a><a href="#contacts"><span class="ico">✉</span>Контакты</a></nav><div class="head-actions"><button aria-label="Поиск" onclick="toggleSearch()" title="Поиск">⌕</button><button aria-label="Профиль" onclick="openProfile()">♙</button><button aria-label="Корзина" onclick="toggleCart()">🛒<span class="count" id="count">2</span></button></div></header>
 <div class="search-panel" id="searchPanel"><div class="search-inner"><span>⌕</span><input id="productSearch" type="search" placeholder="Найти худи, футболку, брюки..." oninput="searchProducts(this.value)"><button onclick="closeSearch()">×</button></div><p id="searchHint">Введите название товара или категорию</p></div>
