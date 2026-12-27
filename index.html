@@ -1773,7 +1773,7 @@ async function checkProfileSession(){
     ordersBox.innerHTML=profileOrdersCache.map(o=>{
       const id=profileSafe(typeof makeVibeOrderCode==='function'?makeVibeOrderCode(o.id):o.id),date=o.created_at?new Date(o.created_at).toLocaleDateString('ru-RU'):'';
       const items=Array.isArray(o.items)?o.items.map(it=>'<div class="profile-order-item"><span>'+profileSafe(it.name||it.title||it.product_name||'Товар')+'</span><small>'+Number(it.qty||it.quantity||1)+' шт. · '+profileSafe(it.size||'—')+' · '+profileSafe(it.color||'—')+'</small></div>').join(''):'';
-      return '<details class="profile-order-card"><summary><span class="profile-order-no">ЗАКАЗ / '+id+'</span><b>'+rub(o.total)+'</b><span class="profile-order-status">'+profileSafe(statuses[o.status]||o.status||'ПРИНЯТ')+'</span><small>'+date+'</small></summary><div class="profile-order-body">'+items+'<button type="button" onclick="openProfileOrderReceipt('+profileOrdersCache.indexOf(o)+')">ОТКРЫТЬ ЧЕК ↗</button><button onclick="GenCopyOrder(\''+id+'\')">СКОПИРОВАТЬ НОМЕР ЗАКАЗА ↗</button></div></details>''';
+      return '<details class="profile-order-card"><summary><span class="profile-order-no">ЗАКАЗ / '+id+'</span><b>'+rub(o.total)+'</b><span class="profile-order-status">'+profileSafe(statuses[o.status]||o.status||'ПРИНЯТ')+'</span><small>'+date+'</small></summary><div class="profile-order-body">'+items+'<button type="button" onclick="openProfileOrderReceipt('+profileOrdersCache.indexOf(o)+')">ОТКРЫТЬ ЧЕК ↗</button><button onclick="GenCopyOrder(\''+id+'\')">СКОПИРОВАТЬ НОМЕР ЗАКАЗА ↗</button></div></details>';
     }).join('');
   }
 }
