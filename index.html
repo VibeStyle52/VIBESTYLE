@@ -1133,6 +1133,110 @@ body.cart-open{overflow:hidden}
  .vibe-reviews-head h3{font-size:18px}.vibe-rating-number{font-size:43px}.vibe-review-fields{grid-template-columns:1fr}.vibe-review-fields textarea{grid-column:auto}
  .vibe-detail-shell .product-detail-lower{padding-top:20px}
 }
+
+/* VIBESTYLE product detail — editorial rebuild */
+.product-detail-box{width:min(1120px,100%);background:#100f0e;border:1px solid #80694e;border-radius:4px;box-shadow:0 30px 100px #000d}
+.product-detail-close{background:#d7b78f;color:#15120f;border:1px solid #f0d7b6;box-shadow:0 4px 18px #0008}
+.vibe-detail-shell{padding:0 34px 30px;border-radius:0;background:radial-gradient(ellipse at 75% 15%,#5a42272b,transparent 36%),linear-gradient(135deg,#171614 0%,#0d0d0c 55%,#191511 100%);position:relative;overflow:hidden}
+.vibe-detail-shell:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background:repeating-linear-gradient(135deg,transparent 0 42px,#b79a7333 43px,transparent 44px 84px);mask-image:linear-gradient(120deg,#000,transparent 68%)}
+.vibe-detail-shell>*{position:relative}
+.vibe-detail-topline{padding:22px 4px 17px;border-bottom:1px solid #8a7052;font-size:9px;letter-spacing:2.6px}
+.vibe-detail-main{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:38px;padding:28px 0 30px}
+.vibe-detail-photo-wrap{border:1px solid #9a7d59;border-radius:2px;box-shadow:12px 12px 0 #c6a77a17,0 22px 48px #0009}
+.vibe-detail-photo-wrap:after{content:"";position:absolute;inset:12px;border:1px solid #e6d2b133;pointer-events:none}
+.vibe-detail-photo-wrap .product-detail-image{min-height:570px;max-height:680px;aspect-ratio:4/5}
+.vibe-photo-tag{top:22px;left:22px;border-radius:2px;padding:10px 14px;letter-spacing:1.5px}
+.vibe-photo-index{right:22px;bottom:22px;border-radius:2px}
+.vibe-photo-mark{font-size:52px;left:24px;bottom:23px}
+.vibe-photo-caption{padding:15px 3px;border-color:#725a40;font-size:8px}
+.vibe-detail-info{padding:24px 2px 0 0}
+.vibe-detail-info .product-detail-kicker{font-size:9px;letter-spacing:2.8px}
+.vibe-detail-info .product-detail-name{font-size:clamp(34px,4.4vw,56px);line-height:.98;letter-spacing:-1.7px;margin:23px 0 17px;max-width:560px}
+.vibe-detail-rating{padding:0 0 20px;gap:11px}
+.vibe-detail-price-row{padding:24px 0 10px}
+.vibe-detail-info .product-detail-price{font-size:clamp(34px,4vw,47px);letter-spacing:-1px}
+.vibe-detail-info .product-detail-desc{max-width:480px;color:#a89986;font-size:12px;line-height:1.75}
+.vibe-detail-rule{height:1px;background:linear-gradient(90deg,#9b7c55,#574431,transparent);margin:23px 0}
+.detail-option-head{margin:19px 0 12px}
+.detail-section-label{font-size:10px;letter-spacing:2px;color:#e5d4bf}
+.detail-size-grid{gap:9px}
+.detail-size-btn{width:47px;height:43px;border-radius:0;border:1px solid #66533e;background:#171513;color:#d9c8b3;font-size:11px}
+.detail-size-btn.active{background:#d7b78f;color:#17120e;border-color:#e7cda9;box-shadow:4px 4px 0 #8e6e483d}
+.detail-color-grid{gap:8px}
+.detail-color-option{border-radius:2px;background:#171513;border:1px solid #5b4935;color:#d9c8b3;padding:9px 12px;font-size:10px}
+.detail-color-option.active{border-color:#d5b48a;background:#2b241c;box-shadow:inset 0 -2px #c8a77c}
+.detail-cta-row{margin-top:24px;gap:12px}
+.vibe-detail-info .product-detail-actions{margin:0;flex:1}
+.vibe-detail-info .product-detail-actions button{width:100%;min-height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 21px;background:#d7b78f;color:#17120e;border:1px solid #e8cda7;border-radius:0;font-size:11px;letter-spacing:1.3px;transition:.2s}
+.vibe-detail-info .product-detail-actions button b{font-size:24px}
+.vibe-detail-info .product-detail-actions button:active{transform:translateY(1px)}
+.detail-cta-row .detail-fav{width:58px;min-width:58px;height:58px;border-radius:0;background:#171513;border:1px solid #a68a67;color:#e5c7a2}
+.vibe-product-facts{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr auto;align-items:center;gap:0;border-top:1px solid #755c40;border-bottom:1px solid #755c40;background:linear-gradient(90deg,#1d1a16,#11100f)}
+.vibe-fact-brand,.vibe-fact-cell,.vibe-fact-index{min-height:78px;padding:13px 15px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid #604b34}
+.vibe-fact-brand{flex-direction:row;align-items:center;gap:11px}
+.vibe-fact-orbit{width:38px;height:38px;border:1px solid #bd9a70;border-radius:50%;display:grid;place-items:center;color:#e4c49c;font-size:23px;font-weight:1000;font-style:italic}
+.vibe-fact-brand>b{font-size:11px;letter-spacing:1.5px;color:#eee0cf}.vibe-fact-brand small{font-size:7px;letter-spacing:2px;color:#b49770}
+.vibe-fact-cell small{font-size:7px;letter-spacing:1.5px;color:#a78c69;margin-bottom:8px}
+.vibe-fact-cell b{font-size:10px;letter-spacing:.7px;color:#e4d4c1;text-transform:uppercase}
+.vibe-fact-index{border:0;color:#c5a77e;font-size:8px;letter-spacing:1.5px;white-space:nowrap}
+.vibe-fact-index i{font-style:normal;color:#e4c49c}
+.vibe-detail-signature{padding:19px 4px;border-color:#725a40}
+.vibe-detail-signature span{letter-spacing:3px}
+.vibe-reviews{margin:26px 0 0;padding:27px 28px 25px!important;border-radius:2px;border:1px solid #745b3d;background:linear-gradient(125deg,#191714,#11100f 70%);box-shadow:10px 10px 0 #b18b5d14}
+.vibe-reviews-head{padding-bottom:20px}
+.vibe-reviews-head h3{font-size:clamp(23px,3vw,34px)!important;letter-spacing:1.8px}
+.vibe-reviews-mark{width:58px;height:58px;border-radius:0 50% 50%;border:1px solid #a98a62}
+.vibe-rating-banner{display:grid;grid-template-columns:auto 1fr;gap:18px;margin:20px 0;padding:18px 20px;background:#201c17;border:1px solid #665039;border-radius:0;color:#eadac7}
+.vibe-rating-number{font-size:45px;color:#e7d2b6}
+.vibe-rating-number small{color:#aa9274}
+.vibe-rating-stars{color:#d4b184}
+.vibe-rating-detail b{color:#eadac7}
+.vibe-rating-detail>span{color:#aa9882}
+.vibe-review-form{margin:18px 0;padding:20px;background:#171513;border:1px solid #5e4b36;border-radius:0}
+.vibe-review-fields input,.vibe-review-fields select,.vibe-review-fields textarea{border-radius:0;border-color:#665039;background:#100f0e}
+.vibe-review-fields button{border-radius:0;background:#d7b78f;color:#17120e;padding:14px 21px}
+.detail-review,.detail-no-reviews{border:1px solid #5d4934;border-radius:0;background:#171513;color:#dfcfbc;padding:17px}
+@media(max-width:760px){
+ .product-detail-modal{padding:7px;align-items:flex-start}
+ .product-detail-box{max-height:calc(100dvh - 14px);border-radius:2px}
+ .vibe-detail-shell{padding:0 14px 18px}
+ .vibe-detail-topline{padding:17px 3px 13px;font-size:7px;letter-spacing:1.6px}
+ .vibe-detail-main{grid-template-columns:1fr;gap:18px;padding:17px 0 20px}
+ .vibe-detail-photo-wrap .product-detail-image{min-height:0;height:auto;max-height:480px;aspect-ratio:4/4.6;object-fit:cover}
+ .vibe-detail-photo-wrap:after{inset:8px}
+ .vibe-photo-tag{top:13px;left:13px;padding:8px 10px;font-size:8px}
+ .vibe-photo-index{right:13px;bottom:13px;padding:7px 9px}
+ .vibe-photo-mark{left:16px;bottom:13px;font-size:40px}
+ .vibe-photo-caption{padding:10px 2px;font-size:7px}
+ .vibe-detail-info{padding:8px 1px 0}
+ .vibe-detail-info .product-detail-name{font-size:clamp(31px,8vw,43px);margin:14px 0 12px}
+ .vibe-detail-rating{padding-bottom:14px}
+ .vibe-detail-price-row{padding:16px 0 6px}
+ .vibe-detail-info .product-detail-price{font-size:34px}
+ .vibe-detail-rule{margin:17px 0}
+ .detail-size-btn{width:43px;height:40px}
+ .detail-color-option{padding:8px 9px;font-size:9px}
+ .detail-cta-row{margin-top:19px}
+ .vibe-product-facts{grid-template-columns:1fr 1fr}
+ .vibe-fact-brand{grid-column:1/-1;border-bottom:1px solid #604b34}
+ .vibe-fact-cell,.vibe-fact-index{min-height:65px;padding:10px}
+ .vibe-fact-cell:nth-child(3){border-right:0}
+ .vibe-fact-index{grid-column:1/-1;min-height:34px;border-top:1px solid #604b34}
+ .vibe-detail-signature{padding:14px 2px}
+ .vibe-detail-signature b{font-size:7px;letter-spacing:1.3px}
+ .vibe-detail-signature span{font-size:16px}
+ .vibe-reviews{margin:18px 0 0;padding:18px 13px 16px!important}
+ .vibe-reviews-head h3{font-size:22px!important}
+ .vibe-reviews-head p{font-size:7px;letter-spacing:1px}
+ .vibe-reviews-mark{width:43px;height:43px;font-size:22px}
+ .vibe-rating-banner{padding:13px;gap:12px}
+ .vibe-rating-number{font-size:36px}
+ .vibe-review-form{padding:13px}
+ .vibe-review-fields{grid-template-columns:1fr}
+ .vibe-review-fields textarea{grid-column:auto}
+ .vibe-form-heading span,.vibe-form-heading b{font-size:8px}
+ .vibe-review-list-head{font-size:7px}
+}
 </style>
 </head>
 <body>
@@ -1439,6 +1543,7 @@ function openProductDetails(id){
  '<div class="detail-option-head"><span class="detail-section-label">ЦВЕТ</span><span id="detailSelectedColor" class="vibe-selected-color">'+esc(activeDetailColor)+'</span></div><div class="detail-color-grid">'+colorButtons+'</div>'+
  '<div class="detail-cta-row"><div class="product-detail-actions"><button type="button" onclick="addSelectedProductToCart('+Number(p.id)+')"><span>ДОБАВИТЬ В КОРЗИНУ</span><b>→</b></button></div><button type="button" class="detail-fav" onclick="toggleFavorite('+Number(p.id)+');openProductDetails('+Number(p.id)+')" aria-label="Добавить в избранное">'+(favorites.includes(Number(p.id))?'♥':'♡')+'</button></div>'+
  '</div></div>'+
+ '<div class="vibe-product-facts"><div class="vibe-fact-brand"><span class="vibe-fact-orbit">V.</span><b>VIBESTYLE<br><small>SELECTED ITEM</small></b></div><div class="vibe-fact-cell"><small>КАТЕГОРИЯ</small><b>'+esc(p.category||'COLLECTION')+'</b></div><div class="vibe-fact-cell"><small>ВЫБРАННЫЙ РАЗМЕР</small><b>'+esc(activeDetailSize)+'</b></div><div class="vibe-fact-cell"><small>АРТИКУЛ</small><b>VS-'+String(p.id).padStart(4,'0')+'</b></div><div class="vibe-fact-index">01 <i>/</i> VIBE EDITION</div></div>'+
  '<div class="vibe-detail-signature"><span>VIBESTYLE</span><b>СТИЛЬ. КАЧЕСТВО. УВЕРЕННОСТЬ.</b><i>V.</i></div>'+
  '<section class="product-detail-lower vibe-reviews" id="detailReviews"><div class="vibe-reviews-head"><div><span class="vibe-reviews-kicker">VIBESTYLE / COMMUNITY</span><h3>ОТЗЫВЫ <i>&</i> ВПЕЧАТЛЕНИЯ</h3><p>МНЕНИЯ ПОКУПАТЕЛЕЙ О ТОВАРЕ</p></div><div class="vibe-reviews-mark">V<span>★</span></div></div>'+
  '<div class="vibe-rating-banner"><div class="vibe-rating-number">'+(reviews.length?avg.toFixed(1).replace('.',','):'—')+'<small>/ 5</small></div><div class="vibe-rating-detail"><div class="vibe-rating-stars">'+reviewStars(avg)+'</div><b>'+(reviews.length?'ОЦЕНКА ПОКУПАТЕЛЕЙ':'БУДЬ ПЕРВЫМ')+'</b><span>'+(reviews.length?reviews.length+' '+(reviews.length===1?'ОТЗЫВ':(reviews.length<5?'ОТЗЫВА':'ОТЗЫВОВ')):'Пока никто не оставил отзыв')+'</span></div></div>'+
