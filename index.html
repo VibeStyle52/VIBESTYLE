@@ -96,17 +96,22 @@ footer{background:#171717;color:white;padding:40px 5vw;display:flex;justify-cont
 .status-cancelled{background:#fee2e2;color:#b91c1c}
 
 /* VIBESTYLE cart order summary */
-.cart-summary{margin-top:22px;padding:22px;background:#f5f4f1;border:1px solid #e8e6e1;border-radius:12px}
-.cart-summary-kicker{font-size:9px;letter-spacing:2px;color:#777;margin-bottom:9px}
-.cart-summary-title{font-size:20px;font-weight:800;letter-spacing:1px;margin-bottom:18px}
-.cart-summary-line{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#777;padding-bottom:15px;border-bottom:1px solid #dedbd5}
-.cart-summary-line b{color:#171717}
-.cart-summary-total{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0}
-.cart-summary-total span{font-size:10px;letter-spacing:1px;font-weight:700}
-.cart-summary-total strong{font-size:23px;letter-spacing:-.5px}
-.cart-summary-checkout{width:100%;min-height:48px;border-radius:5px;font-weight:700}
-.cart-clear{display:block;width:100%;border:0;background:transparent;color:#777;font-size:11px;text-decoration:underline;padding:14px 8px 2px}
-@media(max-width:420px){.cart-summary{padding:18px}.cart-summary-total strong{font-size:21px}}
+.cart-summary{position:relative;overflow:hidden;margin-top:22px;padding:23px;background:linear-gradient(145deg,#fbfaf7 0%,#f0eee8 100%);border:1px solid #e5e1d8;border-radius:17px;box-shadow:0 10px 28px #1717170b}
+.cart-summary:before{content:"";position:absolute;width:145px;height:145px;border:1px solid #1717170b;border-radius:50%;right:-66px;top:-66px}
+.cart-summary:after{content:"";position:absolute;width:105px;height:105px;border:1px solid #1717170a;border-radius:50%;right:-46px;top:-46px}
+.cart-summary-kicker{position:relative;z-index:1;display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:2px;color:#777;margin-bottom:10px}
+.cart-summary-kicker:before{content:"";width:6px;height:6px;border-radius:50%;background:#171717;display:inline-block}
+.cart-summary-title{position:relative;z-index:1;font-size:21px;font-weight:800;letter-spacing:1.2px;margin-bottom:19px}
+.cart-summary-line{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#777;padding:0 0 16px;border-bottom:1px solid #dedbd5}
+.cart-summary-line b{color:#171717;background:#fff;padding:6px 11px;border-radius:30px;font-size:11px}
+.cart-summary-total{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:19px 0}
+.cart-summary-total span{font-size:10px;letter-spacing:1px;font-weight:700;color:#777}
+.cart-summary-total strong{font-size:25px;letter-spacing:-.7px}
+.cart-summary-checkout{position:relative;z-index:1;width:100%;min-height:52px;border-radius:7px;font-weight:700;letter-spacing:.7px;box-shadow:0 5px 13px #17171720;transition:transform .2s,box-shadow .2s}
+.cart-summary-checkout:active{transform:scale(.985);box-shadow:0 2px 6px #17171720}
+.cart-clear{display:block;width:100%;border:0;background:transparent;color:#777;font-size:10px;letter-spacing:.4px;padding:15px 8px 1px}
+.cart-clear:hover{color:#171717}
+@media(max-width:420px){.cart-summary{padding:19px;border-radius:15px}.cart-summary-total strong{font-size:23px}}
 
 </style>
 </head>
@@ -378,9 +383,9 @@ function addToCart(id){
  bt.innerHTML=`<div class="cart-summary">
    <div class="cart-summary-kicker">VIBESTYLE / YOUR ORDER</div>
    <div class="cart-summary-title">ВАШ ЗАКАЗ</div>
-   <div class="cart-summary-line"><span>Товаров</span><b>${itemCount} шт.</b></div>
+   <div class="cart-summary-line"><span>Количество товаров</span><b>${itemCount} шт.</b></div>
    <div class="cart-summary-total"><span>ИТОГО К ОПЛАТЕ</span><strong>${rub(total)}</strong></div>
-   <button class="primary checkout cart-summary-checkout" onclick="openCheckout()">ПЕРЕЙТИ К ОФОРМЛЕНИЮ →</button>
+   <button class="primary checkout cart-summary-checkout" onclick="openCheckout()">ОФОРМИТЬ ЗАКАЗ&nbsp; →</button>
    <button class="cart-clear" onclick="clearCart()">Очистить корзину</button>
  </div>`;}
 function changeQty(id,d){let x=cart.find(x=>Number(x.id)===Number(id));if(!x)return;x.qty+=d;if(x.qty<1)cart=cart.filter(y=>Number(y.id)!==Number(id));updateCart()}
