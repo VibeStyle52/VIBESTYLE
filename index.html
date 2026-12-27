@@ -159,6 +159,62 @@ footer{background:#171717;color:white;padding:40px 5vw;display:flex;justify-cont
  .cart-summary-checkout{min-height:58px;font-size:12px}
 }
 
+
+/* VIBESTYLE cart visual accents v2 */
+.drawer{background:radial-gradient(circle at 100% 0%,#e8d8c8 0,transparent 28%),linear-gradient(145deg,#fff9f1 0%,#f1e7dc 100%)}
+.cart-brand-head{border-bottom:1px solid #d5c7b9;padding-top:28px;padding-bottom:27px}
+.cart-brand-name{letter-spacing:-2.5px;text-shadow:0 2px 0 #ffffff8c}
+.cart-brand-sub{font-size:12px;letter-spacing:6px;color:#786b60}
+.cart-brand-head:before{content:"✦";position:absolute;left:8px;top:24px;font-size:25px;color:#a38b74}
+.cart-brand-head:after{content:"✦";position:absolute;right:58px;bottom:32px;font-size:12px;color:#a38b74}
+.cart-items-heading{margin:20px 0 8px;padding:13px 16px;background:#171717;color:#fff;border-radius:14px;letter-spacing:.5px}
+.cart-bag-icon{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border:1px solid #ffffff55;border-radius:50%;font-size:16px}
+#cartItems{border:0;counter-reset:cartitem}
+.cart-row{counter-increment:cartitem;position:relative;background:#fffaf4;border:1px solid #e8ddd1;border-radius:20px;margin:14px 0;padding:16px;box-shadow:0 7px 20px #5d46300b}
+.cart-row:before{content:"0" counter(cartitem);position:absolute;top:13px;right:15px;color:#b5a494;font-size:10px;letter-spacing:1px;font-weight:700}
+.cart-product-image{box-shadow:0 5px 15px #1b17120f}
+.cart-product-name{padding-right:28px;letter-spacing:-.3px}
+.cart-options label{color:#8b7b6c}
+.cart-options select{background:#eee3d7;border:1px solid #e3d5c7}
+.cart-row .qty{background:#eee3d7;border:1px solid #e3d5c7}
+.cart-remove{color:#9a7660;text-decoration:none;border-bottom:1px solid #c9ad98;padding:4px 0}
+.cart-product-price{color:#171717}
+.cart-summary{position:relative;margin-top:18px;padding:22px 18px 16px;background:linear-gradient(135deg,#fffaf4 0%,#e9ddd0 100%);border:1px solid #dfd0c0;border-radius:22px;box-shadow:0 12px 30px #4a352314;overflow:hidden}
+.cart-summary:before{content:"";position:absolute;width:170px;height:170px;border:1px solid #1717170d;border-radius:50%;right:-75px;top:-85px}
+.cart-summary:after{content:"V";position:absolute;right:15px;top:5px;font-size:110px;font-weight:900;color:#17171708;line-height:1}
+.cart-summary-total,.cart-summary-checkout,.cart-clear{position:relative;z-index:1}
+.cart-summary-total{border-bottom:1px solid #d8c9b9;margin-bottom:18px;padding:4px 0 20px}
+.cart-summary-total span{font-size:11px;letter-spacing:1.6px}
+.cart-summary-total strong{font-size:clamp(32px,5vw,46px)}
+.cart-summary-checkout{background:linear-gradient(110deg,#111 0%,#292521 100%);border:0;box-shadow:0 9px 20px #17171725;letter-spacing:1.2px}
+.cart-summary-checkout:after{content:"";position:absolute;inset:4px;border:1px solid #ffffff24;border-radius:34px;pointer-events:none}
+.cart-clear{color:#786b60;font-size:12px;letter-spacing:.3px}
+.cart-brand-footer{border-top:0;margin-top:20px;padding:15px 0 3px;color:#75685c;font-weight:700;letter-spacing:2.5px}
+@media(max-width:600px){
+ .drawer{padding:18px 18px 20px}
+ .cart-brand-head{padding-top:18px;padding-bottom:22px}
+ .cart-brand-head:before{left:3px;top:13px;font-size:19px}
+ .cart-brand-head:after{right:49px;bottom:24px}
+ .cart-items-heading{margin:16px 0 7px;padding:11px 13px;font-size:14px}
+ .cart-row{grid-template-columns:92px minmax(0,1fr);padding:13px;margin:12px 0;border-radius:16px;gap:12px}
+ .cart-row:before{top:10px;right:12px;font-size:9px}
+ .cart-product-image{width:92px!important;height:116px!important;border-radius:12px}
+ .cart-product-name{font-size:15px;margin-bottom:9px}
+ .cart-options{gap:6px}
+ .cart-options label{gap:5px;font-size:10px}
+ .cart-options select{font-size:11px;padding:7px 8px}
+ .cart-product-controls{margin-top:11px}
+ .cart-row .qty button{width:32px;height:34px}
+ .cart-row .qty strong{font-size:14px}
+ .cart-product-price{font-size:17px;margin-top:0}
+ .cart-summary{margin-top:15px;padding:18px 15px 13px;border-radius:18px}
+ .cart-summary-total{padding-bottom:16px;margin-bottom:14px}
+ .cart-summary-total span{font-size:10px}
+ .cart-summary-total strong{font-size:32px}
+ .cart-summary-checkout{min-height:60px;font-size:12px}
+ .cart-brand-footer{font-size:9px;letter-spacing:1.8px}
+}
+
 </style>
 </head>
 <body>
