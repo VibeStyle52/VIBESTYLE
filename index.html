@@ -1294,6 +1294,46 @@ body.cart-open{overflow:hidden}
 .profile-details-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px}.profile-details-form .field{margin:0}.profile-email-field{grid-column:1/-1}.profile-details-form .profile-primary{grid-column:1/-1;max-width:320px}.profile-security-note{margin-top:20px;padding:13px;border-left:2px solid #a7865b;background:#171411;color:#c6a77d;font-size:9px;letter-spacing:1px;font-weight:900}.profile-security-note span{display:block;margin-top:6px;color:#a99b89;font-size:10px;line-height:1.6;letter-spacing:0;font-weight:400}.profile-logout{margin-top:18px;background:transparent;border:1px solid #725a3c;color:#cdb99e;padding:12px 15px;font-size:9px;font-weight:900;letter-spacing:1px}
 .profile-loading{padding:22px;color:#b99a72;font-size:10px;letter-spacing:1.5px}.profile-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px;padding:15px 0 2px;border-top:1px solid #594832;color:#b99a72;font-size:8px;letter-spacing:1.5px}.profile-footer span:first-child{font-size:17px;font-weight:1000;font-style:italic;color:#eadbc5}.profile-footer b{font-size:8px}
 @media(max-width:700px){.profile-modal{padding:0;align-items:flex-start}.profile-shell{width:100%;max-height:100dvh;height:100dvh;border:0}.profile-topline{height:42px;padding:0 13px;font-size:7px;letter-spacing:1px}.profile-auth-view{grid-template-columns:1fr;min-height:0}.profile-auth-art{min-height:220px;padding:25px 22px;border-right:0;border-bottom:1px solid #594832}.profile-auth-art>span{font-size:88px;letter-spacing:-8px}.profile-auth-art h2{font-size:27px;margin:5px 0 9px}.profile-auth-art p{font-size:10px;max-width:310px;margin:0}.profile-auth-sign{bottom:14px;left:22px;font-size:7px}.profile-auth-form{padding:24px 22px}.profile-auth-form h3{font-size:22px}.profile-auth-form .field{margin-bottom:12px}.profile-auth-form .field input{padding:12px}.profile-account-view{padding:0 14px 16px}.profile-hero{gap:12px;padding:20px 0 17px}.profile-avatar{width:51px;height:51px;font-size:24px}.profile-identity h2{font-size:22px}.profile-identity p{font-size:10px}.profile-kicker{font-size:7px;letter-spacing:1px}.profile-hero-mark{font-size:42px}.profile-hero-mark span{font-size:6px}.profile-stat-grid{gap:6px;padding:12px 0}.profile-stat{padding:11px 9px}.profile-stat span{font-size:7px;letter-spacing:.6px}.profile-stat b{font-size:16px}.profile-stat small{font-size:8px}.profile-tab{padding:13px 10px;font-size:8px}.profile-panel{padding-top:17px}.profile-panel-heading h3{font-size:20px}.profile-overview-grid{grid-template-columns:1fr;gap:8px}.profile-feature{min-height:115px;padding:14px}.profile-feature b{margin:11px 0 5px}.profile-feature i{padding-top:9px}.profile-latest,.profile-admin-entry{align-items:flex-start;flex-direction:column;padding:15px}.profile-latest button,.profile-admin-entry button{width:100%}.profile-favorites-grid{grid-template-columns:1fr}.profile-favorite-card{grid-template-columns:84px 1fr}.profile-favorite-card img{width:84px;height:105px}.profile-order-card summary{padding:13px}.profile-order-item{font-size:10px}.profile-details-form{grid-template-columns:1fr}.profile-email-field,.profile-details-form .profile-primary{grid-column:auto}.profile-footer{flex-wrap:wrap;font-size:7px}.profile-footer b{order:3;width:100%;text-align:center}.profile-outline{font-size:8px;padding:10px}}
+
+/* VIBESTYLE ADMIN — dark editorial control room */
+#adminModal .admin-shell{width:min(980px,96vw);max-width:980px;max-height:92dvh;overflow:auto;padding:0;background:radial-gradient(circle at 90% 0%,#3a2d1e 0,#17130f 34%,#100f0d 75%);color:#f1e4d1;border:1px solid #8a704c;border-radius:16px;box-shadow:0 24px 80px #000b}
+#adminModal .admin-brandbar{display:flex;justify-content:space-between;align-items:flex-start;padding:24px 24px 18px;border-bottom:1px solid #806747;background:linear-gradient(110deg,#292117,#14110e)}
+#adminModal .admin-brandbar span,#adminModal .admin-section-head span{font-size:9px;letter-spacing:2px;color:#c7a779}
+#adminModal .admin-brandbar h2{margin:8px 0 4px;font-size:clamp(20px,4vw,30px);letter-spacing:2px;color:#f4e7d4}
+#adminModal .admin-brandbar small{font-size:9px;letter-spacing:2px;color:#a9957b}
+#adminModal .close{color:#e8d5b9;border:1px solid #796447;border-radius:50%;width:36px;height:36px;background:#201a13}
+#adminModal .admin-hint{margin:14px 20px 10px;padding:12px 14px;background:#241d14;border:1px solid #59462e;color:#b9a78e;border-radius:8px;font-size:10px}
+#adminModal .admin-hint b{color:#d8bd91;letter-spacing:1.5px}
+#adminModal .admin-tabs{margin:12px 20px 20px;padding:5px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#0d0c0a;border:1px solid #55432e;border-radius:9px}
+#adminModal .admin-tab{background:transparent;color:#aa9a84;border:1px solid transparent;border-radius:6px;padding:13px 8px;font-size:10px;letter-spacing:1.5px;font-weight:700}
+#adminModal .admin-tab.active{background:linear-gradient(135deg,#d9c19b,#a98a5e);color:#17120c;border-color:#e4cfaa;box-shadow:0 3px 12px #0005}
+#adminModal #adminOverview,#adminModal #adminProducts,#adminModal #adminOrders{padding:0 20px 22px}
+#adminModal .admin-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 0 14px}
+#adminModal .admin-section-head h3{margin:5px 0 0;font-size:17px;letter-spacing:1.3px;color:#f1e3cf}
+#adminModal .admin-card{background:linear-gradient(145deg,#211b14,#15120f);border:1px solid #5b4932;border-radius:10px;padding:16px;margin:12px 0;box-shadow:0 8px 22px #0003}
+#adminModal .admin-card h3{color:#e9d8bd;font-size:13px;letter-spacing:1px;margin:0 0 14px}
+#adminModal .field label{color:#c6ae88}
+#adminModal .field input,#adminModal .field select,#adminModal .field textarea,#adminModal .admin-search{box-sizing:border-box;background:#100e0b!important;color:#f1e5d4!important;border:1px solid #59472f!important;border-radius:6px;padding:12px;width:100%;font-size:12px}
+#adminModal .field input:focus,#adminModal .field textarea:focus,#adminModal .admin-search:focus{outline:1px solid #c9a878;border-color:#c9a878!important}
+#adminModal .field small{color:#a9957b;font-size:10px}
+#adminModal .primary{background:#d6bd96;color:#17120c;border:1px solid #e4cfaa;border-radius:5px;padding:12px 18px;font-weight:800;letter-spacing:1px}
+#adminModal .smallbtn{background:#211a12;color:#d9c29e;border:1px solid #765d3e;border-radius:5px;padding:10px 12px;font-size:9px;letter-spacing:1px;font-weight:700}
+#adminModal .admin-list-item{border-bottom:1px solid #403323;color:#eee0cc;padding:13px 0;gap:10px}
+#adminModal .admin-list-item .muted,#adminModal .muted{color:#aa967b}
+#adminModal .admin-list-item button{margin:3px 0}
+#adminModal .admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+#adminModal .admin-stat{padding:15px 13px;background:linear-gradient(145deg,#2b2116,#17130f);border:1px solid #735b3b;border-radius:9px;min-height:75px}
+#adminModal .admin-stat span{display:block;color:#b49b77;font-size:9px;letter-spacing:1px;margin-bottom:9px}
+#adminModal .admin-stat b{display:block;color:#f3e5d0;font-size:23px;line-height:1.1}
+#adminModal .admin-stat small{display:block;color:#9e8a70;font-size:9px;margin-top:6px}
+#adminModal .admin-toolbar,#adminModal .admin-filters{display:flex;gap:8px;align-items:center}
+#adminModal .admin-filters{margin-bottom:12px}
+#adminModal .admin-counter{font-size:10px;color:#c9ae83;letter-spacing:1px;margin:10px 0}
+#adminModal #adminOrderList .admin-card{margin:12px 0;background:#19150f}
+#adminModal #adminOrderList .notice{background:#211a12;color:#cbb99f;border:1px solid #453522;border-radius:6px;padding:10px;font-size:11px;line-height:1.7}
+#adminModal #adminOrderList select{background:#100e0b;color:#e8d8c0;border:1px solid #765d3e;padding:10px;border-radius:5px;max-width:100%}
+#adminModal .admin-order-empty{color:#aa967b;padding:18px 0;font-size:12px}
+@media(max-width:650px){#adminModal .admin-shell{width:96vw;max-height:94dvh}#adminModal .admin-brandbar{padding:18px 16px 14px}#adminModal #adminOverview,#adminModal #adminProducts,#adminModal #adminOrders{padding:0 12px 16px}#adminModal .admin-tabs{margin:10px 12px 16px}#adminModal .admin-tab{font-size:9px;padding:12px 4px}#adminModal .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#adminModal .admin-stat b{font-size:20px}#adminModal .admin-grid{grid-template-columns:1fr}#adminModal .admin-filters{flex-direction:column;align-items:stretch}#adminModal .admin-toolbar{flex-wrap:wrap;justify-content:flex-end}#adminModal .admin-section-head{align-items:flex-start}#adminModal .admin-list-item{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -1312,9 +1352,10 @@ body.cart-open{overflow:hidden}
 <section class="cart-main cart-favorites-view" id="cartFavoritesView" style="display:none"><div class="cart-section-title"><div><span>СОХРАНЁННЫЕ ВЕЩИ</span><small>ТВОЯ ЛИЧНАЯ ПОДБОРКА VIBESTYLE</small></div></div><div class="cart-favorites-grid" id="cartFavoritesGrid"></div></section></div>
 <div class="cart-bottom" id="cartBottom"></div><div class="cart-ribbon">VIBESTYLE • СТИЛЬ • КАЧЕСТВО • УВЕРЕННОСТЬ</div></div>
 <div class="product-detail-modal" id="productDetailModal" onclick="if(event.target===this)closeProductDetails()"><div class="product-detail-box"><button class="product-detail-close" onclick="closeProductDetails()" aria-label="Закрыть">×</button><div id="productDetailContent"></div></div></div><div class="size-guide-layer" id="sizeGuideLayer" onclick="if(event.target===this)closeSizeGuide()"><div class="size-guide-card"><div class="size-guide-head"><h3>VIBESTYLE / ТАБЛИЦА РАЗМЕРОВ</h3><button class="size-guide-close" onclick="closeSizeGuide()" aria-label="Закрыть">×</button></div><p>Ориентировочные параметры тела в сантиметрах. У разных моделей посадка может отличаться — если сомневаешься между размерами, выбирай более свободный вариант.</p><table class="size-guide-table"><thead><tr><th>РАЗМЕР</th><th>ГРУДЬ</th><th>ТАЛИЯ</th><th>БЁДРА</th></tr></thead><tbody><tr><td>XS</td><td>80–84</td><td>60–64</td><td>86–90</td></tr><tr><td>S</td><td>84–88</td><td>64–68</td><td>90–94</td></tr><tr><td>M</td><td>88–94</td><td>68–74</td><td>94–100</td></tr><tr><td>L</td><td>94–100</td><td>74–80</td><td>100–106</td></tr><tr><td>XL</td><td>100–108</td><td>80–88</td><td>106–114</td></tr><tr><td>XXL</td><td>108–116</td><td>88–96</td><td>114–122</td></tr></tbody></table><div class="size-guide-tip">Как измерить: грудь — по самой широкой части, талию — по естественной линии талии, бёдра — по самой широкой части. Это универсальная ориентировочная таблица, не подтверждённая производителем конкретной вещи.</div></div></div>
-<div class="modal" id="adminModal"><div class="modal-box"><div class="modal-head"><h2>VIBESTYLE / АДМИН</h2><button class="close" onclick="closeAdmin()">×</button></div><div class="admin-hint">Каталог и заказы загружаются из общей базы Supabase. Доступ к управлению товарами и заказам — только для администраторов.</div><div class="admin-tabs"><button class="admin-tab active" id="tabProducts" onclick="showAdminTab('products')">ТОВАРЫ</button><button class="admin-tab" id="tabOrders" onclick="showAdminTab('orders')">ЗАКАЗЫ</button></div>
-<div id="adminProducts"><div class="admin-card"><h3 id="productFormTitle">Добавить товар</h3><form id="adminProductForm"><input type="hidden" name="id"><div class="admin-grid"><div class="field"><label>НАЗВАНИЕ *</label><input name="name" required></div><div class="field"><label>ЦЕНА, ₽ *</label><input name="price" type="number" min="1" required></div><div class="field"><label>КАТЕГОРИЯ</label><select name="category"><option>Женщинам</option><option>Мужчинам</option></select></div><div class="field"><label>РАЗМЕРЫ</label><input name="size" value="XS–XL"></div></div><div class="field"><label>ССЫЛКА НА ГЛАВНОЕ ФОТО</label><input name="img" type="url"></div><div class="field"><label>ФОТО ПО ЦВЕТАМ (ЦВЕТ | ССЫЛКА, КАЖДАЯ СТРОКА — ОТДЕЛЬНОЕ ФОТО)</label><textarea name="gallery" rows="4" placeholder="Чёрный | https://...&#10;Чёрный | https://...&#10;Белый | https://..."></textarea><small>Добавляй несколько ссылок для одного цвета — они появятся в галерее товара.</small></div><div class="field"><label>МЕТКА</label><input name="tag"></div><button class="primary" type="submit">Сохранить товар</button> <button class="smallbtn" type="button" onclick="resetProductForm()">Очистить</button></form></div><div class="admin-card"><h3>Товары в каталоге</h3><div id="adminProductList"></div></div></div>
-<div id="adminOrders" style="display:none"><div class="admin-card"><h3>Поступившие заявки</h3><button class="smallbtn" onclick="renderAdminOrders()">Обновить</button><div id="adminOrderList"></div></div></div></div></div>
+<div class="modal" id="adminModal"><div class="modal-box admin-shell"><div class="admin-brandbar"><div><span>VIBESTYLE / PRIVATE CONTROL</span><h2>ПАНЕЛЬ УПРАВЛЕНИЯ</h2><small>МАГАЗИН · ЗАКАЗЫ · КАТАЛОГ</small></div><button class="close" onclick="closeAdmin()">×</button></div><div class="admin-hint"><b>ЗАКРЫТЫЙ ДОСТУП</b><span> Управление магазином доступно только подтверждённому администратору.</span></div><div class="admin-tabs"><button class="admin-tab active" id="tabOverview" onclick="showAdminTab('overview')">ОБЗОР</button><button class="admin-tab" id="tabOrders" onclick="showAdminTab('orders')">ЗАКАЗЫ</button><button class="admin-tab" id="tabProducts" onclick="showAdminTab('products')">ТОВАРЫ</button></div>
+<div id="adminOverview"><div class="admin-section-head"><div><span>01 / DASHBOARD</span><h3>СВОДКА МАГАЗИНА</h3></div><button class="smallbtn" onclick="renderAdminOverview()">ОБНОВИТЬ ↻</button></div><div id="adminStats" class="admin-stats"><div class="admin-stat">ЗАГРУЖАЕМ ДАННЫЕ…</div></div><div class="admin-card"><div class="admin-section-head"><div><span>RECENT ACTIVITY</span><h3>ПОСЛЕДНИЕ ЗАКАЗЫ</h3></div><button class="smallbtn" onclick="showAdminTab('orders')">ВСЕ ЗАКАЗЫ →</button></div><div id="adminRecentOrders"></div></div></div>
+<div id="adminProducts" style="display:none"><div class="admin-section-head"><div><span>02 / INVENTORY</span><h3>УПРАВЛЕНИЕ ТОВАРАМИ</h3></div><button class="smallbtn" onclick="renderAdminProducts()">ОБНОВИТЬ ↻</button></div><div class="admin-card"><h3 id="productFormTitle">Добавить товар</h3><form id="adminProductForm"><input type="hidden" name="id"><div class="admin-grid"><div class="field"><label>НАЗВАНИЕ *</label><input name="name" required></div><div class="field"><label>ЦЕНА, ₽ *</label><input name="price" type="number" min="1" required></div><div class="field"><label>КАТЕГОРИЯ</label><select name="category"><option>Женщинам</option><option>Мужчинам</option></select></div><div class="field"><label>РАЗМЕРЫ</label><input name="size" value="XS–XL"></div></div><div class="field"><label>ССЫЛКА НА ГЛАВНОЕ ФОТО</label><input name="img" type="url"></div><div class="field"><label>ФОТО ПО ЦВЕТАМ (ЦВЕТ | ССЫЛКА, КАЖДАЯ СТРОКА — ОТДЕЛЬНОЕ ФОТО)</label><textarea name="gallery" rows="4" placeholder="Чёрный | https://...&#10;Чёрный | https://...&#10;Белый | https://..."></textarea><small>Добавляй несколько ссылок для одного цвета — они появятся в галерее товара.</small></div><div class="field"><label>МЕТКА</label><input name="tag"></div><button class="primary" type="submit">Сохранить товар</button> <button class="smallbtn" type="button" onclick="resetProductForm()">ОЧИСТИТЬ</button></form></div><div class="admin-card"><div class="admin-section-head"><div><span>CATALOG DATABASE</span><h3>ТОВАРЫ В КАТАЛОГЕ</h3></div><span id="adminProductCount" class="admin-counter">—</span></div><input id="adminProductSearch" class="admin-search" placeholder="Поиск по названию или категории…" oninput="filterAdminProducts()"><div id="adminProductList"></div></div></div>
+<div id="adminOrders" style="display:none"><div class="admin-section-head"><div><span>03 / SALES</span><h3>УПРАВЛЕНИЕ ЗАКАЗАМИ</h3></div><div class="admin-toolbar"><button class="smallbtn" onclick="exportAdminOrders()">ЭКСПОРТ CSV ↓</button><button class="smallbtn" onclick="renderAdminOrders()">ОБНОВИТЬ ↻</button></div></div><div class="admin-card"><div class="admin-filters"><input id="adminOrderSearch" class="admin-search" placeholder="Имя, телефон, почта или номер заказа…" oninput="filterAdminOrders()"><select id="adminOrderStatusFilter" class="admin-search" onchange="filterAdminOrders()"><option value="">ВСЕ СТАТУСЫ</option><option value="new">НОВЫЕ</option><option value="processing">В ОБРАБОТКЕ</option><option value="shipped">ОТПРАВЛЕНЫ</option><option value="completed">ДОСТАВЛЕНЫ</option><option value="cancelled">ОТМЕНЕНЫ</option></select></div><div id="adminOrderSummary" class="admin-counter"></div><div id="adminOrderList"></div></div></div></div></div>
 <div class="modal" id="checkoutModal"><div class="modal-box"><div class="modal-head"><h2>Оформление заказа</h2><button class="close" onclick="closeCheckout()">×</button></div><p class="notice">Заполни данные — заявка будет отправлена продавцу.</p><form id="checkoutForm"><div class="field"><label>ИМЯ И ФАМИЛИЯ *</label><input name="name" required></div><div class="field"><label>ТЕЛЕФОН *</label><input name="phone" type="tel" required></div><div class="field"><label>ЭЛЕКТРОННАЯ ПОЧТА</label><input name="email" type="email"></div><div class="field"><label>АДРЕС ДОСТАВКИ *</label><textarea name="address" required></textarea></div><div class="field"><label>КОММЕНТАРИЙ К ЗАКАЗУ</label><textarea name="comment"></textarea></div><label class="notice"><input type="checkbox" required> Согласен(на) на обработку данных для связи по заказу.</label><button type="submit" class="primary checkout" style="margin-top:18px">Подготовить заказ</button></form><div class="success" id="successBox"></div></div></div>
 <div class="modal profile-modal" id="profileModal" onclick="if(event.target===this)closeProfile()">
   <div class="profile-shell">
@@ -1727,11 +1768,20 @@ document.getElementById('successBox').textContent='Заказ №'+(j.order_id||
 });
 function resetProductForm(){let f=document.getElementById('adminProductForm');f.reset();f.elements.id.value='';f.elements.size.value='XS–XL';document.getElementById('productFormTitle').textContent='Добавить товар'}
 function editProduct(id){let p=products.find(x=>Number(x.id)===Number(id)),f=document.getElementById('adminProductForm');if(!p)return;f.elements.id.value=p.id;f.elements.name.value=p.name;f.elements.price.value=p.price;f.elements.category.value=p.category;f.elements.size.value=p.size||'';f.elements.img.value=p.img||'';f.elements.tag.value=p.tag||'';f.elements.gallery.value=(p.gallery||[]).map(x=>(x.color||'Чёрный')+' | '+x.url).join('\n');document.getElementById('productFormTitle').textContent='Изменить товар';document.getElementById('adminProducts').scrollIntoView({behavior:'smooth'})}
+let adminProductsCache=[];
+let adminOrdersCache=[];
 async function renderAdminProducts(){
  const el=document.getElementById('adminProductList');el.textContent='Загружаем товары...';
  try{const {data,error}=await sb.from('products').select('id,name,category,price,size,tag,img,gallery').order('id',{ascending:true});if(error)throw error;
- el.innerHTML=(data||[]).map(p=>`<div class="admin-list-item"><span><b>${esc(p.name)}</b><br><span class="muted">${esc(p.category)} · ${rub(p.price)} · ${esc(p.size||'')}</span></span><span><button class="smallbtn" onclick="editProduct(${Number(p.id)})">Изменить</button> <button class="smallbtn" onclick="deleteProduct(${Number(p.id)})">Удалить</button></span></div>`).join('')||'Товаров пока нет.';
+ adminProductsCache=data||[];document.getElementById('adminProductCount').textContent=adminProductsCache.length+' ПОЗИЦИЙ';
+ filterAdminProducts();
  }catch(err){el.textContent='Ошибка загрузки товаров: '+(err.message||err)}
+}
+function filterAdminProducts(){
+ const q=(document.getElementById('adminProductSearch')?.value||'').trim().toLowerCase();
+ const rows=adminProductsCache.filter(p=>(p.name||'').toLowerCase().includes(q)||(p.category||'').toLowerCase().includes(q));
+ const el=document.getElementById('adminProductList');
+ el.innerHTML=rows.map(p=>`<div class="admin-list-item"><span><b>${esc(p.name)}</b><br><span class="muted">${esc(p.category)} · ${rub(p.price)} · ${esc(p.size||'')}</span></span><span><button class="smallbtn" onclick="editProduct(${Number(p.id)})">ИЗМЕНИТЬ</button> <button class="smallbtn" onclick="deleteProduct(${Number(p.id)})">УДАЛИТЬ</button></span></div>`).join('')||'<div class="admin-order-empty">По этому запросу ничего не найдено.</div>';
 }
 document.getElementById('adminProductForm').addEventListener('submit',async e=>{
  e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),button=f.querySelector('button[type="submit"]');
@@ -1759,46 +1809,52 @@ async function openAdmin(){
   let u=await sb.auth.getUser();if(u.error||!u.data.user)throw u.error||Error('Не удалось получить пользователя');
   let a=await sb.from('admin_users').select('user_id').eq('user_id',u.data.user.id).maybeSingle();if(a.error)throw a.error;
   if(!a.data){alert('У этого аккаунта нет доступа администратора');await sb.auth.signOut();return}
-  document.getElementById('adminModal').classList.add('show');await renderAdminProducts();await renderAdminOrders();
+  document.getElementById('adminModal').classList.add('show');await renderAdminOverview();await renderAdminProducts();await renderAdminOrders();
  }catch(err){alert('Ошибка входа/админки: '+(err.message||err))}
 }
 function closeAdmin(){document.getElementById('adminModal').classList.remove('show')}
-async function showAdminTab(t){let p=t==='products';document.getElementById('adminProducts').style.display=p?'block':'none';document.getElementById('adminOrders').style.display=p?'none':'block';document.getElementById('tabProducts').classList.toggle('active',p);document.getElementById('tabOrders').classList.toggle('active',!p);if(p)await renderAdminProducts();else await renderAdminOrders()}
+async function showAdminTab(t){['overview','products','orders'].forEach(k=>{document.getElementById('admin'+k.charAt(0).toUpperCase()+k.slice(1)).style.display=k===t?'block':'none';document.getElementById('tab'+k.charAt(0).toUpperCase()+k.slice(1)).classList.toggle('active',k===t)});if(t==='overview')await renderAdminOverview();if(t==='products')await renderAdminProducts();if(t==='orders')await renderAdminOrders()}
 async function renderAdminOrders(){
- let el=document.getElementById('adminOrderList');
- el.textContent='Загружаем заказы...';
+ let el=document.getElementById('adminOrderList');el.textContent='Загружаем заказы...';
  try{
-  let {data,error}=await sb.from('orders')
-   .select('id,phone,customer_name,email,total,items,created_at,delivery_method,address,status')
-   .order('created_at',{ascending:false}).limit(100);
-  if(error)throw error;
-  if(!data.length){el.textContent='Заказов пока нет.';return}
-
-  el.innerHTML=data.map(o=>{
-   let date=o.created_at?new Date(o.created_at).toLocaleString('ru-RU'):'';
-   let it=Array.isArray(o.items)?o.items.map(i=>`${esc(i.name||'Товар')} — ${Number(i.quantity)||1} шт., размер ${esc(i.size||'—')}, цвет ${esc(i.color||'—')}: ${rub(i.line_total??i.price??0)}`).join('<br>'):esc(o.items||'Состав не указан');   let status=o.status||'new';
-let statuses=[
- {value:'new',label:'Новый'},
- {value:'processing',label:'В обработке'},
- {value:'shipped',label:'Отправлен'},
- {value:'completed',label:'Доставлен'},
- {value:'cancelled',label:'Отменён'}
-];
-let options=statuses.map(s=>`<option value="${s.value}" ${status===s.value?'selected':''}>${s.label}</option>`).join('');
-   return `<div class="admin-card">
-    <div class="admin-list-item"><b>Заказ #${esc(o.id)}</b><span class="muted">${esc(date)}</span></div>
-    <p class="notice"><b>${esc(o.customer_name)}</b> · ${esc(o.phone)}<br>${esc(o.email||'')}<br>${esc(o.address||'')}<br>${esc(o.delivery_method||'')}</p>
-    <p class="notice">${it}</p>
-    <b>${rub(o.total)}</b>
-    <p>Статус заказа:</p>
-    <select data-order-id="${esc(o.id)}" onchange="updateOrderStatus(this)">${options}</select>
-   </div>`;
-  }).join('');
- }catch(err){
-  el.textContent='Не удалось загрузить заказы: '+(err.message||err);
- }
+  let {data,error}=await sb.from('orders').select('id,phone,customer_name,email,total,items,created_at,delivery_method,address,status').order('created_at',{ascending:false}).limit(100);
+  if(error)throw error;adminOrdersCache=data||[];filterAdminOrders();
+ }catch(err){el.textContent='Не удалось загрузить заказы: '+(err.message||err)}
 }
-
+function adminStatusLabel(status){return ({new:'Новый',processing:'В обработке',shipped:'Отправлен',completed:'Доставлен',cancelled:'Отменён'})[status]||status||'Новый'}
+function filterAdminOrders(){
+ const q=(document.getElementById('adminOrderSearch')?.value||'').trim().toLowerCase();
+ const st=document.getElementById('adminOrderStatusFilter')?.value||'';
+ const rows=adminOrdersCache.filter(o=>(!st||(o.status||'new')===st)&&[o.id,o.customer_name,o.phone,o.email].some(v=>String(v||'').toLowerCase().includes(q)));
+ document.getElementById('adminOrderSummary').textContent='ПОКАЗАНО '+rows.length+' ИЗ '+adminOrdersCache.length+' ПОСЛЕДНИХ ЗАКАЗОВ';
+ const el=document.getElementById('adminOrderList');
+ if(!rows.length){el.innerHTML='<div class="admin-order-empty">Заказы по выбранным условиям не найдены.</div>';return}
+ el.innerHTML=rows.map(o=>{
+  let date=o.created_at?new Date(o.created_at).toLocaleString('ru-RU'):'';
+  let it=Array.isArray(o.items)?o.items.map(i=>`${esc(i.name||'Товар')} — ${Number(i.quantity)||1} шт., размер ${esc(i.size||'—')}, цвет ${esc(i.color||'—')}: ${rub(i.line_total??i.price??0)}`).join('<br>'):esc(o.items||'Состав не указан');
+  let status=o.status||'new';
+  let statuses=[{value:'new',label:'Новый'},{value:'processing',label:'В обработке'},{value:'shipped',label:'Отправлен'},{value:'completed',label:'Доставлен'},{value:'cancelled',label:'Отменён'}];
+  let options=statuses.map(x=>`<option value="${x.value}" ${status===x.value?'selected':''}>${x.label}</option>`).join('');
+  return `<div class="admin-card"><div class="admin-list-item"><b>ЗАКАЗ #${esc(o.id)}</b><span class="muted">${esc(date)}</span></div><p class="notice"><b>${esc(o.customer_name)}</b> · ${esc(o.phone)}<br>${esc(o.email||'')}<br>${esc(o.address||'')}<br>${esc(o.delivery_method||'')}</p><p class="notice">${it}</p><b>${rub(o.total)}</b><p style="color:#c4aa83;font-size:10px;letter-spacing:1px;margin-bottom:6px">ИЗМЕНИТЬ СТАТУС · ${esc(adminStatusLabel(status).toUpperCase())}</p><select data-order-id="${esc(o.id)}" onchange="updateOrderStatus(this)">${options}</select></div>`;
+ }).join('');
+}
+function exportAdminOrders(){
+ if(!adminOrdersCache.length){alert('Нет заказов для экспорта.');return}
+ const rows=[['Номер заказа','Дата','Клиент','Телефон','Email','Адрес','Доставка','Сумма','Статус']];
+ adminOrdersCache.forEach(o=>rows.push([o.id,o.created_at?new Date(o.created_at).toLocaleString('ru-RU'):'',o.customer_name,o.phone,o.email,o.address,o.delivery_method,o.total,adminStatusLabel(o.status)]));
+ const csv='\\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\\r\\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='vibestyle-orders.csv';a.click();URL.revokeObjectURL(url);
+}
+async function renderAdminOverview(){
+ const stats=document.getElementById('adminStats'),recent=document.getElementById('adminRecentOrders');stats.innerHTML='<div class="admin-stat">ЗАГРУЗКА…</div>';
+ try{
+  const [ordersRes,productsRes]=await Promise.all([sb.from('orders').select('id,total,status,created_at,customer_name').order('created_at',{ascending:false}).limit(1000),sb.from('products').select('id',{count:'exact',head:true})]);
+  if(ordersRes.error)throw ordersRes.error;if(productsRes.error)throw productsRes.error;
+  const orders=ordersRes.data||[],active=orders.filter(o=>o.status!=='cancelled'),revenue=active.reduce((sum,o)=>sum+Number(o.total||0),0),fresh=orders.filter(o=>(o.status||'new')==='new').length,done=orders.filter(o=>o.status==='completed').length;
+  stats.innerHTML=[['ВСЕ ЗАКАЗЫ',orders.length,'в выборке до 1000'],['НОВЫЕ',fresh,'требуют внимания'],['ВЫРУЧКА',rub(revenue),'без отменённых заказов'],['ТОВАРЫ',productsRes.count??'—','в каталоге']].map(x=>`<div class="admin-stat"><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join('');
+  recent.innerHTML=orders.slice(0,5).map(o=>`<div class="admin-list-item"><span><b>${esc(o.customer_name||'Покупатель')}</b><br><span class="muted">${esc(o.created_at?new Date(o.created_at).toLocaleString('ru-RU'):'')} · ${esc(adminStatusLabel(o.status))}</span></span><b>${rub(o.total)}</b></div>`).join('')||'<div class="admin-order-empty">Заказов пока нет.</div>';
+ }catch(err){stats.textContent='Не удалось загрузить сводку: '+(err.message||err)}
+}
 async function updateOrderStatus(select){
  let id=select.dataset.orderId;
  let status=select.value;
