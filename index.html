@@ -1522,9 +1522,30 @@ function openFavorites(){const section=document.getElementById('favorites');if(!
 function closeFavorites(){const section=document.getElementById('favorites');if(section)section.style.display='none';document.getElementById('products').scrollIntoView({behavior:'smooth',block:'start'})}
 function renderFavorites(){const grid=document.getElementById('favoritesGrid');if(!grid)return;const items=favorites.map(id=>products.find(p=>Number(p.id)===Number(id))).filter(Boolean);if(!items.length){grid.innerHTML='<div class="favorites-empty" style="grid-column:1/-1"><strong>ЗДЕСЬ ПОКА НЕТ ИЗБРАННЫХ ВЕЩЕЙ</strong><p>Нажми на сердечко у понравившегося товара — и он появится здесь.</p><button onclick="closeFavorites()">ВЫБРАТЬ ТОВАРЫ →</button></div>';return}grid.innerHTML=items.map(p=>'<article class="favorite-card"><div class="favorite-card-photo"><img src="'+esc(p.img)+'" alt="'+esc(p.name)+'"><button class="favorite-remove" onclick="toggleFavorite('+Number(p.id)+')" aria-label="Убрать из избранного">♥</button></div><div class="favorite-card-info"><div class="favorite-card-name">'+esc(p.name)+'</div><div class="favorite-card-bottom"><span class="favorite-card-price">'+rub(p.price)+'</span><span style="font-size:9px;color:#bda47e">VIBESTYLE</span></div><button class="favorite-buy" onclick="addToCart('+Number(p.id)+')">ДОБАВИТЬ В КОРЗИНУ →</button></div></article>').join('')}
 async function loadProducts(){
- const el=document.getElementById('productsGrid');el.innerHTML='<div class="status">Загружаем каталог...</div>';
- try{const {data,error}=await sb.from('products').select('id,name,category,price,size,tag,img,gallery').order('id',{ascending:true});if(error)throw error;products=(data||[]).map(p=>({...p,price:Number(p.price)}));renderProducts();updateCart()}
- catch(err){el.innerHTML='<div class="status">Не удалось загрузить каталог: '+esc(err.message||err)+'. Проверь таблицу products и её публичное чтение в Supabase.</div>'}
+ const el=document.getElementById('productsGrid');
+ if(!el)return;
+ el.innerHTML='<div class="status">Загружаем каталог...</div>';
+ const endpoint=SUPABASE_URL+'/rest/v1/products?select=id,name,category,price,size,tag,img,gallery&order=id.asc';
+ let lastError=null;
+ for(let attempt=1;attempt<=2;attempt++){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),12000);
+  try{
+   const response=await fetch(endpoint,{method:'GET',headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Accept':'application/json'},cache:'no-store',signal:controller.signal});
+   if(!response.ok){const detail=await response.text();throw new Error('Сервер каталога ответил '+response.status+(detail?' — '+detail.slice(0,180):''))}
+   const data=await response.json();
+   if(!Array.isArray(data))throw new Error('Сервер вернул неверный формат каталога');
+   products=data.map(p=>({...p,price:Number(p.price)}));
+   renderProducts();
+   try{updateCart()}catch(cartError){console.error('VIBESTYLE cart refresh:',cartError)}
+   return;
+  }catch(err){
+   lastError=err.name==='AbortError'?new Error('Сервер каталога не ответил за 12 секунд'):err;
+   if(attempt===1)await new Promise(resolve=>setTimeout(resolve,700));
+  }finally{clearTimeout(timer)}
+ }
+ el.innerHTML='<div class="status">Не удалось загрузить каталог: '+esc(lastError?.message||lastError||'ошибка соединения')+'. Обнови страницу чуть позже.</div>';
+ console.error('VIBESTYLE catalog load failed:',lastError);
 }
 
 const productReviewKey='vibestyle_product_reviews_v1';
