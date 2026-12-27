@@ -1417,6 +1417,7 @@ body.cart-open{overflow:hidden}
 .maintenance-pad button{background:#211c15;color:#eadbc5;border:1px solid #9a805d88;padding:12px 4px;font-size:16px;touch-action:manipulation}
 .maintenance-pad button:active{background:#59452e}
 @media(max-width:520px){.maintenance-inner{padding:22px 16px}.maintenance-game{grid-template-columns:minmax(0,1fr);gap:10px;margin:16px auto 6px}.maintenance-board-wrap{max-width:190px}.maintenance-game-side{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px}.maintenance-game-side .maintenance-game-label,.maintenance-game-side .maintenance-game-note{grid-column:1/-1}.maintenance-score{font-size:24px}.maintenance-game-btn{grid-column:1/-1}.maintenance-pad{max-width:320px}.maintenance-pad button{padding:10px 3px}}
+.hero:before{background:var(--hero-slide) center 37%/cover no-repeat!important}
 </style>
 </head>
 <body>
@@ -2117,8 +2118,10 @@ const heroSlides=[
  'linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.08)),url(https://vibestyle-api-proxy.onrender.com/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1521572163474-6864f9cf17ab%3Fauto%3Dformat%26fit%3Dcrop%26w%3D1800%26q%3D85)',
  'linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.08)),url(https://vibestyle-api-proxy.onrender.com/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1542272604-787c3835535d%3Fauto%3Dformat%26fit%3Dcrop%26w%3D1800%26q%3D85)'
 ];let activeHero=0;
-function goHero(i){activeHero=(i+heroSlides.length)%heroSlides.length;const h=document.getElementById('top');if(h)h.style.backgroundImage=heroSlides[activeHero];const n=document.getElementById('heroCurrent');if(n)n.textContent=String(activeHero+1).padStart(2,'0');document.querySelectorAll('.slider-dots button').forEach((b,j)=>b.classList.toggle('active',j===activeHero))}
+function goHero(i){activeHero=(i+heroSlides.length)%heroSlides.length;const h=document.getElementById('top');if(h)h.style.setProperty('--hero-slide',heroSlides[activeHero]);const n=document.getElementById('heroCurrent');if(n)n.textContent=String(activeHero+1).padStart(2,'0');document.querySelectorAll('.slider-dots button').forEach((b,j)=>b.classList.toggle('active',j===activeHero))}
 function changeHero(d){goHero(activeHero+d)}
+let heroAutoTimer=null;function startHeroAuto(){if(heroAutoTimer)clearInterval(heroAutoTimer);heroAutoTimer=setInterval(()=>changeHero(1),6000)}
+const heroSection=document.getElementById('top');if(heroSection){goHero(0);startHeroAuto();heroSection.addEventListener('mouseenter',()=>{if(heroAutoTimer)clearInterval(heroAutoTimer)});heroSection.addEventListener('mouseleave',startHeroAuto);heroSection.addEventListener('touchstart',()=>{if(heroAutoTimer)clearInterval(heroAutoTimer)},{passive:true});heroSection.addEventListener('touchend',startHeroAuto,{passive:true})}
 </script>
 </body>
 </html>
