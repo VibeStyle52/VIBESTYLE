@@ -1321,5 +1321,18 @@ result.textContent='Ошибка связи: '+error.message;
 }
 </script>
 
+
+<script>
+function toggleSearch(){const p=document.getElementById('searchPanel');if(p)p.classList.toggle('open');const i=document.getElementById('productSearch');if(i&&p&&p.classList.contains('open'))i.focus()}
+function closeSearch(){const p=document.getElementById('searchPanel');if(p)p.classList.remove('open')}
+function searchProducts(q){const term=String(q||'').trim().toLowerCase();const cards=document.querySelectorAll('#products .product-card');let count=0;cards.forEach(card=>{const show=!term||card.textContent.toLowerCase().includes(term);card.style.display=show?'':'none';if(show)count++});const hint=document.getElementById('searchHint');if(hint)hint.textContent=term?(count?'Найдено товаров: '+count:'Ничего не найдено'):'Введите название товара или категорию'}
+const heroSlides=[
+ 'linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.08)),url(https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1800&q=85)',
+ 'linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.08)),url(https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1800&q=85)',
+ 'linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.08)),url(https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1800&q=85)'
+];let activeHero=0;
+function goHero(i){activeHero=(i+heroSlides.length)%heroSlides.length;const h=document.getElementById('top');if(h)h.style.backgroundImage=heroSlides[activeHero];const n=document.getElementById('heroCurrent');if(n)n.textContent=String(activeHero+1).padStart(2,'0');document.querySelectorAll('.slider-dots button').forEach((b,j)=>b.classList.toggle('active',j===activeHero))}
+function changeHero(d){goHero(activeHero+d)}
+</script>
 </body>
 </html>
