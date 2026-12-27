@@ -1761,8 +1761,7 @@ async function checkProfileSession(){
   renderProfileAddresses();
   const adminEntry=document.getElementById('profileAdminEntry');
   adminEntry.style.display='none';
-  const adminCheck=await sb.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
-  if(!adminCheck.error&&adminCheck.data)adminEntry.style.display='flex';
+  sb.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle().then(adminCheck=>{if(!adminCheck.error&&adminCheck.data)adminEntry.style.display='flex'}).catch(err=>console.warn('VIBESTYLE admin check:',err));
   const ordersBox=document.getElementById('myOrders');
   ordersBox.innerHTML='<p class="profile-loading">ЗАГРУЖАЕМ ИСТОРИЮ ПОКУПОК...</p>';
   const {data:orders,error:ordersError}=await sb.from('orders').select('id,total,status,created_at,items').eq('email',user.email).order('created_at',{ascending:false});
