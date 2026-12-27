@@ -1454,23 +1454,23 @@ body.cart-open{overflow:hidden}
 
 /* VIBESTYLE full-screen discovery */
 .search-panel{display:none!important}
-.vs-search-screen{position:fixed;inset:0;z-index:1500;background:#080808;color:#f5eee4;overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease,visibility .25s}
+.vs-search-screen{position:fixed;inset:0;z-index:1500;background:#12110f;color:#fff8ee;overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease,visibility .25s}
 .vs-search-screen.open{display:block!important;opacity:1;visibility:visible;transform:none}
-.vs-search-top{position:sticky;top:0;z-index:2;background:rgba(8,8,8,.96);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff25;padding:18px clamp(18px,5vw,70px);display:flex;align-items:center;justify-content:space-between}
-.vs-search-brand{font-size:19px;font-weight:1000;letter-spacing:3px;color:#f5eee4}.vs-search-kicker{font-size:9px;letter-spacing:3px;color:#b9a17f;margin-top:4px}
-.vs-search-close{width:42px;height:42px;border:1px solid #b9a17f;border-radius:50%;background:transparent;font-size:27px;color:#f5eee4;cursor:pointer}
+.vs-search-top{position:sticky;top:0;z-index:2;background:rgba(22,20,17,.97);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff35;padding:18px clamp(18px,5vw,70px);display:flex;align-items:center;justify-content:space-between}
+.vs-search-brand{font-size:19px;font-weight:1000;letter-spacing:3px;color:#fff8ee}.vs-search-kicker{font-size:9px;letter-spacing:3px;color:#d0b58f;margin-top:4px}
+.vs-search-close{width:42px;height:42px;border:1px solid #d0b58f;border-radius:50%;background:#29241e;font-size:27px;color:#fff8ee;cursor:pointer}
 .vs-search-content{max-width:1100px;margin:auto;padding:clamp(28px,6vw,72px) clamp(18px,5vw,48px) 60px}
-.vs-search-title{font-size:clamp(30px,6vw,58px);font-weight:1000;letter-spacing:-2px;margin:0 0 8px;color:#f5eee4}
-.vs-search-sub{font-size:10px;letter-spacing:2px;color:#b9a17f;margin-bottom:28px}
-.vs-search-field{display:flex;align-items:center;gap:14px;border-bottom:2px solid #c5a77e;padding:12px 2px}
-.vs-search-field span{font-size:29px;color:#eadbc5}.vs-search-field input{width:100%;border:0;outline:0;background:transparent;color:#f5eee4;font-size:clamp(17px,3vw,24px);font-family:inherit}.vs-search-field input::placeholder{color:#82786d}
-.vs-search-section{margin-top:35px}.vs-search-section h3{font-size:11px;letter-spacing:2.5px;margin:0 0 15px;color:#eadbc5}
-.vs-search-chips{display:flex;flex-wrap:wrap;gap:9px}.vs-search-chips button{border:1px solid #655541;border-radius:30px;background:transparent;color:#f5eee4;padding:11px 16px;font-size:10px;letter-spacing:1.2px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.vs-search-title{font-size:clamp(30px,6vw,58px);font-weight:1000;letter-spacing:-2px;margin:0 0 8px;color:#fff8ee}
+.vs-search-sub{font-size:10px;letter-spacing:2px;color:#d0b58f;margin-bottom:28px}
+.vs-search-field{display:flex;align-items:center;gap:14px;border-bottom:2px solid #d4b68c;padding:12px 2px}
+.vs-search-field span{font-size:29px;color:#f0dfc8}.vs-search-field input{width:100%;border:0;outline:0;background:transparent;color:#fff8ee;font-size:clamp(17px,3vw,24px);font-family:inherit}.vs-search-field input::placeholder{color:#b0a393}
+.vs-search-section{margin-top:35px}.vs-search-section h3{font-size:11px;letter-spacing:2.5px;margin:0 0 15px;color:#f0dfc8}
+.vs-search-chips{display:flex;flex-wrap:wrap;gap:9px}.vs-search-chips button{border:1px solid #887356;border-radius:30px;background:#211e19;color:#fff8ee;padding:11px 16px;font-size:10px;letter-spacing:1.2px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .vs-search-chips button:hover{background:#eadbc5;border-color:#eadbc5;color:#111}
 .vs-search-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
-.vs-search-links button{border:0;border-bottom:1px solid #ffffff25;background:transparent;color:#f5eee4;text-align:left;padding:15px 0;font-weight:800;letter-spacing:1px;cursor:pointer;display:flex;justify-content:space-between;transition:color .2s}
-.vs-search-links button:hover{color:#c5a77e}
-.vs-search-foot{margin-top:50px;border-top:1px solid #ffffff25;padding-top:18px;font-size:9px;letter-spacing:2px;color:#9b8b76}
+.vs-search-links button{border:0;border-bottom:1px solid #ffffff35;background:transparent;color:#fff8ee;text-align:left;padding:15px 0;font-weight:800;letter-spacing:1px;cursor:pointer;display:flex;justify-content:space-between;transition:color .2s}
+.vs-search-links button:hover{color:#e2c39a}
+.vs-search-foot{margin-top:50px;border-top:1px solid #ffffff35;padding-top:18px;font-size:9px;letter-spacing:2px;color:#b8a58d}
 @media(max-width:600px){.vs-search-content{padding-top:35px}.vs-search-links{grid-template-columns:1fr}.vs-search-top{padding:14px 18px}}
 </style>
 <style>
@@ -1872,6 +1872,8 @@ function renderProducts(f=filterNow){
  updateFavoriteCounts();
 }
 function setFilter(f,b){
+ filterNow=f;
+ try{localStorage.setItem('vibestyle_catalog_filter',String(f))}catch(e){}
  document.querySelectorAll('#categoryFilters button').forEach(x=>x.classList.toggle('active',x.dataset.filter===String(f)));
  renderProducts(f);
  if(b&&b.classList.contains('category-tile'))setTimeout(()=>document.getElementById('products').scrollIntoView({behavior:'smooth',block:'start'}),60);
@@ -1893,7 +1895,9 @@ const CATALOG_FALLBACK=[
 ];
 function applyCatalogData(data){
  products=(data||[]).map(p=>({...p,price:Number(p.price)}));
- renderProducts();
+ let savedFilter='Все';
+ try{const candidate=localStorage.getItem('vibestyle_catalog_filter');if(['Все','tshirts','hoodies','shorts','pants','sweatshirts','jackets','headwear','accessories','sets'].includes(candidate))savedFilter=candidate}catch(e){}
+ setFilter(savedFilter);
  try{updateCart()}catch(cartError){console.error('VIBESTYLE cart refresh:',cartError)}
 }
 async function loadProducts(){
