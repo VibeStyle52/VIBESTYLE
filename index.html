@@ -1764,8 +1764,19 @@ async function checkProfileSession(){
   sb.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle().then(adminCheck=>{if(!adminCheck.error&&adminCheck.data)adminEntry.style.display='flex'}).catch(err=>console.warn('VIBESTYLE admin check:',err));
   const ordersBox=document.getElementById('myOrders');
   ordersBox.innerHTML='<p class="profile-loading">ЗАГРУЖАЕМ ИСТОРИЮ ПОКУПОК...</p>';
-  const {data:orders,error:ordersError}=await sb.from('orders').select('id,total,status,created_at,items').eq('email',user.email).order('created_at',{ascending:false});
-  if(ordersError){ordersBox.innerHTML='<div class="profile-empty"><b>НЕ УДАЛОСЬ ЗАГРУЗИТЬ ЗАКАЗЫ</b><span>'+profileSafe(ordersError.message)+'</span></div>';return}
+  let orderResult;
+  let orderTimeout;
+  try{
+    orderResult=await Promise.race([
+      sb.from('orders').select('id,total,status,created_at,items').eq('email',user.email).order('created_at',{ascending:false}),
+      new Promise((_,reject)=>{orderTimeout=setTimeout(()=>reject(new Error('Сервер не ответил за 15 секунд. Проверь подключение и попробуй ещё раз.')),15000)})
+    ]);
+  }catch(ordersError){
+    ordersBox.innerHTML='<div class="profile-empty"><b>НЕ УДАЛОСЬ ЗАГРУЗИТЬ ЗАКАЗЫ</b><span>'+profileSafe(ordersError.message||ordersError)+'</span><button type="button" onclick="checkProfileSession()">ПОПРОБОВАТЬ СНОВА ↻</button></div>';
+    return;
+  }finally{if(orderTimeout)clearTimeout(orderTimeout)}
+  const {data:orders,error:ordersError}=orderResult||{};
+  if(ordersError){ordersBox.innerHTML='<div class="profile-empty"><b>НЕ УДАЛОСЬ ЗАГРУЗИТЬ ЗАКАЗЫ</b><span>'+profileSafe(ordersError.message)+'</span><button type="button" onclick="checkProfileSession()">ПОПРОБОВАТЬ СНОВА ↻</button></div>';return}
   profileOrdersCache=orders||[];
   document.getElementById('profileOrdersCount').textContent=profileOrdersCache.length;
   document.getElementById('profileSpend').textContent=rub(profileOrdersCache.reduce((sum,o)=>sum+Number(o.total||0),0));
