@@ -1215,13 +1215,12 @@ let activeDetailColor='Чёрный';
 const detailColors=[{name:'Чёрный',hex:'#171717'},{name:'Белый',hex:'#f8f5ed'},{name:'Серый',hex:'#858585'},{name:'Бежевый',hex:'#c8b398'},{name:'Коричневый',hex:'#65452f'}];
 function getAvailableSizes(p){
  const raw=String(p.size||'XS–XL').toUpperCase().replace(/Ё/g,'Е');
- const sizes=['XXS','XS','S','M','L','XL','XXL','XXXL','ONE SIZE'];
+ const order=['XXS','XS','S','M','L','XL','XXL','XXXL'];
  if(raw.includes('ONE SIZE')||raw.includes('ЕДИНЫЙ'))return ['ONE SIZE'];
- const found=sizes.filter(v=>new RegExp('(^|[^A-Z])'+v+'([^A-Z]|$)').test(raw));
- if(found.length)return found;
  const range=raw.match(/(XXS|XXL|XXXL|XS|S|M|L|XL)\s*[–—-]\s*(XXS|XXL|XXXL|XS|S|M|L|XL)/);
- if(range){const order=['XXS','XS','S','M','L','XL','XXL','XXXL'];return order.slice(order.indexOf(range[1]),order.indexOf(range[2])+1)}
- return ['XS','S','M','L','XL'];
+ if(range){const a=order.indexOf(range[1]),b=order.indexOf(range[2]);if(a>=0&&b>=a)return order.slice(a,b+1)}
+ const found=order.filter(v=>new RegExp('(^|[^A-Z])'+v+'([^A-Z]|$)').test(raw));
+ return found.length?found:['XS','S','M','L','XL'];
 }
 function selectDetailSize(size){activeDetailSize=size;document.querySelectorAll('.detail-size-btn').forEach(b=>b.classList.toggle('active',b.dataset.size===size))}
 function selectDetailColor(color){activeDetailColor=color;document.querySelectorAll('.detail-color-option').forEach(b=>b.classList.toggle('active',b.dataset.color===color));const n=document.getElementById('detailSelectedColor');if(n)n.textContent=color}
