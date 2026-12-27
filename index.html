@@ -1691,10 +1691,8 @@ let isRegisterMode=false;
 let profileRefreshTimer=null;
 
 function openProfile(){
-  document.getElementById('profileModal').classList.add('show');
   const savedTab=localStorage.getItem('vibestyle_profile_tab')||'overview';
-  showProfileTab(savedTab,document.querySelectorAll('.profile-tab')[['overview','orders','details','addresses','security'].indexOf(savedTab)]);
-  checkProfileSession();
+  window.location.href='account.html#'+encodeURIComponent(savedTab);
 }
 function closeProfile(){
   document.getElementById('profileModal').classList.remove('show');
