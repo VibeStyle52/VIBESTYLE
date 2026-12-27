@@ -1693,7 +1693,7 @@ let profileRefreshTimer=null;
 function openProfile(){
   document.getElementById('profileModal').classList.add('show');
   const savedTab=localStorage.getItem('vibestyle_profile_tab')||'overview';
-  showProfileTab(savedTab,document.querySelector('.profile-tab[onclick*="showProfileTab(\''+savedTab+'\'"]'));
+  showProfileTab(savedTab,document.querySelectorAll('.profile-tab')[['overview','orders','details','addresses','security'].indexOf(savedTab)]);
   checkProfileSession();
 }
 function closeProfile(){
@@ -2060,6 +2060,7 @@ function updateOutfitSummary(){paintOutfitAvatar();const box=document.getElement
 function addOutfitToCart(){const ids=Object.keys(outfitSelection);if(!ids.length){alert('Сначала добавь хотя бы одну вещь в образ.');return}ids.forEach(id=>{const p=products.find(x=>Number(x.id)===Number(id));if(!p)return;if(Number(id)===13){const size=outfitSelection[id].size||'M';addToCart(11,size,'Чёрный');addToCart(12,size,'Чёрный')}else addToCart(Number(id),outfitSelection[id].size,'Чёрный')});outfitSelection={};closeOutfitBuilder();openCart('basket')}
 
 function setCartTab(tab){
+ try{localStorage.setItem('vibestyle_cart_tab',String(tab))}catch(e){}
  const basket=tab==='basket',fav=tab==='favorites',orders=tab==='orders';
  document.getElementById('cartBasketView').style.display=basket?'flex':'none';document.getElementById('cartFavoritesView').style.display=fav?'block':'none';document.getElementById('cartOrdersView').style.display=orders?'flex':'none';
  document.getElementById('cartTabBasket').classList.toggle('active',basket);document.getElementById('cartTabFavorites').classList.toggle('active',fav);document.getElementById('cartTabOrders').classList.toggle('active',orders);document.getElementById('cartBottom').style.display=basket?'grid':'none';if(fav)renderCartFavorites();if(orders)renderTrackedOrders();
@@ -2430,7 +2431,7 @@ const heroSection=document.getElementById('top');if(heroSection){goHero(0);start
  else window.addEventListener('load',()=>setTimeout(restore,80),{once:true});
  window.addEventListener('DOMContentLoaded',()=>{
   try{if(typeof setCartTab==='function'&&['basket','favorites','orders'].includes(state.cartTab))setCartTab(state.cartTab);
-   if(typeof showProfileTab==='function'&&['overview','orders','details','addresses','security'].includes(state.profileTab))showProfileTab(state.profileTab,document.querySelector('.profile-tab[onclick*="showProfileTab(\''+state.profileTab+'\'"]'));
+   if(typeof showProfileTab==='function'&&['overview','orders','details','addresses','security'].includes(state.profileTab))showProfileTab(state.profileTab,document.querySelectorAll('.profile-tab')[['overview','orders','details','addresses','security'].indexOf(state.profileTab)]);
   }catch(e){}
  });
 })();
