@@ -215,6 +215,56 @@ footer{background:#171717;color:white;padding:40px 5vw;display:flex;justify-cont
  .cart-brand-footer{font-size:9px;letter-spacing:1.8px}
 }
 
+
+/* VIBESTYLE editorial cart styling v3 */
+.cart-brand-head{background:linear-gradient(115deg,#171717 0%,#302923 100%);color:#fff;border:0;border-radius:22px;padding:24px 18px 26px;margin:0 -4px 18px;box-shadow:0 12px 25px #17171720;overflow:hidden}
+.cart-brand-head:before{content:"V";position:absolute;left:auto;right:12px;top:-34px;font-size:150px;line-height:1;font-weight:950;color:#ffffff0b}
+.cart-brand-head:after{content:"EST. 2026  /  CURATED FOR YOU";position:absolute;right:auto;left:50%;bottom:9px;transform:translateX(-50%);font-size:8px;letter-spacing:2px;color:#cbb9a5;white-space:nowrap}
+.cart-brand-name{position:relative;z-index:1;font-size:clamp(38px,9vw,54px);letter-spacing:-3px;color:#fff}
+.cart-brand-sub{position:relative;z-index:1;color:#d9c7b3;font-size:10px;letter-spacing:7px}
+.cart-close{color:#fff;z-index:2;top:7px;right:12px}
+.cart-items-heading{position:relative;overflow:hidden;background:#e6d8c9;color:#171717;border:1px solid #d5c2ae;border-radius:13px;padding:13px 15px;font-size:13px;letter-spacing:1px}
+.cart-items-heading:after{content:"YOUR SELECTION";margin-left:auto;font-size:8px;letter-spacing:1.5px;color:#8b7765}
+.cart-bag-icon{border-color:#17171730}
+.cart-row{background:linear-gradient(135deg,#fffdf9 0%,#f8f0e7 100%);border:1px solid #e6d8ca;box-shadow:0 9px 22px #4a352310;border-radius:20px;transition:transform .2s,box-shadow .2s}
+.cart-product-image{border-radius:15px;outline:1px solid #fff;outline-offset:-4px}
+.cart-product-name{font-weight:800;line-height:1.25}
+.cart-product-price{background:#171717;color:#fff;padding:8px 11px;border-radius:30px;font-size:13px}
+.cart-row:before{background:#e8ddd1;border-radius:20px;padding:4px 7px;top:11px;right:12px}
+.cart-options select{font-weight:700;color:#41372e}
+.cart-row .qty{box-shadow:inset 0 1px 2px #1717170b}
+.cart-remove{font-weight:700}
+.cart-summary{background:linear-gradient(145deg,#fffdf9 0%,#e8dacb 100%);border:1px solid #d9c8b7;border-radius:23px;padding:22px 18px 16px}
+.cart-summary:after{content:"VIBE";right:8px;top:18px;font-size:68px;letter-spacing:-5px;transform:rotate(-90deg);transform-origin:right top;color:#17171708}
+.cart-summary-total{position:relative;z-index:1}
+.cart-summary-total span:before{content:"✦";color:#a27f60;margin-right:8px}
+.cart-summary-checkout{font-size:13px;letter-spacing:1.6px}
+.cart-summary-checkout:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#cbb49c;margin:0 10px 1px 0}
+.cart-clear{font-weight:700;text-transform:uppercase;letter-spacing:1.3px;font-size:9px}
+.cart-brand-footer{position:relative;font-size:10px}
+.cart-brand-footer:before{content:"✦";display:block;color:#a27f60;font-size:17px;margin-bottom:8px}
+@media(max-width:600px){
+ .drawer{background:radial-gradient(circle at 0 30%,#e6d4c2 0,transparent 28%),linear-gradient(160deg,#fff9f1 0%,#efe3d6 100%);padding:14px 14px 22px}
+ .cart-brand-head{margin:0 0 15px;border-radius:18px;padding:22px 12px 26px}
+ .cart-brand-name{font-size:39px}
+ .cart-brand-head:before{right:4px;top:-22px;font-size:125px}
+ .cart-brand-head:after{bottom:8px;font-size:7px}
+ .cart-items-heading{display:flex;gap:8px;padding:12px 11px;font-size:11px;letter-spacing:.5px}
+ .cart-items-heading:after{font-size:7px;letter-spacing:1px}
+ .cart-row{grid-template-columns:88px minmax(0,1fr);padding:12px;margin:10px 0;border-radius:17px;gap:11px}
+ .cart-product-image{width:88px!important;height:112px!important;border-radius:12px}
+ .cart-product-name{font-size:14px;padding-right:25px}
+ .cart-row:before{font-size:8px;padding:3px 6px}
+ .cart-product-price{grid-column:2;justify-self:start;margin-top:1px;padding:6px 10px;font-size:12px}
+ .cart-product-controls{margin-top:9px}
+ .cart-summary{margin-top:13px;padding:17px 14px 12px;border-radius:19px}
+ .cart-summary:after{font-size:55px;top:20px}
+ .cart-summary-total{padding:1px 0 14px;margin-bottom:12px}
+ .cart-summary-total strong{font-size:30px}
+ .cart-summary-checkout{min-height:57px;border-radius:32px}
+ .cart-brand-footer{margin-top:15px;padding-top:7px;font-size:8px}
+}
+
 </style>
 </head>
 <body>
