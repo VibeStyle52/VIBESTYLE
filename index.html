@@ -176,6 +176,33 @@
 .cart-ribbon{margin:8px -13px -10px;padding:10px 5px 9px;border-top:1px solid #bba98f;background:linear-gradient(90deg,#090909,#211d18,#090909);letter-spacing:3px}
 @media(max-width:1100px){.brand-note{display:none}}
 @media(max-width:760px){.site-header{background:linear-gradient(180deg,#171411,#080808)}.brand-note{display:none}.head-actions{gap:8px}.head-actions button{width:36px;height:36px}.cart-head{padding:5px 5px 10px}.cart-logo{font-size:27px}.cart-edition{display:none}.cart-panel{outline-offset:-4px}.cart-ribbon{margin:8px -13px -10px;font-size:8px;letter-spacing:2px}}
+
+/* aligned color circles + premium illustrated navigation */
+.swatches{display:inline-flex!important;align-items:center!important;justify-content:center;gap:7px!important;vertical-align:middle;line-height:1;min-height:16px;white-space:nowrap}
+.swatch{display:block!important;flex:0 0 12px;width:12px!important;height:12px!important;min-width:12px;border-radius:50%;margin:0!important;vertical-align:middle;box-sizing:border-box;box-shadow:inset 0 0 0 1px #00000012}
+.site-header{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 75% 0%,#30271d 0%,#11100f 34%,#080808 72%)}
+.site-header:before{content:"";position:absolute;z-index:-1;right:13%;top:-54px;width:210px;height:190px;border:1px solid #c8b69d22;border-radius:50%;box-shadow:0 0 0 18px #c8b69d08,0 0 0 38px #c8b69d06;transform:rotate(-24deg);pointer-events:none}
+.site-header:after{content:"✦";position:absolute;z-index:-1;right:10.5%;top:17px;color:#d9c4a2;font-size:23px;opacity:.62;text-shadow:0 0 18px #d9c4a2;pointer-events:none}
+.brand{position:relative;text-shadow:0 2px 18px #d7c09a30}
+.brand:after{content:"✧";display:inline-block;margin-left:7px;color:#cbb28e;font-size:15px;vertical-align:top;transform:translateY(-3px)}
+.nav{position:relative;z-index:1}
+.nav a{gap:8px;transition:background .22s,color .22s,transform .22s}
+.nav a:hover{background:#e8d9c522;color:#f5e8d5;transform:translateY(-2px)}
+.nav a.active{box-shadow:0 4px 16px #c8b69d2b}
+.nav .ico{width:27px;height:27px;display:inline-grid;place-items:center;border:1px solid #c8b69d66;border-radius:50%;font-size:14px;line-height:1;color:#d9c5a8;background:linear-gradient(145deg,#ffffff12,#00000022);flex:0 0 27px}
+.nav a.active .ico{background:#171411;color:#eadbc5;border-color:#171411}
+.head-actions button{width:39px;height:39px;display:grid;place-items:center;border:1px solid #c8b69d55;border-radius:50%;background:linear-gradient(145deg,#ffffff12,#00000030);transition:.2s}
+.head-actions button:hover{border-color:#e4cfad;background:#c8b69d20;transform:translateY(-2px)}
+@media(max-width:760px){
+ .site-header:before{right:4%;top:-76px;width:145px;height:145px}
+ .site-header:after{right:5%;top:10px;font-size:17px}
+ .brand:after{font-size:12px;margin-left:3px}
+ .nav .ico{width:23px;height:23px;flex-basis:23px;font-size:12px}
+ .nav a{gap:5px}
+ .head-actions button{width:34px;height:34px}
+ .swatch{flex-basis:11px;width:11px!important;height:11px!important;min-width:11px}
+}
+
 </style></head><body>
 <header class="site-header"><a class="brand" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'})">VIBESTYLE</a><span class="brand-note">YOUR STYLE<br>YOUR RULES</span><div class="head-sep"></div><nav class="nav"><a class="active" href="#"><span class="ico">⌂</span>Главная</a><a href="#products" onclick="showAllProducts()"><span class="ico">▦</span>Каталог</a><a href="#about"><span class="ico">ⓘ</span>О нас</a><a href="#delivery"><span class="ico">♧</span>Доставка</a><a href="#contacts"><span class="ico">✉</span>Контакты</a></nav><div class="head-actions"><button aria-label="Поиск" onclick="toggleSearch()" title="Поиск">⌕</button><button aria-label="Профиль" onclick="alert('Демо-версия профиля')">♙</button><button aria-label="Корзина" onclick="toggleCart()">🛒<span class="count" id="count">2</span></button></div></header>
 <div class="search-panel" id="searchPanel"><div class="search-inner"><span>⌕</span><input id="productSearch" type="search" placeholder="Найти худи, футболку, брюки..." oninput="searchProducts(this.value)"><button onclick="closeSearch()">×</button></div><p id="searchHint">Введите название товара или категорию</p></div>
