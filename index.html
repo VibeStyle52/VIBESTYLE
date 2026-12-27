@@ -1952,6 +1952,7 @@ function submitProductReview(id){
 }
 function closeProductDetails(){document.getElementById('productDetailModal').classList.remove('open');document.body.style.overflow=''}
 function addToCart(id,size,color){
+ if(Number(id)===13){openProductDetails(13);return}
  const p=products.find(x=>Number(x.id)===Number(id));
  if(!p)return;
  let x=cart.find(x=>Number(x.id)===Number(id));
