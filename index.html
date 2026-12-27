@@ -1806,7 +1806,7 @@ function getProductType(p){
 }
 function renderProducts(f=filterNow){
  filterNow=f;
- const list=products.filter(p=>!p.is_component&&(f==='Все'||getProductType(p)===f));
+ const list=products.filter(p=>!p.is_component&&![11,12].includes(Number(p.id))&&(f==='Все'||getProductType(p)===f));
  document.getElementById('productsGrid').innerHTML=list.length?list.map(p=>{const gallery=getDetailGallery(p),cover=gallery[0]?.url||p.img||'',colors=getProductColors(p);return `<article class="product-card" data-id="${Number(p.id)}" data-category="${esc(p.category)}" onclick="openProductDetails(${Number(p.id)})">
   <div class="product-photo"><img src="${esc(proxiedImage(cover))}" alt="${esc(p.name)}" loading="lazy" decoding="async">${p.tag?`<span class="product-badge">${esc(p.tag)}</span>`:''}<button class="heart" type="button" aria-label="Добавить в избранное" onclick="event.stopPropagation();toggleFavorite(${Number(p.id)},this)">♡</button>${colors.length?'<span class="product-color-count">'+colors.length+' ЦВЕТА</span>':''}<span class="product-photo-open">СМОТРЕТЬ МОДЕЛЬ ↗</span></div>
   <div class="product-info"><div class="product-extra"><span class="product-rating">★★★★★</span><span class="product-meta">${Number(p.id)===13?'АРТИКУЛ VSSET001':esc(p.size||'ONE SIZE')}</span></div><p class="product-name">${esc(p.name)}</p>
