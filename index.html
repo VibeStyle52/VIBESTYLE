@@ -1418,6 +1418,7 @@ body.cart-open{overflow:hidden}
 .maintenance-pad button:active{background:#59452e}
 @media(max-width:520px){.maintenance-inner{padding:22px 16px}.maintenance-game{grid-template-columns:minmax(0,1fr);gap:10px;margin:16px auto 6px}.maintenance-board-wrap{max-width:190px}.maintenance-game-side{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px}.maintenance-game-side .maintenance-game-label,.maintenance-game-side .maintenance-game-note{grid-column:1/-1}.maintenance-score{font-size:24px}.maintenance-game-btn{grid-column:1/-1}.maintenance-pad{max-width:320px}.maintenance-pad button{padding:10px 3px}}
 .hero:before{background:var(--hero-slide) center 37%/cover no-repeat!important}
+.co-promo-box{margin:18px 0 12px;padding:14px;background:#e8ddce;border:1px solid #c8b69d;position:relative;z-index:2}.co-promo-box>label{display:block;font-size:10px;font-weight:900;letter-spacing:1.5px;margin-bottom:9px}.co-promo-row{display:flex;gap:7px}.co-promo-row input{min-width:0;flex:1;padding:13px 11px;border:1px solid #c6b69f;background:#fffaf2;color:#171512;font-size:12px;letter-spacing:1px;outline:none}.co-promo-row button{border:0;background:#171512;color:#f5eadb;padding:0 13px;font-size:9px;font-weight:900;letter-spacing:.6px}.co-promo-box p{font-size:10px;line-height:1.5;color:#756653;margin:8px 0 0}.co-promo-box p.success{color:#456b3d;font-weight:800}.co-promo-box p.error{color:#a34838;font-weight:800}@media(max-width:760px){.co-promo-box{margin:12px 0}.co-promo-row button{padding:0 10px}}
 </style>
 </head>
 <body>
@@ -1461,7 +1462,7 @@ body.cart-open{overflow:hidden}
 <section class="co-section co-payment-section"><div class="co-section-head"><span class="co-number">03</span><div><h3>СПОСОБ ОПЛАТЫ</h3><small>Выбери удобный способ оплаты</small></div></div><div class="co-options co-payment-options"><label class="co-option"><input type="radio" name="payment" value="Картой онлайн" checked><span class="co-option-icon">▣</span><span><b>КАРТОЙ ОНЛАЙН</b><small>Оплата банковской картой</small></span></label><label class="co-option"><input type="radio" name="payment" value="СБП (по QR-коду)"><span class="co-option-icon co-sbp-icon">✦</span><span><b>СБП</b><small>По QR-коду</small></span></label></div><p class="co-payment-note">После оформления мы подтвердим заказ и отправим инструкции по оплате.</p></section>
 <section class="co-section co-consent"><div class="co-section-head"><span class="co-number">04</span><div><h3>КОММЕНТАРИЙ</h3><small>Дополнительная информация — необязательно</small></div></div><div class="co-field full"><textarea name="comment" placeholder="Например: удобное время доставки..."></textarea></div><label class="co-consent-line" style="margin-top:14px"><input type="checkbox" name="consent" required><span>Согласен(на) на обработку данных для связи и оформления заказа.</span></label></section>
 </form>
-<aside class="co-summary"><div class="co-summary-top"><span>V / 01</span><small>ORDER DETAILS</small></div><h3>ТВОЯ КОРЗИНА</h3><p class="co-summary-caption">Вещи, которые скоро станут частью твоего стиля.</p><div class="co-items" id="checkoutItems"></div><div class="co-totals"><div class="co-total-line"><span>СТОИМОСТЬ ТОВАРОВ</span><b id="checkoutSubtotal">0 ₽</b></div><div class="co-total-line"><span>ДОСТАВКА</span><span>Согласуем отдельно</span></div><div class="co-total-line co-grand"><span>ИТОГО К ОПЛАТЕ</span><b id="checkoutTotal">0 ₽</b></div></div><button type="submit" form="checkoutForm" class="co-submit" id="checkoutSubmit"><span>ПОДТВЕРДИТЬ ЗАКАЗ</span><b>↗</b></button><button type="button" class="co-back" onclick="closeCheckout();openCart()">← ВЕРНУТЬСЯ В КОРЗИНУ</button><div class="co-demo-note"><b>VIBESTYLE / 2026</b><span>После отправки заявки мы свяжемся с тобой для подтверждения.</span></div></aside>
+<aside class="co-summary"><div class="co-summary-top"><span>V / 01</span><small>ORDER DETAILS</small></div><h3>ТВОЯ КОРЗИНА</h3><p class="co-summary-caption">Вещи, которые скоро станут частью твоего стиля.</p><div class="co-items" id="checkoutItems"></div><div class="co-totals"><div class="co-total-line"><span>СТОИМОСТЬ ТОВАРОВ</span><b id="checkoutSubtotal">0 ₽</b></div><div class="co-total-line" id="checkoutDiscountLine" style="display:none;color:#52704b"><span>СКИДКА ПО ПРОМОКОДУ</span><b id="checkoutDiscount">−0 ₽</b></div><div class="co-total-line"><span>ДОСТАВКА</span><span>Согласуем отдельно</span></div><div class="co-total-line co-grand"><span>ИТОГО К ОПЛАТЕ</span><b id="checkoutTotal">0 ₽</b></div></div><div class="co-promo-box"><label for="checkoutPromoInput">ПРОМОКОД VIBESTYLE</label><div class="co-promo-row"><input id="checkoutPromoInput" type="text" placeholder="ВВЕДИ ПРОМОКОД" autocomplete="off" maxlength="40"><button type="button" id="checkoutPromoApply" onclick="applyCheckoutPromo()">ПРИМЕНИТЬ</button></div><p id="checkoutPromoMessage" aria-live="polite">Введи код, чтобы получить скидку.</p></div><button type="submit" form="checkoutForm" class="co-submit" id="checkoutSubmit"><span>ПОДТВЕРДИТЬ ЗАКАЗ</span><b>↗</b></button><button type="button" class="co-back" onclick="closeCheckout();openCart()">← ВЕРНУТЬСЯ В КОРЗИНУ</button><div class="co-demo-note"><b>VIBESTYLE / 2026</b><span>После отправки заявки мы свяжемся с тобой для подтверждения.</span></div></aside>
 </div></div>
 <div class="co-success" id="checkoutSuccess"><div class="co-success-mark">✓</div><div class="co-kicker" style="justify-content:center">VIBESTYLE / THANK YOU</div><h2>ЗАКАЗ ПРИНЯТ.</h2><p id="checkoutSuccessText">Мы свяжемся с тобой для подтверждения заказа.</p><button type="button" onclick="closeCheckout()">ВЕРНУТЬСЯ В МАГАЗИН ↗</button></div>
 </div></div>
@@ -1903,19 +1904,44 @@ function changeColor(id,c){
 }
  function openCart(tab='basket'){document.getElementById('cartPanel').classList.add('open');document.body.classList.add('cart-open');updateCart();setCartTab(tab)}
 function closeCart(){document.getElementById('cartPanel').classList.remove('open');document.body.classList.remove('cart-open')}
+let activeCheckoutPromo=null;
+function checkoutSubtotal(){return cart.reduce((sum,x)=>{const p=products.find(p=>Number(p.id)===Number(x.id));return sum+(p?Number(p.price)*Number(x.qty):0)},0)}
+function renderCheckoutTotals(){
+ const subtotal=checkoutSubtotal(),discount=activeCheckoutPromo?Number(activeCheckoutPromo.discount)||0:0;
+ document.getElementById('checkoutSubtotal').textContent=rub(subtotal);
+ document.getElementById('checkoutTotal').textContent=rub(Math.max(0,subtotal-discount));
+ const line=document.getElementById('checkoutDiscountLine');if(line)line.style.display=discount>0?'flex':'none';
+ const amount=document.getElementById('checkoutDiscount');if(amount)amount.textContent='−'+rub(discount);
+}
 function renderCheckoutSummary(){
  const el=document.getElementById('checkoutItems');if(!el)return;
  const valid=cart.map(x=>({x,p:products.find(p=>Number(p.id)===Number(x.id))})).filter(v=>v.p);
- const total=valid.reduce((sum,v)=>sum+Number(v.p.price)*v.x.qty,0);
  el.innerHTML=valid.map(({x,p})=>'<div class="co-item"><img src="'+esc(proxiedImage(p.img))+'" alt="'+esc(p.name)+'"><div><b>'+esc(p.name)+'</b><small>Размер: '+esc(x.size||'—')+' · Цвет: '+esc(x.color||'—')+'<br>Количество: '+Number(x.qty)+'</small></div><strong>'+rub(Number(p.price)*x.qty)+'</strong></div>').join('')||'<p style="font-size:11px;color:#c9b99f">Корзина пуста</p>';
- document.getElementById('checkoutSubtotal').textContent=rub(total);document.getElementById('checkoutTotal').textContent=rub(total);
+ renderCheckoutTotals();
 }
+async function applyCheckoutPromo(){
+ const input=document.getElementById('checkoutPromoInput'),message=document.getElementById('checkoutPromoMessage'),button=document.getElementById('checkoutPromoApply');
+ const code=(input?.value||'').trim().toUpperCase();
+ if(!code){activeCheckoutPromo=null;message.textContent='Введи промокод.';message.className='error';renderCheckoutTotals();return}
+ button.disabled=true;button.textContent='ПРОВЕРКА…';message.className='';message.textContent='Проверяем промокод…';
+ try{
+  const response=await fetch(SUPABASE_FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+SUPABASE_ANON_KEY,'apikey':SUPABASE_ANON_KEY},body:JSON.stringify({action:'validate_promo',promo_code:code,subtotal:checkoutSubtotal()})});
+  const result=await response.json();
+  if(!response.ok||!result.success||!result.promo)throw new Error(result.message||'Промокод не подошёл');
+  activeCheckoutPromo=result.promo;input.value=String(result.promo.code||code);
+  message.textContent='Промокод применён! Скидка '+rub(result.promo.discount)+'.';message.className='success';renderCheckoutTotals();
+ }catch(error){activeCheckoutPromo=null;message.textContent=error.message||'Не удалось проверить промокод.';message.className='error';renderCheckoutTotals()}
+ finally{button.disabled=false;button.textContent='ПРИМЕНИТЬ'}
+}
+function clearCheckoutPromo(){activeCheckoutPromo=null;const input=document.getElementById('checkoutPromoInput'),message=document.getElementById('checkoutPromoMessage');if(input)input.value='';if(message){message.textContent='Промокод удалён.';message.className=''}renderCheckoutTotals()}
+
 function toggleCheckoutAddress(){
  const field=document.querySelector('#checkoutAddressField'),input=document.querySelector('#checkoutForm [name="address"]');
  if(field&&input){field.style.display='flex';input.required=true}
 }
 function openCheckout(){
  if(!cart.length)return;
+ activeCheckoutPromo=null;const promoInput=document.getElementById('checkoutPromoInput'),promoMessage=document.getElementById('checkoutPromoMessage');if(promoInput)promoInput.value='';if(promoMessage){promoMessage.textContent='Введи код, чтобы получить скидку.';promoMessage.className=''}
  renderCheckoutSummary();document.getElementById('checkoutContent').style.display='';document.getElementById('checkoutSuccess').classList.remove('show');
  document.getElementById('checkoutPage').classList.add('open');document.body.classList.add('checkout-open');closeCart();toggleCheckoutAddress();
 }
@@ -1924,16 +1950,16 @@ document.getElementById('checkoutForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!cart.length)return alert('Корзина пуста');
  const f=e.target,b=document.getElementById('checkoutSubmit'),d=Object.fromEntries(new FormData(f));
  const items=cart.map(x=>{const p=products.find(p=>Number(p.id)===Number(x.id));return{id:p.id,name:p.name,price:Number(p.price),quantity:x.qty,size:x.size,color:x.color,line_total:Number(p.price)*x.qty}});
- const total=items.reduce((sum,x)=>sum+x.line_total,0),delivery='Доставка по России',payment=d.payment||'Картой онлайн';
+ const subtotal=items.reduce((sum,x)=>sum+x.line_total,0),promoCode=activeCheckoutPromo?.code||'',total=Math.max(0,subtotal-(activeCheckoutPromo?Number(activeCheckoutPromo.discount)||0:0)),delivery='Доставка по России',payment=d.payment||'Картой онлайн';
  const orderComment=['Способ оплаты: '+payment,d.comment?'Комментарий: '+d.comment:''].filter(Boolean).join('\n\n');
- const payload={customer_name:d.name,phone:d.phone,email:d.email||null,address:d.address,delivery_method:delivery,items,total,comment:orderComment};
+ const payload={customer_name:d.name,phone:d.phone,email:d.email||null,address:d.address,delivery_method:delivery,items,total,comment:orderComment,promo_code:promoCode};
  b.disabled=true;b.textContent='ОТПРАВЛЯЕМ ЗАЯВКУ...';
  try{
   const r=await fetch(SUPABASE_FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+SUPABASE_ANON_KEY,'apikey':SUPABASE_ANON_KEY},body:JSON.stringify(payload)});
   let j={};try{j=await r.json()}catch(_){}
   if(!r.ok||j.success===false)throw Error(j.message||j.error||'Ошибка сервера '+r.status);
   document.getElementById('checkoutContent').style.display='none';
-  const newOrderId=j.order_id||j.id||'';const vibeCode=newOrderId?makeVibeOrderCode(newOrderId):'уточни у поддержки';if(newOrderId){const tracked=readTrackedOrders();tracked.unshift({id:String(newOrderId),code:vibeCode,phone:d.phone});saveTrackedOrders(tracked)}document.getElementById('checkoutSuccessText').innerHTML='Заказ успешно оформлен.<br><span style="display:block;margin:14px 0 6px;font-size:10px;letter-spacing:2px;color:#a98c68">ТВОЙ ФИРМЕННЫЙ КОД</span><b style="display:block;font-size:22px;letter-spacing:2px;color:#c5a77e">'+esc(vibeCode)+'</b><small style="display:block;margin-top:10px">Сохрани код. Заказ уже добавлен в раздел «МОИ ЗАКАЗЫ» в корзине.</small> Мы свяжемся с тобой для подтверждения.';
+  const newOrderId=j.order_id||j.id||'';const vibeCode=newOrderId?makeVibeOrderCode(newOrderId):'уточни у поддержки';if(newOrderId){const tracked=readTrackedOrders();tracked.unshift({id:String(newOrderId),code:vibeCode,phone:d.phone});saveTrackedOrders(tracked)}const finalTotal=Number(j.total??total),finalDiscount=Number(j.discount??0);document.getElementById('checkoutSuccessText').innerHTML='Заказ успешно оформлен.'+(j.promo_code?'<br><small>Промокод '+esc(j.promo_code)+' · скидка '+rub(finalDiscount)+'</small><br><b>Итого со скидкой: '+rub(finalTotal)+'</b>':'')+'<br><span style="display:block;margin:14px 0 6px;font-size:10px;letter-spacing:2px;color:#a98c68">ТВОЙ ФИРМЕННЫЙ КОД</span><b style="display:block;font-size:22px;letter-spacing:2px;color:#c5a77e">'+esc(vibeCode)+'</b><small style="display:block;margin-top:10px">Сохрани код. Заказ уже добавлен в раздел «МОИ ЗАКАЗЫ» в корзине.</small> Мы свяжемся с тобой для подтверждения.';
   document.getElementById('checkoutSuccess').classList.add('show');cart=[];updateCart();
  }catch(err){alert('Не удалось отправить заказ: '+(err.message||err))}
  finally{b.disabled=false;b.textContent='ПОДТВЕРДИТЬ ЗАКАЗ →'}
