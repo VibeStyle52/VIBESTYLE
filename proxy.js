@@ -27,6 +27,8 @@ const server = http.createServer(async (req, res) => {
   let target;
   if (incoming.pathname.startsWith('/supabase/')) {
     target = new URL(incoming.pathname.slice('/supabase'.length) + incoming.search, SUPABASE_ORIGIN);
+  } else if (incoming.pathname === '/sdk') {
+    target = new URL('/npm/@supabase/supabase-js@2/dist/umd/supabase.js', 'https://cdn.jsdelivr.net');
   } else if (incoming.pathname === '/image') {
     const raw = incoming.searchParams.get('url');
     if (!raw) { res.writeHead(400); return res.end('Missing url'); }
