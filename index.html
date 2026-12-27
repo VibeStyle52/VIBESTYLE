@@ -244,6 +244,51 @@
  .site-header:after{right:3%;top:13px;font-size:9px;letter-spacing:3px}
 }
 
+
+/* visible editorial backdrop for the main navigation */
+.site-header{
+ position:relative!important;isolation:isolate;
+ background:
+  radial-gradient(ellipse at 18% 50%,#786044 0%,#3b2e20 17%,transparent 42%),
+  radial-gradient(ellipse at 82% 15%,#55412c 0%,transparent 36%),
+  linear-gradient(110deg,#292117 0%,#17130f 34%,#252017 68%,#100e0c 100%)!important;
+ border-bottom:2px solid #b89b70!important;
+ box-shadow:inset 0 1px #fff2,inset 0 -12px 25px #0008,0 8px 26px #0009!important;
+}
+.site-header:before{
+ content:"";position:absolute;z-index:0;pointer-events:none;
+ inset:0 0 0 0;opacity:1;
+ background:
+  radial-gradient(ellipse at 15% 50%,transparent 0 68px,#d9bd8c55 69px 70px,transparent 71px 93px,#d9bd8c35 94px 95px,transparent 96px 122px,#d9bd8c22 123px 124px,transparent 125px),
+  radial-gradient(ellipse at 75% 50%,transparent 0 94px,#d9bd8c38 95px 96px,transparent 97px 122px,#d9bd8c20 123px 124px,transparent 125px),
+  repeating-linear-gradient(135deg,transparent 0 29px,#e3c99a16 30px,#e3c99a16 31px,transparent 32px 59px);
+}
+.site-header:after{
+ content:"VIBESTYLE  ✦  STREET CULTURE";position:absolute;z-index:0;
+ right:2.7%;top:50%;transform:translateY(-50%);
+ color:#e4cda7;font-size:10px;font-weight:900;letter-spacing:3px;
+ opacity:.7;text-shadow:0 1px 12px #000;
+ pointer-events:none;
+}
+.site-header>*{position:relative;z-index:1}
+.site-header .brand{filter:drop-shadow(0 2px 8px #0008)}
+.site-header .head-sep{background:linear-gradient(180deg,transparent,#e6c99b,#fff1d9,#e6c99b,transparent)!important}
+.site-header .nav a{background:linear-gradient(145deg,#fff1d910,#08060430)!important;border-color:#e2c99d55!important;box-shadow:0 2px 8px #0003}
+.site-header .nav a.active{background:linear-gradient(135deg,#fff0d6,#c6a77a)!important;border-color:#fff0d6!important}
+@media(max-width:760px){
+ .site-header{background:
+  radial-gradient(ellipse at 8% 50%,#6e5639 0%,transparent 45%),
+  radial-gradient(ellipse at 94% 50%,#493722 0%,transparent 40%),
+  linear-gradient(110deg,#251d14,#100e0c 55%,#21190f)!important}
+ .site-header:before{
+  background:
+   radial-gradient(ellipse at 8% 50%,transparent 0 40px,#d9bd8c55 41px 42px,transparent 43px 60px,#d9bd8c2c 61px 62px,transparent 63px),
+   radial-gradient(ellipse at 92% 50%,transparent 0 55px,#d9bd8c40 56px 57px,transparent 58px 75px,#d9bd8c24 76px 77px,transparent 78px),
+   repeating-linear-gradient(135deg,transparent 0 24px,#e3c99a12 25px,#e3c99a12 26px,transparent 27px 48px);
+ }
+ .site-header:after{right:2%;top:8px;transform:none;font-size:7px;letter-spacing:1.3px;opacity:.5}
+}
+
 </style></head><body>
 <header class="site-header"><a class="brand" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'})">VIBESTYLE</a><span class="brand-note">YOUR STYLE<br>YOUR RULES</span><div class="head-sep"></div><nav class="nav"><a class="active" href="#"><span class="ico">⌂</span>Главная</a><a href="#products" onclick="showAllProducts()"><span class="ico">▦</span>Каталог</a><a href="#about"><span class="ico">ⓘ</span>О нас</a><a href="#delivery"><span class="ico">♧</span>Доставка</a><a href="#contacts"><span class="ico">✉</span>Контакты</a></nav><div class="head-actions"><button aria-label="Поиск" onclick="toggleSearch()" title="Поиск">⌕</button><button aria-label="Профиль" onclick="alert('Демо-версия профиля')">♙</button><button aria-label="Корзина" onclick="toggleCart()">🛒<span class="count" id="count">2</span></button></div></header>
 <div class="search-panel" id="searchPanel"><div class="search-inner"><span>⌕</span><input id="productSearch" type="search" placeholder="Найти худи, футболку, брюки..." oninput="searchProducts(this.value)"><button onclick="closeSearch()">×</button></div><p id="searchHint">Введите название товара или категорию</p></div>
