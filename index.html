@@ -67,19 +67,117 @@
 .swatch{width:11px;height:11px;border-radius:50%;border:1px solid #988b7a;display:inline-block}
 .swatch.dark{background:#171717}.swatch.light{background:#f8f4ec}.swatch.sand{background:#bca88c}
 @media(max-width:760px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.product-photo{aspect-ratio:1.05}.product-info{padding:10px}.product-name{font-size:12px}.product-price{font-size:14px}}
+
+/* VIBESTYLE product detail experience */
+.product-card{cursor:pointer}
+.product-card:focus-visible{outline:2px solid #eadbc5;outline-offset:4px}
+.product-modal{display:none;position:fixed;inset:0;z-index:30;background:#000d;backdrop-filter:blur(8px);padding:22px;overflow:auto;align-items:center;justify-content:center}
+.product-modal.open{display:flex}
+.product-dialog{position:relative;width:min(1060px,100%);max-height:calc(100vh - 44px);overflow:auto;background:#eee1cf;color:#15120f;border:1px solid #c8b69d;border-radius:22px;box-shadow:0 25px 90px #000b}
+.modal-close{position:absolute;z-index:2;right:15px;top:15px;width:42px;height:42px;border:0;border-radius:50%;background:#15120f;color:#f4e8d8;font-size:27px}
+.detail-top{display:grid;grid-template-columns:1.02fr 1fr;gap:0}
+.detail-gallery{min-height:500px;background:#d2c4b1;position:relative}
+.detail-gallery img{width:100%;height:100%;min-height:500px;max-height:650px;object-fit:cover;display:block}
+.gallery-tag{position:absolute;left:20px;top:20px;background:#171411;color:#f4e8d8;padding:9px 13px;border-radius:30px;font-size:10px;font-weight:900;letter-spacing:1.5px}
+.detail-info{padding:52px 38px 30px}
+.detail-kicker{font-size:10px;letter-spacing:2px;color:#87745e;font-weight:900}
+.detail-title{font-size:clamp(25px,3vw,39px);line-height:1.05;margin:12px 0 10px;font-weight:1000}
+.detail-rating{color:#987448;font-size:14px;letter-spacing:1px}.detail-rating small{color:#756b5e;letter-spacing:0;font-size:11px;margin-left:8px}
+.detail-price{font-size:27px;font-weight:1000;margin:20px 0 15px}
+.detail-description{font-size:13px;line-height:1.7;color:#51483e}
+.detail-label{display:block;font-size:10px;font-weight:1000;letter-spacing:1.5px;margin:21px 0 10px}
+.detail-colors,.detail-sizes{display:flex;gap:9px;flex-wrap:wrap}
+.color-choice{width:29px;height:29px;border:2px solid #eee1cf;border-radius:50%;box-shadow:0 0 0 1px #95836d;cursor:pointer}
+.color-choice.selected{box-shadow:0 0 0 2px #171411}
+.size-choice{min-width:45px;padding:11px 14px;border:1px solid #b7a58d;background:transparent;border-radius:5px;font-size:12px;font-weight:900}
+.size-choice.selected{background:#15120f;color:#f5eadb;border-color:#15120f}
+.detail-stock{font-size:11px;color:#52704b;margin-top:15px;font-weight:800}
+.detail-actions{display:flex;gap:10px;margin-top:19px}
+.detail-add{flex:1;background:#090909;color:#f3e7d6;border:0;border-radius:30px;padding:17px 18px;font-size:11px;font-weight:1000;letter-spacing:1px}
+.detail-fav{width:53px;border:1px solid #a9977e;background:transparent;border-radius:50%;font-size:22px}
+.detail-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:23px;border-top:1px solid #c9b8a1;padding-top:16px}
+.detail-benefits div{font-size:9px;line-height:1.5;color:#6b5d4c;font-weight:800}
+.detail-benefits b{display:block;font-size:16px;color:#201b16;margin-bottom:4px}
+.detail-lower{padding:27px 35px 34px;border-top:1px solid #c9b8a1}
+.detail-lower h3{font-size:17px;margin:0 0 16px;letter-spacing:.5px}
+.review-summary{display:flex;align-items:center;gap:15px;margin-bottom:17px}
+.review-score{font-size:34px;font-weight:1000}.review-stars{color:#987448;letter-spacing:2px}.review-note{font-size:10px;color:#746959}
+.review-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.review{background:#e5d6c1;border:1px solid #d0bea5;border-radius:12px;padding:15px}
+.review strong{font-size:11px}.review .review-stars{display:block;font-size:11px;margin:5px 0}.review p{font-size:11px;line-height:1.55;color:#554b40;margin:0}
+.detail-recommend{margin-top:24px;padding-top:20px;border-top:1px solid #c9b8a1}
+.detail-recommend p{font-size:11px;color:#756958}
+@media(max-width:700px){.product-modal{padding:8px;align-items:flex-start}.product-dialog{max-height:calc(100vh - 16px);border-radius:16px}.detail-top{grid-template-columns:1fr}.detail-gallery{min-height:0;height:330px}.detail-gallery img{min-height:0;height:330px}.detail-info{padding:25px 20px}.modal-close{right:10px;top:10px;width:37px;height:37px}.detail-lower{padding:22px 18px}.review-list{grid-template-columns:1fr}.detail-benefits{gap:5px}.detail-benefits div{font-size:8px}}
 </style></head><body>
 <header class="site-header"><a class="brand" href="#">VIBESTYLE</a><div class="head-sep"></div><nav class="nav"><a class="active" href="#"><span class="ico">⌂</span>Главная</a><a href="#products"><span class="ico">▦</span>Каталог</a><a href="#about"><span class="ico">ⓘ</span>О нас</a><a href="#products"><span class="ico">♧</span>Доставка</a><a href="#about"><span class="ico">✉</span>Контакты</a></nav><div class="head-actions"><button aria-label="Поиск" onclick="document.getElementById('products').scrollIntoView()">⌕</button><button aria-label="Профиль" onclick="alert('Демо-версия профиля')">♙</button><button aria-label="Корзина" onclick="toggleCart()">🛒<span class="count" id="count">2</span></button></div></header>
 <section class="hero"><div class="drop-label">NEW DROP&nbsp; / &nbsp;2026</div><div class="hero-copy"><div class="eyebrow">VIBESTYLE —<br>НАЙДИ СВОЙ СТИЛЬ</div><h1>VIBESTYLE</h1><div class="tagline">СТИЛЬ&nbsp; • &nbsp;КАЧЕСТВО&nbsp; • &nbsp;УВЕРЕННОСТЬ</div><button class="hero-cta" onclick="document.getElementById('products').scrollIntoView()">ПЕРЕЙТИ В КАТАЛОГ <span>→</span></button></div><div class="spark">✦</div><div class="slider-dots"><i></i><i></i><i></i></div>
 <aside class="cart-panel" id="cartPanel"><div class="cart-head"><div><div class="cart-logo">VIBESTYLE</div><div class="cart-sub">YOUR ORDER</div></div><button class="cart-close" onclick="toggleCart()">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-bottom"><button class="clear-cart" onclick="clearCart()">▤ &nbsp; Очистить<br>корзину</button><div class="total-block"><div class="total-label">Итого:</div><div class="total-price" id="total">7 980 ₽</div></div><button class="checkout" onclick="checkout()">ОФОРМИТЬ ЗАКАЗ&nbsp; →</button></div><div class="cart-ribbon">СТИЛЬ&nbsp; • &nbsp;КАЧЕСТВО&nbsp; • &nbsp;УВЕРЕННОСТЬ</div></aside></section>
 <div class="brand-strip"><span>✦</span><strong>VIBESTYLE</strong><span>✦</span></div>
 <section class="category-showcase"><div class="category-head"><h2>НАЙДИ СВОЙ СТИЛЬ</h2><p>КОЛЛЕКЦИИ VIBESTYLE</p></div><div class="category-grid"><a class="category-tile" href="#products"><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80" alt=""><strong>HOODIES</strong><span>↗</span></a><a class="category-tile" href="#products"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80" alt=""><strong>T-SHIRTS</strong><span>↗</span></a><a class="category-tile" href="#products"><img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80" alt=""><strong>PANTS</strong><span>↗</span></a><a class="category-tile" href="#products"><img src="https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=700&q=80" alt=""><strong>ACCESSORIES</strong><span>↗</span></a></div></section><section class="products-section" id="products"><div class="section-heading"><h2>ПОПУЛЯРНЫЕ ТОВАРЫ</h2><button class="see-all" onclick="document.getElementById('products').scrollIntoView()">Смотреть все&nbsp; →</button></div><div class="section-categories"><span>ВСЁ</span><span>HOODIES</span><span>T-SHIRTS</span><span>ACCESSORIES</span></div><div class="product-grid">
-<article class="product-card"><div class="product-photo"><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85" alt="Чёрное худи"><span class="product-badge">ХИТ</span><button class="heart" onclick="favorite(this)">♡</button></div><div class="product-info"><p class="product-name">VIBESTYLE HOODIE</p><div class="product-extra"><span class="product-rating">★★★★★</span><span class="swatches"><i class="swatch dark"></i><i class="swatch light"></i><i class="swatch sand"></i></span></div><p class="product-meta">OVERSIZE FIT&nbsp; · &nbsp;COTTON</p><div class="product-foot"><span class="product-price">4 990 ₽</span><button class="add-btn" onclick="add(0)"><span>🛒</span> В КОРЗИНУ</button></div></div></article>
-<article class="product-card"><div class="product-photo"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" alt="Белая футболка"><span class="product-badge">NEW</span><button class="heart" onclick="favorite(this)">♡</button></div><div class="product-info"><p class="product-name">VIBESTYLE T-SHIRT</p><div class="product-extra"><span class="product-rating">★★★★★</span><span class="swatches"><i class="swatch dark"></i><i class="swatch light"></i><i class="swatch sand"></i></span></div><p class="product-meta">REGULAR FIT&nbsp; · &nbsp;COTTON</p><div class="product-foot"><span class="product-price">2 990 ₽</span><button class="add-btn" onclick="add(1)"><span>🛒</span> В КОРЗИНУ</button></div></div></article>
-<article class="product-card"><div class="product-photo"><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85" alt="Чёрное худи на молнии"><span class="product-badge sale">SALE</span><button class="heart" onclick="favorite(this)">♡</button></div><div class="product-info"><p class="product-name">VIBESTYLE ZIP HOODIE</p><div class="product-extra"><span class="product-rating">★★★★★</span><span class="swatches"><i class="swatch dark"></i><i class="swatch light"></i><i class="swatch sand"></i></span></div><p class="product-meta">ZIP DESIGN&nbsp; · &nbsp;SOFT TOUCH</p><div class="product-foot"><span class="product-price"><span class="old-price">6 990 ₽</span>4 990 ₽</span><button class="add-btn" onclick="add(2)"><span>🛒</span> В КОРЗИНУ</button></div></div></article>
-<article class="product-card"><div class="product-photo"><img src="https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=900&q=85" alt="Чёрная шапка"><span class="product-badge">NEW</span><button class="heart" onclick="favorite(this)">♡</button></div><div class="product-info"><p class="product-name">VIBESTYLE BEANIE</p><div class="product-extra"><span class="product-rating">★★★★★</span><span class="swatches"><i class="swatch dark"></i><i class="swatch light"></i><i class="swatch sand"></i></span></div><p class="product-meta">ONE SIZE&nbsp; · &nbsp;KNITWEAR</p><div class="product-foot"><span class="product-price">1 990 ₽</span><button class="add-btn" onclick="add(3)"><span>🛒</span> В КОРЗИНУ</button></div></div></article>
-</div></section><div class="brand-strip" id="about"><span>✦</span><strong>VIBESTYLE</strong><span>✦</span></div>
+<article class="product-card" onclick="openProduct(0)" tabindex="0" role="button" aria-label="Подробнее о товаре"><div class="product-photo"><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85" alt="Чёрное худи"><span class="product-badge">ХИТ</span><button class="heart" onclick="favorite(this)">♡</button></div><div class="product-info"><p class="product-name">VIBESTYLE HOODIE</p><div class="product-extra"><span class="product-rating">★★★★★</span><span class="swatches"><i class="swatch dark"></i><i class="swatch light"></i><i class="swatch sand"></i></span></div><p class="product-meta">OVERSIZE FIT&nbsp; · &nbsp;COTTON</p><div class="product-foot"><span class="product-price">4 990 ₽</span><button class="add-btn" onclick="event.stopPropagation();add(0)"><span>🛒</span> В КОРЗИНУ</button></div></div></article>
+<article class="product-card" onclick="openProduct(1)" tabindex="0" role="button" aria-label="Подробнее о товаре"><div class="product-photo"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" alt="Белая футболка"><span class="product-badge">NEW</span><button class="heart" onclick="favorite(this)">♡</button></div><div class="product-info"><p class="product-name">VIBESTYLE T-SHIRT</p><div class="product-extra"><span class="product-rating">★★★★★</span><span class="swatches"><i class="swatch dark"></i><i class="swatch light"></i><i class="swatch sand"></i></span></div><p class="product-meta">REGULAR FIT&nbsp; · &nbsp;COTTON</p><div class="product-foot"><span class="product-price">2 990 ₽</span><button class="add-btn" onclick="event.stopPropagation();add(1)"><span>🛒</span> В КОРЗИНУ</button></div></div></article>
+<article class="product-card" onclick="openProduct(2)" tabindex="0" role="button" aria-label="Подробнее о товаре"><div class="product-photo"><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85" alt="Чёрное худи на молнии"><span class="product-badge sale">SALE</span><button class="heart" onclick="favorite(this)">♡</button></div><div class="product-info"><p class="product-name">VIBESTYLE ZIP HOODIE</p><div class="product-extra"><span class="product-rating">★★★★★</span><span class="swatches"><i class="swatch dark"></i><i class="swatch light"></i><i class="swatch sand"></i></span></div><p class="product-meta">ZIP DESIGN&nbsp; · &nbsp;SOFT TOUCH</p><div class="product-foot"><span class="product-price"><span class="old-price">6 990 ₽</span>4 990 ₽</span><button class="add-btn" onclick="event.stopPropagation();add(2)"><span>🛒</span> В КОРЗИНУ</button></div></div></article>
+<article class="product-card" onclick="openProduct(3)" tabindex="0" role="button" aria-label="Подробнее о товаре"><div class="product-photo"><img src="https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=900&q=85" alt="Чёрная шапка"><span class="product-badge">NEW</span><button class="heart" onclick="favorite(this)">♡</button></div><div class="product-info"><p class="product-name">VIBESTYLE BEANIE</p><div class="product-extra"><span class="product-rating">★★★★★</span><span class="swatches"><i class="swatch dark"></i><i class="swatch light"></i><i class="swatch sand"></i></span></div><p class="product-meta">ONE SIZE&nbsp; · &nbsp;KNITWEAR</p><div class="product-foot"><span class="product-price">1 990 ₽</span><button class="add-btn" onclick="event.stopPropagation();add(3)"><span>🛒</span> В КОРЗИНУ</button></div></div></article>
+</div></section>
+<div class="product-modal" id="productModal" onclick="if(event.target===this)closeProduct()">
+ <div class="product-dialog" role="dialog" aria-modal="true" aria-label="Информация о товаре">
+  <button class="modal-close" onclick="closeProduct()" aria-label="Закрыть">×</button>
+  <div class="detail-top">
+   <div class="detail-gallery"><img id="detailImage" src="" alt=""><span class="gallery-tag" id="detailBadge">VIBESTYLE DROP</span></div>
+   <div class="detail-info">
+    <div class="detail-kicker">VIBESTYLE / КОЛЛЕКЦИЯ 2026</div>
+    <h2 class="detail-title" id="detailTitle"></h2>
+    <div class="detail-rating">★★★★★ <small id="detailReviewCount">4.9 · отзывы покупателей</small></div>
+    <div class="detail-price" id="detailPrice"></div>
+    <p class="detail-description" id="detailDescription"></p>
+    <span class="detail-label">ВЫБЕРИ ЦВЕТ</span><div class="detail-colors" id="detailColors"><button class="color-choice selected" style="background:#171717" aria-label="Чёрный"></button><button class="color-choice" style="background:#f8f4ec" aria-label="Молочный"></button><button class="color-choice" style="background:#bca88c" aria-label="Песочный"></button></div>
+    <span class="detail-label">ВЫБЕРИ РАЗМЕР</span><div class="detail-sizes" id="detailSizes"></div>
+    <div class="detail-stock">✓ В НАЛИЧИИ · ГОТОВ К ОТПРАВКЕ</div>
+    <div class="detail-actions"><button class="detail-add" id="detailAdd">ДОБАВИТЬ В КОРЗИНУ&nbsp; →</button><button class="detail-fav" onclick="favoriteDetail(this)">♡</button></div>
+    <div class="detail-benefits"><div><b>✦</b>Продуманный крой</div><div><b>◈</b>Комфорт на каждый день</div><div><b>↗</b>Стиль VIBESTYLE</div></div>
+   </div>
+  </div>
+  <div class="detail-lower">
+   <h3>О ТОВАРЕ</h3><p class="detail-description" id="detailSpecs"></p>
+   <h3 style="margin-top:25px">ОТЗЫВЫ ПОКУПАТЕЛЕЙ</h3>
+   <div class="review-summary"><div class="review-score">4.9</div><div><div class="review-stars">★★★★★</div><div class="review-note">Демо-оценка · пример отзывов для макета</div></div></div>
+   <div class="review-list">
+    <div class="review"><strong>Александр М.</strong><span class="review-stars">★★★★★</span><p>Отлично сидит, приятный материал и выглядит очень стильно. Размер подошёл.</p></div>
+    <div class="review"><strong>Даниил К.</strong><span class="review-stars">★★★★★</span><p>Качество на высоте. Ношу каждый день, хорошо сочетается с базовыми вещами.</p></div>
+   </div>
+   <div class="detail-recommend"><h3>СОЗДАЙ СВОЙ ОБРАЗ</h3><p>Добавь к образу другие вещи из коллекции VIBESTYLE.</p></div>
+  </div>
+ </div>
+</div><div class="brand-strip" id="about"><span>✦</span><strong>VIBESTYLE</strong><span>✦</span></div>
 <script>
 const catalog=[{name:'VIBESTYLE HOODIE',price:4990,img:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=500&q=80',size:'Чёрный, XS–S'},{name:'VIBESTYLE T-SHIRT',price:2990,img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=80',size:'Белый, M–L'},{name:'VIBESTYLE ZIP HOODIE',price:4990,img:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=500&q=80',size:'Чёрный, XS–XL'},{name:'VIBESTYLE BEANIE',price:1990,img:'https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=500&q=80',size:'Чёрный, one size'}];let cart=[{id:0,qty:1},{id:1,qty:1}];
 function money(n){return n.toLocaleString('ru-RU')+' ₽'}function render(){const box=document.getElementById('cartItems');if(!cart.length){box.innerHTML='<div class="cart-empty">КОРЗИНА ПОКА ПУСТА</div>'}else{box.innerHTML=cart.map(x=>{let p=catalog[x.id];return '<div class="cart-item"><img src="'+p.img+'"><div><div class="cart-name">'+p.name+'</div><div class="cart-meta">'+p.size+'⌄</div></div><div class="qty"><button onclick="change('+x.id+',-1)">−</button>'+x.qty+'<button onclick="change('+x.id+',1)">+</button></div><div class="item-price">'+money(p.price*x.qty)+'</div><button class="remove" onclick="removeItem('+x.id+')">♜</button></div>'}).join('')}let total=cart.reduce((s,x)=>s+catalog[x.id].price*x.qty,0);document.getElementById('total').textContent=money(total);document.getElementById('count').textContent=cart.reduce((s,x)=>s+x.qty,0)}
-function change(id,n){let x=cart.find(x=>x.id===id);if(!x&&n>0){cart.push({id,qty:1})}else if(x){x.qty+=n;if(x.qty<1)cart=cart.filter(y=>y.id!==id)}render()}function add(id){change(id,1);if(innerWidth<=760)toggleCart(true)}function removeItem(id){cart=cart.filter(x=>x.id!==id);render()}function clearCart(){cart=[];render()}function toggleCart(force){let p=document.getElementById('cartPanel');if(innerWidth<=760){p.classList.toggle('mobile-open',force===true?!p.classList.contains('mobile-open'):!p.classList.contains('mobile-open'))}else{p.style.display=p.style.display==='none'?'block':'none'}}function checkout(){alert('Это демонстрация — оформление заказа пока не подключено.')}function favorite(el){el.textContent=el.textContent==='♡'?'♥':'♡';el.style.color=el.textContent==='♥'?'#9b3429':'#080808'}render();if(innerWidth>760)document.getElementById('cartPanel').style.display='block';
+function change(id,n){let x=cart.find(x=>x.id===id);if(!x&&n>0){cart.push({id,qty:1})}else if(x){x.qty+=n;if(x.qty<1)cart=cart.filter(y=>y.id!==id)}render()}function add(id){change(id,1);if(innerWidth<=760)toggleCart(true)}function removeItem(id){cart=cart.filter(x=>x.id!==id);render()}function clearCart(){cart=[];render()}function toggleCart(force){let p=document.getElementById('cartPanel');if(innerWidth<=760){p.classList.toggle('mobile-open',force===true?!p.classList.contains('mobile-open'):!p.classList.contains('mobile-open'))}else{p.style.display=p.style.display==='none'?'block':'none'}}function checkout(){alert('Это демонстрация — оформление заказа пока не подключено.')}function favorite(el){event.stopPropagation();el.textContent=el.textContent==='♡'?'♥':'♡';el.style.color=el.textContent==='♥'?'#9b3429':'#080808'}
+const productDetails=[
+ {description:'Худи свободного oversize-кроя для повседневных образов. Лаконичный дизайн, мягкая ткань и комфортная посадка.',specs:'Посадка: oversize. Материал: хлопковая ткань. Стиль: streetwear. Уход: бережная стирка при 30°C, вывернув изделие наизнанку.',sizes:['XS','S','M','L','XL'],badge:'BESTSELLER',reviews:'128 отзывов'},
+ {description:'Базовая футболка с чистым силуэтом. Легко сочетается с джинсами, карго и любимыми худи.',specs:'Посадка: regular fit. Материал: хлопок. Стиль: everyday. Уход: стирка при 30°C.',sizes:['XS','S','M','L','XL'],badge:'NEW DROP',reviews:'86 отзывов'},
+ {description:'Худи на молнии — универсальная вещь для многослойных образов. Мягкая фактура и удобная застёжка.',specs:'Дизайн: zip hoodie. Материал: мягкая хлопковая ткань. Посадка: свободная. Уход: бережная стирка при 30°C.',sizes:['XS','S','M','L','XL'],badge:'SALE',reviews:'54 отзыва'},
+ {description:'Лаконичная вязаная шапка, которая завершит образ в прохладную погоду. Универсальный размер.',specs:'Размер: one size. Материал: трикотаж. Стиль: streetwear. Уход: деликатная стирка.',sizes:['ONE SIZE'],badge:'NEW',reviews:'39 отзывов'}
+];
+let activeProduct=0,activeSize='';
+function openProduct(id){
+ activeProduct=id;const p=catalog[id],d=productDetails[id];
+ document.getElementById('detailImage').src=p.img;
+ document.getElementById('detailTitle').textContent=p.name;
+ document.getElementById('detailPrice').textContent=money(p.price);
+ document.getElementById('detailDescription').textContent=d.description;
+ document.getElementById('detailSpecs').textContent=d.specs;
+ document.getElementById('detailBadge').textContent=d.badge;
+ document.getElementById('detailReviewCount').textContent='4.9 · '+d.reviews;
+ activeSize=d.sizes[0];
+ document.getElementById('detailSizes').innerHTML=d.sizes.map((s,i)=>'<button class="size-choice '+(i===0?'selected':'')+'" onclick="selectDetailSize(this,\''+s+'\')">'+s+'</button>').join('');
+ document.querySelectorAll('.color-choice').forEach((b,i)=>{b.classList.toggle('selected',i===0);b.onclick=()=>{document.querySelectorAll('.color-choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}});
+ document.getElementById('detailAdd').onclick=()=>{change(id,1);closeProduct();if(innerWidth<=760)toggleCart(true)};
+ const m=document.getElementById('productModal');m.classList.add('open');document.body.style.overflow='hidden';
+}
+function selectDetailSize(el,size){activeSize=size;document.querySelectorAll('.size-choice').forEach(x=>x.classList.remove('selected'));el.classList.add('selected')}
+function closeProduct(){document.getElementById('productModal').classList.remove('open');document.body.style.overflow=''}
+function favoriteDetail(el){el.textContent=el.textContent==='♡'?'♥':'♡';el.style.color=el.textContent==='♥'?'#9b3429':'#080808'}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProduct()});
+\nrender();if(innerWidth>760)document.getElementById('cartPanel').style.display='block';
 </script></body></html>
