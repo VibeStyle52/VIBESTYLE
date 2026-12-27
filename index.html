@@ -2045,7 +2045,7 @@ function updateCart(){
  const total=cart.reduce((sum,x)=>sum+Number(products.find(p=>Number(p.id)===Number(x.id)).price)*x.qty,0);
  bt.innerHTML='<div class="cart-bottom-note"><div><span>VIBESTYLE / YOUR ORDER</span><small>Количество товаров: '+count+'</small></div><button class="continue-shopping" onclick="closeCart()">← ПРОДОЛЖИТЬ ПОКУПКИ</button></div><div><div class="total-label">ИТОГО К ОПЛАТЕ</div><div class="total-price">'+rub(total)+'</div><div class="total-units">'+count+' шт. в заказе</div></div><button class="primary checkout" onclick="openCheckout()">ОФОРМИТЬ ЗАКАЗ →</button>';
 }
-async async function copyCartContents(){
+async function copyCartContents(){
  const lines=cart.map(x=>{const p=products.find(p=>Number(p.id)===Number(x.id));return p?(p.name+' — '+x.qty+' шт. · размер '+(x.size||'—')+' · цвет '+(x.color||'—')+' · '+rub(Number(p.price)*x.qty)):''}).filter(Boolean);
  const total=cart.reduce((sum,x)=>{const p=products.find(p=>Number(p.id)===Number(x.id));return sum+(p?Number(p.price)*x.qty:0)},0);
  const summary='VIBESTYLE — состав корзины\n'+lines.join('\n')+'\nИТОГО: '+rub(total);
