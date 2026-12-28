@@ -1766,6 +1766,14 @@ html,body{max-width:100%;overflow-x:hidden}
 @media(max-width:520px){.vs-status-animation-card{min-height:0;padding:45px 17px 25px}.vs-animation-scene{width:220px;height:220px;margin:5px auto 20px}.vs-animation-symbol{width:100px;height:100px;font-size:58px}}
 @media(prefers-reduced-motion:reduce){.vs-status-animation *, .vs-status-play{animation:none!important;transition:none!important}}
 
+.vs-tier-action{margin-top:13px;min-height:30px;display:flex;align-items:center}
+.vs-tier-watch{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:32px;padding:7px 10px;border:1px solid #bba17e;border-radius:20px;background:#fffaf2;color:#6d5334;font-size:8px;font-weight:900;letter-spacing:.8px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.vs-tier-watch span{font-size:10px}.vs-tier-watch:hover{transform:translateY(-2px);box-shadow:0 4px 12px #765b3826}
+.vs-tier-locked{font-size:8px;line-height:1.5;letter-spacing:.5px;color:#a09382}
+.vs-status-tier:not(.is-current) .vs-tier-watch{background:#f5eee4}
+@media(max-width:520px){.vs-tier-watch{font-size:7px;padding:7px 8px;letter-spacing:.3px}.vs-tier-locked{font-size:7px}}
+
+
 </style>
 </head><body><main class="account-page" id="accountPage">
   <div class="profile-shell account-shell">
@@ -1811,10 +1819,10 @@ html,body{max-width:100%;overflow-x:hidden}
   <div class="vs-status-progress-copy" id="vsStatusProgressCopy">Загружаем твой прогресс…</div>
  </div>
  <div class="vs-status-grid">
-  <article class="vs-status-tier silver" id="vsTierSilver"><div class="vs-status-tier-head"><span>SILVER</span><span class="vs-status-gem">◇</span></div><b>20 000 ₽</b><div class="vs-status-tier-discount">2%</div><small>ПОСТОЯННАЯ СКИДКА</small></article>
-  <article class="vs-status-tier gold" id="vsTierGold"><div class="vs-status-tier-head"><span>GOLD</span><span class="vs-status-gem">✦</span></div><b>50 000 ₽</b><div class="vs-status-tier-discount">3%</div><small>ПОСТОЯННАЯ СКИДКА</small></article>
-  <article class="vs-status-tier diamond" id="vsTierDiamond"><div class="vs-status-tier-head"><span>DIAMOND</span><span class="vs-status-gem">✧</span></div><b>100 000 ₽</b><div class="vs-status-tier-discount">5%</div><small>ПОСТОЯННАЯ СКИДКА</small></article>
-  <article class="vs-status-tier krystal" id="vsTierKrystal"><div class="vs-status-tier-head"><span>KRYSTAL</span><span class="vs-status-gem">✧</span></div><b>200 000 ₽</b><div class="vs-status-tier-discount">7%</div><small>ПОСТОЯННАЯ СКИДКА</small></article>
+  <article class="vs-status-tier silver" id="vsTierSilver"><div class="vs-status-tier-head"><span>SILVER</span><span class="vs-status-gem">◇</span></div><b>20 000 ₽</b><div class="vs-status-tier-discount">2%</div><small>ПОСТОЯННАЯ СКИДКА<div class="vs-tier-action" id="vsTierActionSilver"></div></small></article>
+  <article class="vs-status-tier gold" id="vsTierGold"><div class="vs-status-tier-head"><span>GOLD</span><span class="vs-status-gem">✦</span></div><b>50 000 ₽</b><div class="vs-status-tier-discount">3%</div><small>ПОСТОЯННАЯ СКИДКА<div class="vs-tier-action" id="vsTierActionGold"></div></small></article>
+  <article class="vs-status-tier diamond" id="vsTierDiamond"><div class="vs-status-tier-head"><span>DIAMOND</span><span class="vs-status-gem">✧</span></div><b>100 000 ₽</b><div class="vs-status-tier-discount">5%</div><small>ПОСТОЯННАЯ СКИДКА<div class="vs-tier-action" id="vsTierActionDiamond"></div></small></article>
+  <article class="vs-status-tier krystal" id="vsTierKrystal"><div class="vs-status-tier-head"><span>KRYSTAL</span><span class="vs-status-gem">✧</span></div><b>200 000 ₽</b><div class="vs-status-tier-discount">7%</div><small>ПОСТОЯННАЯ СКИДКА<div class="vs-tier-action" id="vsTierActionKrystal"></div></small></article>
  </div>
  <p class="vs-status-caption">Учитываются только завершённые заказы. Отменённые и находящиеся в обработке покупки не входят в накопленную сумму. Достигнутый статус сохраняется за аккаунтом.</p>
  </section>
@@ -1843,8 +1851,9 @@ let isRegisterMode=false,profileOrdersCache=[],profileAddresses=[];
 const rub=n=>new Intl.NumberFormat('ru-RU').format(Number(n)||0)+' ₽';
 const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function playCurrentStatusAnimation(){
- const name=(document.getElementById('vsStatusCurrentName')?.textContent||'START').trim().toUpperCase();
+function playCurrentStatusAnimation(){playStatusAnimation((document.getElementById('vsStatusCurrentName')?.textContent||'START').trim().toUpperCase())}
+function playStatusAnimation(name){
+ name=String(name||'START').trim().toUpperCase();
  const configs={START:{symbol:'V',discount:'0%',copy:'ТВОЙ ПУТЬ В VIBESTYLE НАЧИНАЕТСЯ ЗДЕСЬ'},SILVER:{symbol:'◇',discount:'2%',copy:'СЕРЕБРЯНЫЙ БЛЕСК. НОВЫЙ УРОВЕНЬ.'},GOLD:{symbol:'✦',discount:'3%',copy:'ЗОЛОТОЙ АКЦЕНТ ТВОЕГО СТИЛЯ.'},DIAMOND:{symbol:'✧',discount:'5%',copy:'ЧИСТАЯ ЭНЕРГИЯ. ГРАНЬ СОВЕРШЕНСТВА.'},KRYSTAL:{symbol:'✧',discount:'7%',copy:'ЭКСКЛЮЗИВНЫЙ УРОВЕНЬ. БЕЗ КОМПРОМИССОВ.'}};
  const config=configs[name]||configs.START,modal=document.getElementById('vsStatusAnimation');
  modal.className='vs-status-animation open '+name.toLowerCase();modal.setAttribute('aria-hidden','false');
@@ -1895,6 +1904,8 @@ async function checkProfileSession(){
   document.getElementById('vsStatusCurrentDiscount').innerHTML=memberCurrent.discount+'% <span>ПОСТОЯННАЯ СКИДКА</span>';
   document.querySelectorAll('.vs-status-tier').forEach(el=>el.classList.remove('is-current'));
   if(memberCurrent.id)document.getElementById(memberCurrent.id)?.classList.add('is-current');
+  const animationTiers=[{name:'SILVER',id:'vsTierActionSilver',index:1},{name:'GOLD',id:'vsTierActionGold',index:2},{name:'DIAMOND',id:'vsTierActionDiamond',index:3},{name:'KRYSTAL',id:'vsTierActionKrystal',index:4}];
+  animationTiers.forEach(tier=>{const action=document.getElementById(tier.id);if(!action)return;const unlocked=tier.index<=memberIndex;action.innerHTML=unlocked?'<button type="button" class="vs-tier-watch" onclick="playStatusAnimation(\''+tier.name+'\')"><span>▶</span> СМОТРЕТЬ АНИМАЦИЮ</button>':'<span class="vs-tier-locked">🔒 ОТКРОЕТСЯ ПОСЛЕ ПОЛУЧЕНИЯ СТАТУСА</span>';});
   const progress=memberNext?Math.max(0,Math.min(100,(completedSpend-memberCurrent.threshold)/(memberNext.threshold-memberCurrent.threshold)*100)):100;
   document.getElementById('vsStatusProgress').style.width=progress+'%';
   document.getElementById('vsStatusProgressCopy').textContent=memberNext?'Ещё '+rub(memberNext.threshold-completedSpend)+' до '+memberNext.name+' · накоплено '+rub(completedSpend):'МАКСИМАЛЬНЫЙ УРОВЕНЬ ДОСТИГНУТ · '+rub(completedSpend);
