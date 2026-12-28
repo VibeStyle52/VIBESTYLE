@@ -1804,6 +1804,11 @@ html,body{max-width:100%;overflow-x:hidden}
 @media(max-width:520px){.vs-tier-watch{font-size:7px;padding:7px 8px;letter-spacing:.3px}.vs-tier-locked{font-size:7px}}
 
 
+
+.profile-current-status,.profile-order-member-badge{display:inline-flex;align-items:center;width:max-content;padding:5px 9px;border-radius:30px;border:1px solid #b99a70;background:#2c241a;color:#e8d0ad;font-size:9px;font-weight:1000;letter-spacing:1px}
+.profile-status-silver{border-color:#aeb8c2;background:#30363d;color:#e3e9ef}.profile-status-gold{border-color:#c49b4b;background:#3b2b12;color:#f5d48a}.profile-status-diamond{border-color:#7fc8e8;background:#102d3a;color:#bcecff}.profile-status-krystal{border-color:#b98be8;background:#2b1740;color:#e2c5ff;box-shadow:0 0 12px #9a5bd344}
+.profile-order-member-badge{margin-left:7px;vertical-align:middle}
+
 </style>
 </head><body><main class="account-page" id="accountPage">
   <div class="profile-shell account-shell">
@@ -1825,7 +1830,7 @@ html,body{max-width:100%;overflow-x:hidden}
     <div id="accountView" class="profile-account-view" style="display:none">
       <div class="profile-hero">
         <button type="button" class="profile-avatar" id="profileAvatar" onclick="document.getElementById('profileAvatarInput').click()" aria-label="Загрузить фотографию профиля"><span id="profileAvatarInitial">V</span><img id="profileAvatarImage" alt="Фото профиля" hidden><span class="profile-avatar-edit">ИЗМЕНИТЬ</span></button><input id="profileAvatarInput" type="file" accept="image/*" hidden><p id="profileAvatarMessage" class="profile-avatar-message" aria-live="polite"></p>
-        <div class="profile-identity"><div class="profile-kicker">VIBESTYLE MEMBER / PERSONAL SPACE</div><h2 id="profileName">МОЙ АККАУНТ</h2><p id="accountEmail"></p><span class="profile-member-tag">✦ УЧАСТНИК VIBESTYLE</span></div>
+        <div class="profile-identity"><div class="profile-kicker">VIBESTYLE MEMBER / PERSONAL SPACE</div><h2 id="profileName">МОЙ АККАУНТ</h2><p id="accountEmail"></p><span class="profile-member-tag">✦ УЧАСТНИК VIBESTYLE</span><span class="profile-current-status" id="profileCurrentStatusBadge">✦ START</span></div>
         <div class="profile-hero-mark">VS<span>YOUR STYLE<br>YOUR RULES</span></div>
       </div>
       <div class="profile-stat-grid">
@@ -1921,7 +1926,7 @@ async function checkProfileSession(){
  const statuses={new:'НОВЫЙ',processing:'В ОБРАБОТКЕ',shipped:'ОТПРАВЛЕН',completed:'ДОСТАВЛЕН',cancelled:'ОТМЕНЁН',canceled:'ОТМЕНЁН'};
  box.innerHTML=profileOrdersCache.length?profileOrdersCache.map(o=>{
   const items=Array.isArray(o.items)?o.items.map(it=>'<div class="profile-order-item"><span>'+safe(it.name||it.title||it.product_name||'Товар')+'</span><small>'+Number(it.qty||it.quantity||1)+' шт. · '+safe(it.size||'—')+' · '+safe(it.color||'—')+'</small></div>').join(''):'';
-  return '<details class="profile-order-card"><summary><span class="profile-order-no">ЗАКАЗ / '+safe(o.id)+'</span><b>'+rub(o.total)+'</b><span class="profile-order-status">'+safe(statuses[o.status]||o.status||'ПРИНЯТ')+'</span><small>'+(o.created_at?new Date(o.created_at).toLocaleDateString('ru-RU'):'')+'</small></summary><div class="profile-order-body">'+(items||'<div class="profile-order-item"><span>Состав заказа не указан</span></div>')+'</div></details>';
+  return '<details class="profile-order-card"><summary><span class="profile-order-no">ЗАКАЗ / '+safe(o.id)+'</span><b>'+rub(o.total)+'</b><span class="profile-order-status">'+safe(statuses[o.status]||o.status||'ПРИНЯТ')+'</span><span class="profile-order-member-badge" data-member-status-badge>✦ START</span><small>'+(o.created_at?new Date(o.created_at).toLocaleDateString('ru-RU'):'')+'</small></summary><div class="profile-order-body">'+(items||'<div class="profile-order-item"><span>Состав заказа не указан</span></div>')+'</div></details>';
  }).join(''):'<div class="profile-empty"><b>ЗАКАЗЫ ПО ЭТОЙ ПОЧТЕ НЕ НАЙДЕНЫ</b><span>Сейчас в аккаунте указан адрес '+safe(user.email||'не указан')+'. Заказы отображаются, если при оформлении использовалась эта же почта.</span><a href="./index.html#products">ВЫБРАТЬ ВЕЩИ →</a></div>';
  try{
   const completedSpend=profileOrdersCache.filter(o=>normalizedStatus(o)==='completed').reduce((n,o)=>n+Number(o.total||0),0);
@@ -1931,6 +1936,8 @@ async function checkProfileSession(){
   const grantedStatus=String(user.app_metadata?.vibestyle_status||'').toUpperCase();
   if(grantedStatus==='KRYSTAL')memberIndex=memberLevels.length-1;
   const memberCurrent=memberLevels[memberIndex],memberNext=memberLevels[memberIndex+1];
+  const profileBadge=document.getElementById('profileCurrentStatusBadge');if(profileBadge){profileBadge.textContent='✦ '+memberCurrent.name;profileBadge.className='profile-current-status profile-status-'+memberCurrent.name.toLowerCase()}
+  document.querySelectorAll('[data-member-status-badge]').forEach(el=>{el.textContent='✦ '+memberCurrent.name;el.className='profile-order-member-badge profile-status-'+memberCurrent.name.toLowerCase()});
   document.getElementById('vsStatusCurrentName').textContent=memberCurrent.name;
   document.getElementById('vsStatusCurrentDiscount').innerHTML=memberCurrent.discount+'% <span>ПОСТОЯННАЯ СКИДКА</span>';
   document.querySelectorAll('.vs-status-tier').forEach(el=>el.classList.remove('is-current'));
