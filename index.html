@@ -2219,7 +2219,7 @@ function openCheckout(){
  renderCheckoutSummary();document.getElementById('checkoutContent').style.display='';document.getElementById('checkoutSuccess').classList.remove('show');
  document.getElementById('checkoutPage').classList.add('open');document.body.classList.add('checkout-open');closeCart();toggleCheckoutAddress();refreshCheckoutMemberQuote();
 }
-function closeCheckout(){document.getElementById('checkoutPage').classList.remove('open');document.body.classList.remove('checkout-open')}
+function closeCheckout(){document.getElementById('checkoutPage').classList.remove('open');document.body.classList.remove('checkout-open');try{sessionStorage.removeItem('vibestyle_checkout_draft')}catch(e){}}
 document.getElementById('checkoutForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!cart.length)return alert('Корзина пуста');
  const f=e.target,b=document.getElementById('checkoutSubmit'),d=Object.fromEntries(new FormData(f));
@@ -2458,7 +2458,7 @@ const heroSection=document.getElementById('top');if(heroSection){goHero(0);start
  const validFilters=['Все','tshirts','hoodies','shorts','pants','sweatshirts','jackets','headwear','accessories','sets'];
  const validCartTabs=['basket','favorites','orders'];
  const validProfileTabs=['overview','orders','details','addresses','security'];
- let state={y:0,hash:'',filter:'Все',cartTab:'basket',profileTab:'overview',cartOpen:false,profileOpen:false,searchOpen:false};
+ let state={y:0,hash:'',filter:'Все',cartTab:'basket',profileTab:'overview',cartOpen:false,profileOpen:false,searchOpen:false,checkoutOpen:false,checkoutDraft:{},checkoutPromo:''};
  let userInteracted=false,restoring=false,saveTimer=0;
  try{state={...state,...JSON.parse(sessionStorage.getItem(KEY)||'{}')}}catch(e){}
  try{
@@ -2478,6 +2478,8 @@ const heroSection=document.getElementById('top');if(heroSection){goHero(0);start
    state.cartOpen=!!document.getElementById('cartPanel')?.classList.contains('open');
    state.profileOpen=!!document.getElementById('profileModal')?.classList.contains('show');
    state.searchOpen=!!document.getElementById('searchPanel')?.classList.contains('open');
+   state.checkoutOpen=!!document.getElementById('checkoutPage')?.classList.contains('open');
+   if(state.checkoutOpen){const form=document.getElementById('checkoutForm');if(form){const draft={};for(const el of Array.from(form.elements)){if(!el.name||el.disabled)continue;if((el.type==='radio'||el.type==='checkbox')&&!el.checked)continue;draft[el.name]=el.value}state.checkoutDraft=draft;state.checkoutPromo=document.getElementById('checkoutPromoInput')?.value||''}}
    sessionStorage.setItem(KEY,JSON.stringify(state));
   }catch(e){}
  }
@@ -2485,6 +2487,8 @@ const heroSection=document.getElementById('top');if(heroSection){goHero(0);start
  window.addEventListener('scroll',scheduleSave,{passive:true});
  ['pagehide','beforeunload','visibilitychange','hashchange','popstate'].forEach(ev=>window.addEventListener(ev,save));
  document.addEventListener('click',()=>setTimeout(save,80),true);
+ ['input','change'].forEach(ev=>document.getElementById('checkoutForm')?.addEventListener(ev,()=>scheduleSave()));
+ document.getElementById('checkoutPromoInput')?.addEventListener('input',scheduleSave);
  ['wheel','touchstart','pointerdown','keydown'].forEach(name=>window.addEventListener(name,()=>{if(!restoring)userInteracted=true},{passive:true,once:true}));
  if('scrollRestoration' in history)history.scrollRestoration='manual';
  function restore(){
@@ -2497,6 +2501,7 @@ const heroSection=document.getElementById('top');if(heroSection){goHero(0);start
     if(validProfileTabs.includes(state.profileTab))showProfileTab(state.profileTab,document.querySelectorAll('.profile-tab')[validProfileTabs.indexOf(state.profileTab)]);
    }
    if(state.searchOpen&&typeof openSearch==='function')openSearch();
+   if(state.checkoutOpen&&typeof openCheckout==='function'&&cart.length){openCheckout();const form=document.getElementById('checkoutForm');if(form&&state.checkoutDraft){for(const [name,value] of Object.entries(state.checkoutDraft)){const fields=Array.from(form.elements).filter(el=>el.name===name);fields.forEach(el=>{if(el.type==='radio'||el.type==='checkbox')el.checked=String(el.value)===String(value);else el.value=value})}}const promo=document.getElementById('checkoutPromoInput');if(promo&&state.checkoutPromo){promo.value=state.checkoutPromo;setTimeout(()=>{if(document.getElementById('checkoutPage')?.classList.contains('open'))applyCheckoutPromo()},900)}}
   }catch(e){console.warn('VIBESTYLE page restore:',e)}
   const target=Math.max(0,Number(state.y)||0);
   [100,450,1000,1700].forEach(delay=>setTimeout(()=>{if(!userInteracted)window.scrollTo(0,target);if(delay===1700)restoring=false},delay));
