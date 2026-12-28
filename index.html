@@ -1588,9 +1588,10 @@ body.cart-open{overflow:hidden}
 /* Compact menu for phones; administrator remains the last menu item. */
 .mobile-menu-toggle{display:none;position:relative;z-index:10080;width:42px;height:42px;min-width:42px;flex:0 0 42px;border:1px solid #8e7655;border-radius:50%;background:#111;color:#f5eee4;font-size:22px;line-height:1;align-items:center;justify-content:center;padding:0;cursor:pointer;pointer-events:auto;touch-action:manipulation}
 @media(max-width:760px){
- .mobile-menu-toggle{display:flex;order:2}
+ .site-header{position:relative!important;z-index:30000!important;isolation:isolate}
+ .mobile-menu-toggle{display:flex!important;order:2;position:relative!important;z-index:30002!important;pointer-events:auto!important;visibility:visible!important;opacity:1!important}
  .head-actions{order:3}
- .nav#mainNav{display:none;position:absolute;top:66px;left:0;right:0;z-index:10070;flex-direction:column;align-items:stretch;gap:2px;padding:10px 4% 14px;background:#080808;border-bottom:1px solid #8e7655;box-shadow:0 12px 24px #0008}
+ .nav#mainNav{display:none;position:absolute;top:66px;left:0;right:0;z-index:30001;flex-direction:column;align-items:stretch;gap:2px;padding:10px 4% 14px;background:#080808;border-bottom:1px solid #8e7655;box-shadow:0 12px 24px #0008}
  .nav#mainNav.mobile-open{display:flex}
  .nav#mainNav a{justify-content:flex-start;padding:12px 14px;font-size:13px;border-radius:8px}
  .nav#mainNav #adminNavEntry{border:1px solid #8e7655;margin-top:5px}
