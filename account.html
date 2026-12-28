@@ -1764,6 +1764,36 @@ html,body{max-width:100%;overflow-x:hidden}
 .vs-status-animation.krystal .vs-status-animation-card{border-color:#c8a9ee;background:radial-gradient(ellipse at 50% 35%,#49305f,#21172c 52%,#100c15)}.vs-status-animation.krystal .vs-animation-symbol{color:#f2dfff;border-color:#e1c0ff;box-shadow:0 0 0 12px #e1c0ff12,0 0 95px #c18affaa;animation:vsKrystalReveal 2s cubic-bezier(.16,.84,.24,1) both}.vs-status-animation.krystal .vs-animation-orbit{border-color:#d7b4ff88;animation-duration:7s}.vs-status-animation.krystal .vs-animation-orbit:before{border-color:#d7b4ff99}
 @keyframes vsFadeIn{from{opacity:0}to{opacity:1}}@keyframes vsOrbit{to{transform:rotate(360deg)}}@keyframes vsSymbolReveal{0%{opacity:0;transform:scale(.25) rotate(-35deg);filter:blur(12px)}70%{opacity:1;transform:scale(1.12) rotate(5deg);filter:blur(0)}100%{transform:scale(1) rotate(0)}}@keyframes vsGoldReveal{0%{opacity:0;transform:scale(.2) rotate(-90deg);filter:brightness(3)}65%{opacity:1;transform:scale(1.2) rotate(12deg);filter:brightness(1.8)}100%{transform:scale(1) rotate(0);filter:brightness(1)}}@keyframes vsDiamondReveal{0%{opacity:0;transform:scale(.1) rotateY(90deg);filter:blur(10px)}55%{opacity:1;transform:scale(1.2) rotateY(-12deg);filter:blur(0)}100%{transform:scale(1) rotateY(0)}}@keyframes vsKrystalReveal{0%{opacity:0;transform:scale(.05) rotate(-180deg);filter:blur(18px)}55%{opacity:1;transform:scale(1.25) rotate(12deg);filter:blur(0)}80%{transform:scale(.94) rotate(-4deg)}100%{transform:scale(1) rotate(0);filter:drop-shadow(0 0 24px #d8aaff)}}@keyframes vsParticle{0%,100%{opacity:.15;transform:translate(0,0) scale(.5)}50%{opacity:1;transform:translate(var(--x),var(--y)) scale(1.5)}}
 @media(max-width:520px){.vs-status-animation-card{min-height:0;padding:45px 17px 25px}.vs-animation-scene{width:220px;height:220px;margin:5px auto 20px}.vs-animation-symbol{width:100px;height:100px;font-size:58px}}
+/* VIBESTYLE cinematic status intros */
+.vs-status-animation-card{isolation:isolate}
+.vs-status-animation-card:before{content:"";position:absolute;inset:-45%;z-index:-1;pointer-events:none;opacity:.34;background:conic-gradient(from 0deg,transparent 0 22%,var(--vs-flare,#d6bd98) 24%,transparent 29% 56%,var(--vs-flare,#d6bd98) 59%,transparent 64%);filter:blur(24px);animation:vsCinematicSweep 8s linear infinite}
+.vs-status-animation-card:after{content:"VIBESTYLE  /  PRIVATE MEMBER";position:absolute;left:0;right:0;bottom:12px;z-index:0;text-align:center;font-size:7px;letter-spacing:5px;color:#ffffff17;pointer-events:none}
+.vs-animation-scene:before{content:"";position:absolute;inset:8px;border:1px solid currentColor;border-radius:50%;opacity:.16;transform:scale(.72);animation:vsHalo 3.8s ease-out infinite}
+.vs-animation-scene:after{content:"";position:absolute;left:-35%;right:-35%;top:50%;height:1px;background:linear-gradient(90deg,transparent,currentColor,transparent);opacity:0;transform:rotate(-28deg);animation:vsLightPass 3.8s ease-in-out infinite}
+.vs-animation-symbol{animation:vsCinematicSymbol 3.8s cubic-bezier(.16,.84,.24,1) both}
+.vs-animation-kicker,.vs-status-animation-card h2,.vs-status-animation-card>p,.vs-animation-discount,.vs-animation-line,.vs-status-animation-card>small{position:relative;z-index:2;animation:vsTextRise .8s both}
+.vs-status-animation-card h2{animation-delay:.28s}.vs-status-animation-card>p{animation-delay:.42s}.vs-animation-discount{animation-delay:.58s}.vs-animation-line{animation-delay:.72s}.vs-status-animation-card>small{animation-delay:.82s}
+.vs-status-animation.silver{--vs-flare:#e2e5e8}.vs-status-animation.gold{--vs-flare:#f3c66e}.vs-status-animation.diamond{--vs-flare:#9deaff}.vs-status-animation.krystal{--vs-flare:#d9a8ff}.vs-status-animation.start{--vs-flare:#c5a77e}
+.vs-status-animation.silver .vs-animation-scene{filter:drop-shadow(0 0 22px #dce1e455)}
+.vs-status-animation.gold .vs-animation-scene{filter:drop-shadow(0 0 25px #e6b75b77)}
+.vs-status-animation.diamond .vs-animation-scene{filter:drop-shadow(0 0 28px #8ee8ff77)}
+.vs-status-animation.krystal .vs-animation-scene{filter:drop-shadow(0 0 34px #ca91ff99)}
+.vs-status-animation.start .vs-animation-symbol{border-radius:28px;background:linear-gradient(145deg,#fff1d5,#8c704d);color:#241b12;text-shadow:none;box-shadow:0 0 70px #c5a77e99;animation:vsBrandReveal 1.4s cubic-bezier(.16,.84,.24,1) both}
+.vs-status-animation.silver .vs-animation-symbol{background:linear-gradient(145deg,#fff,#777d83 48%,#e9edf0);color:#30343a;text-shadow:0 1px 5px #fff;box-shadow:0 0 0 9px #fff1,0 0 80px #e5e9efaa;animation:vsSilverReveal 1.5s cubic-bezier(.16,.84,.24,1) both}
+.vs-status-animation.gold .vs-animation-symbol{background:linear-gradient(145deg,#fff1bd,#b77c28 48%,#ffe8a0);color:#4a2d0b;text-shadow:0 1px 5px #fff;box-shadow:0 0 0 9px #f4c76a18,0 0 90px #e4ad4cbb}
+.vs-status-animation.diamond .vs-animation-symbol{background:linear-gradient(145deg,#f3ffff,#4ca6bd 48%,#d7faff);color:#12313a;text-shadow:0 1px 5px #fff;clip-path:polygon(50% 0,88% 25%,100% 68%,50% 100%,0 68%,12% 25%);border-radius:8px}
+.vs-status-animation.krystal .vs-animation-symbol{background:linear-gradient(145deg,#fff0ff,#9d62c9 48%,#f0d7ff);color:#321743;text-shadow:0 1px 5px #fff;clip-path:polygon(50% 0,88% 22%,100% 70%,50% 100%,0 70%,12% 22%);border-radius:8px}
+.vs-status-animation.gold .vs-animation-orbit:after{border-style:dotted;inset:5px}
+.vs-status-animation.diamond .vs-animation-orbit:before{transform:rotateX(68deg) rotate(25deg);border-style:solid}
+.vs-status-animation.krystal .vs-animation-orbit:after{inset:2px;transform:rotate(45deg) scaleY(.55);border-style:solid}
+@keyframes vsCinematicSweep{0%{transform:rotate(0) scale(.8)}100%{transform:rotate(360deg) scale(.8)}}
+@keyframes vsHalo{0%{opacity:0;transform:scale(.65)}45%{opacity:.28}100%{opacity:0;transform:scale(1.16)}}
+@keyframes vsLightPass{0%,15%{opacity:0;transform:translateX(-35%) rotate(-28deg)}42%{opacity:.65}75%,100%{opacity:0;transform:translateX(35%) rotate(-28deg)}}
+@keyframes vsCinematicSymbol{0%{opacity:0;transform:scale(.12) rotate(-35deg);filter:blur(16px)}48%{opacity:1;transform:scale(1.16) rotate(7deg);filter:blur(0)}68%{transform:scale(.96) rotate(-2deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes vsBrandReveal{0%{opacity:0;transform:rotate(45deg) scale(.1);filter:blur(14px)}65%{opacity:1;transform:rotate(225deg) scale(1.16)}100%{transform:rotate(225deg) scale(1)}}
+@keyframes vsSilverReveal{0%{opacity:0;transform:scale(.1) rotateY(90deg);filter:brightness(3) blur(12px)}60%{opacity:1;transform:scale(1.18) rotateY(-12deg);filter:brightness(1.6)}100%{transform:scale(1) rotateY(0);filter:brightness(1)}}
+@keyframes vsTextRise{from{opacity:0;transform:translateY(17px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(max-width:520px){.vs-status-animation-card:after{letter-spacing:3px}.vs-animation-scene:after{left:-20%;right:-20%}}
 @media(prefers-reduced-motion:reduce){.vs-status-animation *, .vs-status-play{animation:none!important;transition:none!important}}
 
 .vs-tier-action{margin-top:13px;min-height:30px;display:flex;align-items:center}
@@ -1855,10 +1885,10 @@ function playCurrentStatusAnimation(){playStatusAnimation((document.getElementBy
 function playStatusAnimation(name){
  name=String(name||'START').trim().toUpperCase();
  const configs={START:{symbol:'V',discount:'0%',copy:'ТВОЙ ПУТЬ В VIBESTYLE НАЧИНАЕТСЯ ЗДЕСЬ'},SILVER:{symbol:'◇',discount:'2%',copy:'СЕРЕБРЯНЫЙ БЛЕСК. НОВЫЙ УРОВЕНЬ.'},GOLD:{symbol:'✦',discount:'3%',copy:'ЗОЛОТОЙ АКЦЕНТ ТВОЕГО СТИЛЯ.'},DIAMOND:{symbol:'✧',discount:'5%',copy:'ЧИСТАЯ ЭНЕРГИЯ. ГРАНЬ СОВЕРШЕНСТВА.'},KRYSTAL:{symbol:'✧',discount:'7%',copy:'ЭКСКЛЮЗИВНЫЙ УРОВЕНЬ. БЕЗ КОМПРОМИССОВ.'}};
- const config=configs[name]||configs.START,modal=document.getElementById('vsStatusAnimation');
+ const config=configs[name]||configs.START,modal=document.getElementById('vsStatusAnimation'),card=modal.querySelector('.vs-status-animation-card');
  modal.className='vs-status-animation open '+name.toLowerCase();modal.setAttribute('aria-hidden','false');
  document.getElementById('vsAnimationTitle').textContent=name;document.getElementById('vsAnimationSymbol').textContent=config.symbol;document.getElementById('vsAnimationCopy').textContent=config.copy;document.getElementById('vsAnimationDiscount').innerHTML=config.discount+' <span>ПОСТОЯННАЯ СКИДКА</span>';
- const symbol=document.getElementById('vsAnimationSymbol');symbol.style.animation='none';void symbol.offsetWidth;symbol.style.animation='';document.body.style.overflow='hidden';
+ card.style.animation='none';const symbol=document.getElementById('vsAnimationSymbol');symbol.style.animation='none';void card.offsetWidth;card.style.animation='';symbol.style.animation='';document.body.style.overflow='hidden';
 }
 function closeStatusAnimation(){const modal=document.getElementById('vsStatusAnimation');if(!modal)return;modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeStatusAnimation()});
