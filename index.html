@@ -2180,7 +2180,7 @@ function renderCheckoutSummary(){
  el.innerHTML=valid.map(({x,p})=>'<div class="co-item"><img src="'+esc(proxiedImage(p.img))+'" alt="'+esc(p.name)+'"><div><b>'+esc(p.name)+'</b><small>Размер: '+esc(x.size||'—')+' · Цвет: '+esc(x.color||'—')+'<br>Количество: '+Number(x.qty)+'</small></div><strong>'+rub(Number(p.price)*x.qty)+'</strong></div>').join('')||'<p style="font-size:11px;color:#c9b99f">Корзина пуста</p>';
  renderCheckoutTotals();
 }
-async function applyCheckoutPromo(){
+async async function applyCheckoutPromo(){
  const input=document.getElementById('checkoutPromoInput'),message=document.getElementById('checkoutPromoMessage'),button=document.getElementById('checkoutPromoApply');
  const code=(input?.value||'').trim().toUpperCase();
  if(!code){activeCheckoutPromo=null;message.textContent='Введи промокод.';message.className='error';renderCheckoutTotals();return}
