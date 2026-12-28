@@ -1869,7 +1869,6 @@ html,body{max-width:100%;overflow-x:hidden}
           <button class="profile-feature" onclick="showProfileTab('orders',document.querySelector('.profile-tab:nth-child(2)'))"><span class="profile-feature-no">01</span><b>ИСТОРИЯ ЗАКАЗОВ</b><small>Проверяй состав и статус своих покупок.</small><i>ОТКРЫТЬ →</i></button>
           <button class="profile-feature" onclick="showProfileTab('details',document.querySelector('.profile-tab:nth-child(3)'))"><span class="profile-feature-no">02</span><b>ЛИЧНЫЕ ДАННЫЕ</b><small>Имя и телефон для удобного оформления.</small><i>ИЗМЕНИТЬ →</i></button>
         </div>
-        <div id="profileAdminEntry" class="profile-admin-entry" hidden><div><span>VIBESTYLE / PRIVATE CONTROL</span><b>ПАНЕЛЬ АДМИНИСТРАТОРА</b><small>Заказы, каталог, склад и управление магазином.</small></div><button type="button" onclick="openAccountAdmin()">ОТКРЫТЬ ПАНЕЛЬ →</button></div>
         <a class="profile-feature profile-shop-link" href="./index.html#products"><span class="profile-feature-no">03</span><b>ВЕРНУТЬСЯ В МАГАЗИН</b><small>Открой каталог и найди свой следующий образ.</small><i>В КАТАЛОГ →</i></a>
       </section>
       <section class="profile-panel" id="profileTabOrders"><div class="profile-panel-heading"><div><span>02 / ORDER HISTORY</span><h3>МОИ ЗАКАЗЫ</h3></div></div><div id="myOrders" class="profile-orders"><p>Загружаем заказы...</p></div></section>
@@ -1905,13 +1904,13 @@ function toggleAuthMode(){isRegisterMode=!isRegisterMode;document.getElementById
 function renderProfileAddresses(){const el=document.getElementById('profileAddressesList');if(!el)return;el.innerHTML=profileAddresses.length?profileAddresses.map((x,i)=>'<div class="profile-address-card"><p>'+safe(x)+'</p><button type="button" onclick="removeProfileAddress('+i+')">УДАЛИТЬ</button></div>').join(''):'<div class="profile-address-empty">Здесь пока нет сохранённых адресов.</div>'}
 async function persistProfileAddresses(message){const {error}=await sb.auth.updateUser({data:{saved_addresses:profileAddresses}});if(error)throw error;renderProfileAddresses();document.getElementById('profileAddressMessage').textContent=message}
 async function removeProfileAddress(i){profileAddresses.splice(i,1);try{await persistProfileAddresses('АДРЕС УДАЛЁН')}catch(e){document.getElementById('profileAddressMessage').textContent='ОШИБКА: '+e.message}}
-function openAccountAdmin(){window.location.href='./index.html?admin=1'}
+
 async function checkProfileSession(){
  if(!sb){document.getElementById('authMessage').textContent='Не удалось подключиться к сервису авторизации. Обнови страницу.';return}
  let data,error;try{({data,error}=await sb.auth.getSession())}catch(e){document.getElementById('authMessage').textContent='Ошибка проверки сессии: '+e.message;return}if(error){document.getElementById('authMessage').textContent='Ошибка: '+error.message;return}
  let user=data.session?.user||null;if(!user){try{const check=await sb.auth.getUser();user=check.data?.user||null;if(check.error&&!user)throw check.error}catch(e){document.getElementById('authMessage').textContent='Ошибка проверки входа: '+e.message;return}}document.getElementById('authView').style.display=user?'none':'grid';document.getElementById('accountView').style.display=user?'block':'none';if(!user)return;
  const meta=user.user_metadata||{},name=meta.full_name||meta.name||'ЛИЧНЫЙ КАБИНЕТ';
- const adminEntry=document.getElementById('profileAdminEntry');if(adminEntry){adminEntry.hidden=true;try{const adminCheck=await sb.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();adminEntry.hidden=!!adminCheck.error||!adminCheck.data}catch(_){adminEntry.hidden=true}}
+ 
 
  document.getElementById('profileName').textContent=name.toUpperCase();document.getElementById('accountEmail').textContent=user.email||'';const avatarInitial=document.getElementById('profileAvatarInitial'),avatarImage=document.getElementById('profileAvatarImage');avatarInitial.textContent=(name.trim()[0]||'V').toUpperCase();if(meta.avatar_data_url){avatarImage.src=meta.avatar_data_url;avatarImage.hidden=false;avatarInitial.hidden=true}else{avatarImage.removeAttribute('src');avatarImage.hidden=true;avatarInitial.hidden=false}
  document.getElementById('profileDetailsForm').elements.full_name.value=meta.full_name||meta.name||'';document.getElementById('profileDetailsForm').elements.phone.value=meta.phone||'';document.getElementById('profileEmailReadonly').value=user.email||'';
