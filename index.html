@@ -2159,7 +2159,7 @@ function changeColor(id,c){
 function closeCart(){document.getElementById('cartPanel').classList.remove('open');document.body.classList.remove('cart-open')}
 let activeCheckoutPromo=null;
 let activeMemberStatus='START',activeMemberDiscountRate=0;
-function checkoutAuthHeaders(){return (async()=>{let token=SUPABASE_ANON_KEY;try{const {data}=await sb?.auth.getSession()||{};if(data?.session?.access_token)token=data.session.access_token}catch(e){}return {'Content-Type':'application/json','Authorization':'Bearer '+token,'apikey':SUPABASE_ANON_KEY}})()}
+async function checkoutAuthHeaders(){let token=SUPABASE_ANON_KEY;for(const client of [reviewSb,sb]){try{if(!client?.auth)continue;const {data,error}=await client.auth.getSession();if(!error&&data?.session?.access_token){token=data.session.access_token;break}}catch(e){console.warn('VIBESTYLE: не удалось получить сессию для оформления',e)}}return {'Content-Type':'application/json','Authorization':'Bearer '+token,'apikey':SUPABASE_ANON_KEY}}
 function checkoutSubtotal(){return cart.reduce((sum,x)=>{const p=products.find(p=>Number(p.id)===Number(x.id));return sum+(p?Number(p.price)*Number(x.qty):0)},0)}
 function renderCheckoutTotals(){
  const subtotal=checkoutSubtotal(),promoDiscount=Math.min(subtotal,Math.max(0,activeCheckoutPromo?Number(activeCheckoutPromo.discount)||0:0));
