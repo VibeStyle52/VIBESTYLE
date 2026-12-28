@@ -2166,6 +2166,7 @@ function closeCart(){document.getElementById('cartPanel').classList.remove('open
 let activeCheckoutPromo=null;
 let activeMemberStatus='START',activeMemberDiscountRate=0;
 async function checkoutAuthHeaders(){let token=SUPABASE_ANON_KEY;for(const client of [reviewSb,sb]){try{if(!client?.auth)continue;const {data,error}=await client.auth.getSession();if(!error&&data?.session?.access_token){token=data.session.access_token;break}}catch(e){console.warn('VIBESTYLE: не удалось получить сессию для оформления',e)}}return {'Content-Type':'application/json','Authorization':'Bearer '+token,'apikey':SUPABASE_ANON_KEY}}
+async function invokeCheckoutFunction(payload){if(!reviewSb?.functions)throw new Error('Прямое подключение к Supabase недоступно. Обнови страницу.');const {data,error}=await reviewSb.functions.invoke('Create-order-v2',{body:payload});if(error){let detail=error.message||'Ошибка сервера';try{const response=error.context;if(response&&typeof response.clone==='function'){const body=await response.clone().text();if(body){try{const parsed=JSON.parse(body);detail=parsed.message||detail}catch(_){detail=body.slice(0,240)}}}}catch(_){}throw new Error(detail)}if(!data||typeof data!=='object')throw new Error('Сервер вернул пустой ответ');return data}
 function checkoutSubtotal(){return cart.reduce((sum,x)=>{const p=products.find(p=>Number(p.id)===Number(x.id));return sum+(p?Number(p.price)*Number(x.qty):0)},0)}
 function renderCheckoutTotals(){
  const subtotal=checkoutSubtotal(),promoDiscount=Math.min(subtotal,Math.max(0,activeCheckoutPromo?Number(activeCheckoutPromo.discount)||0:0));
@@ -2192,9 +2193,8 @@ async function applyCheckoutPromo(){
  if(!code){activeCheckoutPromo=null;message.textContent='Введи промокод.';message.className='error';renderCheckoutTotals();return}
  button.disabled=true;button.textContent='ПРОВЕРКА…';message.className='';message.textContent='Проверяем промокод…';
  try{
-  const response=await fetch(SUPABASE_FUNCTION_URL,{method:'POST',headers:await checkoutAuthHeaders(),body:JSON.stringify({action:'validate_promo',promo_code:code,subtotal:checkoutSubtotal()})});
-  const result=await response.json();
-  if(!response.ok||!result.success||!result.promo)throw new Error(result.message||'Промокод не подошёл');
+  const result=await invokeCheckoutFunction({action:'validate_promo',promo_code:code,subtotal:checkoutSubtotal()});
+  if(!result.success||!result.promo)throw new Error(result.message||'Промокод не подошёл');
   activeCheckoutPromo=result.promo;input.value=String(result.promo.code||code);
   if(result.member){activeMemberStatus=String(result.member.status||'START');activeMemberDiscountRate=Number(result.member.rate)||0}
   const statusText=activeMemberDiscountRate>0?' Дополнительно '+activeMemberStatus+' −'+activeMemberDiscountRate+'%.':'';
@@ -2210,8 +2210,8 @@ function toggleCheckoutAddress(){
 }
 async function refreshCheckoutMemberQuote(){
  try{
-  const response=await fetch(SUPABASE_FUNCTION_URL,{method:'POST',headers:await checkoutAuthHeaders(),body:JSON.stringify({action:'member_quote'})});
-  const result=await response.json();if(!response.ok||!result.success)throw new Error(result.message||'Не удалось проверить статус');
+  const result=await invokeCheckoutFunction({action:'member_quote'});
+  if(!result.success)throw new Error(result.message||'Не удалось проверить статус');
   activeMemberStatus=String(result.member?.status||'START');activeMemberDiscountRate=Number(result.member?.rate)||0;
   renderCheckoutTotals();
   const message=document.getElementById('checkoutPromoMessage');
