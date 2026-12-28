@@ -1720,7 +1720,35 @@ html,body{max-width:100%;overflow-x:hidden}
  .account-page::after{min-height:58px;font-size:8px;letter-spacing:1px;padding:14px}
 }
 
-</style></head><body><main class="account-page" id="accountPage">
+</style><style id="vs-status-design">
+.vs-status-current{position:relative;overflow:hidden;padding:24px 25px;margin:2px 0 17px;border:1px solid #cbb596;border-radius:13px;background:linear-gradient(125deg,#f8f1e7 0%,#eee2d1 58%,#e7d7c2 100%);color:#30271e;box-shadow:0 8px 24px rgba(80,58,34,.07)}
+.vs-status-current:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(147,116,76,.18);border-radius:50%;right:-65px;top:-105px;box-shadow:0 0 0 18px rgba(147,116,76,.035),0 0 0 38px rgba(147,116,76,.025);pointer-events:none}
+.vs-status-topline,.vs-status-tier-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vs-status-topline{font-size:9px;font-weight:900;letter-spacing:2px;color:#806849}
+.vs-status-brand{font-family:Georgia,serif;font-size:19px;letter-spacing:1px;color:#a78a64}
+.vs-status-current-name{font-size:clamp(34px,6vw,48px);font-weight:950;letter-spacing:2px;line-height:1.08;margin:12px 0 4px;color:#29221b}
+.vs-status-current-discount{font-size:18px;font-weight:900;color:#856b49;letter-spacing:.5px}
+.vs-status-current-discount span{font-size:9px;letter-spacing:1.4px;margin-left:5px}
+.vs-status-progress{height:6px;border-radius:20px;background:#d8c8b3;overflow:hidden;margin:22px 0 9px}
+.vs-status-progress i{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#9b7c55,#c3a77f);transition:width .4s ease}
+.vs-status-progress-copy{font-size:11px;font-weight:700;color:#705b40}
+.vs-status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.vs-status-tier{position:relative;min-width:0;padding:16px 17px 15px;border:1px solid #ded0bd;border-radius:11px;background:linear-gradient(145deg,#fffaf3,#f1e8dc);color:#332a20;transition:border-color .2s,transform .2s,box-shadow .2s}
+.vs-status-tier.is-current{border-color:#a88b65;box-shadow:inset 0 0 0 1px #c4aa87,0 5px 15px rgba(89,65,37,.08)}
+.vs-status-tier.is-current:after{content:"ТВОЙ УРОВЕНЬ";display:inline-block;margin-top:10px;padding:4px 7px;border-radius:3px;background:#e5d7c4;color:#6d5334;font-size:8px;font-weight:900;letter-spacing:1px}
+.vs-status-tier-head{font-size:11px;font-weight:950;letter-spacing:1.5px}
+.vs-status-gem{font-size:18px;color:#a78a64}
+.vs-status-tier.silver .vs-status-gem{color:#96928c}
+.vs-status-tier.gold .vs-status-gem{color:#b18a4d}
+.vs-status-tier.diamond .vs-status-gem{color:#7298a1}
+.vs-status-tier.krystal .vs-status-gem{color:#947caa}
+.vs-status-tier>b{display:block;margin-top:13px;font-size:17px;letter-spacing:.2px}
+.vs-status-tier-discount{margin-top:5px;font-size:25px;line-height:1;font-weight:950;color:#8b704c}
+.vs-status-tier small{display:block;margin-top:6px;font-size:8px;letter-spacing:1px;color:#887760;font-weight:800}
+.vs-status-caption{margin:13px 2px 0;color:#8b7b68;font-size:10px;line-height:1.65}
+@media(max-width:520px){.vs-status-current{padding:19px}.vs-status-tier{padding:13px}.vs-status-tier>b{font-size:15px}.vs-status-tier-discount{font-size:22px}.vs-status-tier-head{font-size:10px}}
+</style>
+</head><body><main class="account-page" id="accountPage">
   <div class="profile-shell account-shell">
     <div class="profile-topline"><span>VIBESTYLE / PRIVATE SPACE</span><span>YOUR STYLE · YOUR RULES</span><a class="account-back" href="./index.html" aria-label="Вернуться в магазин">×</a></div>
     <div id="authView" class="profile-auth-view">
@@ -1754,7 +1782,23 @@ html,body{max-width:100%;overflow-x:hidden}
         <button class="profile-tab" onclick="showProfileTab('addresses',this)">АДРЕСА</button>
         <button class="profile-tab" onclick="showProfileTab('security',this)">БЕЗОПАСНОСТЬ</button><button class="profile-tab" onclick="showProfileTab('status',this)">VIBESTYLE STATUS</button><button class="profile-tab" onclick="showProfileTab('support',this)">ПОДДЕРЖКА</button>
       </nav>
-      <section class="profile-panel" id="profileTabStatus"><div class="profile-panel-heading"><div><span>06 / MEMBER PROGRAM</span><h3>VIBESTYLE STATUS</h3></div></div><div class="profile-security-note">ПРОГРАММА СТАТУСОВ<br><span>Скоро здесь появятся уровни участника и постоянная скидка.</span></div></section>
+      <section class="profile-panel" id="profileTabStatus">
+ <div class="profile-panel-heading"><div><span>06 / MEMBER PROGRAM</span><h3>VIBESTYLE STATUS</h3></div></div>
+ <div class="vs-status-current">
+  <div class="vs-status-topline"><span>ТВОЙ СТАТУС</span><span class="vs-status-brand">V / S</span></div>
+  <div class="vs-status-current-name" id="vsStatusCurrentName">START</div>
+  <div class="vs-status-current-discount" id="vsStatusCurrentDiscount">0% <span>ПОСТОЯННАЯ СКИДКА</span></div>
+  <div class="vs-status-progress"><i id="vsStatusProgress"></i></div>
+  <div class="vs-status-progress-copy" id="vsStatusProgressCopy">Загружаем твой прогресс…</div>
+ </div>
+ <div class="vs-status-grid">
+  <article class="vs-status-tier silver" id="vsTierSilver"><div class="vs-status-tier-head"><span>SILVER</span><span class="vs-status-gem">◇</span></div><b>20 000 ₽</b><div class="vs-status-tier-discount">2%</div><small>ПОСТОЯННАЯ СКИДКА</small></article>
+  <article class="vs-status-tier gold" id="vsTierGold"><div class="vs-status-tier-head"><span>GOLD</span><span class="vs-status-gem">✦</span></div><b>50 000 ₽</b><div class="vs-status-tier-discount">3%</div><small>ПОСТОЯННАЯ СКИДКА</small></article>
+  <article class="vs-status-tier diamond" id="vsTierDiamond"><div class="vs-status-tier-head"><span>DIAMOND</span><span class="vs-status-gem">✧</span></div><b>100 000 ₽</b><div class="vs-status-tier-discount">5%</div><small>ПОСТОЯННАЯ СКИДКА</small></article>
+  <article class="vs-status-tier krystal" id="vsTierKrystal"><div class="vs-status-tier-head"><span>KRYSTAL</span><span class="vs-status-gem">✧</span></div><b>200 000 ₽</b><div class="vs-status-tier-discount">7%</div><small>ПОСТОЯННАЯ СКИДКА</small></article>
+ </div>
+ <p class="vs-status-caption">Учитываются только завершённые заказы. Отменённые и находящиеся в обработке покупки не входят в накопленную сумму. Достигнутый статус сохраняется за аккаунтом.</p>
+ </section>
       <section class="profile-panel" id="profileTabSupport"><div class="profile-panel-heading"><div><span>07 / CUSTOMER CARE</span><h3>ПОДДЕРЖКА</h3></div></div><div class="profile-security-note">МЫ НА СВЯЗИ<br><span>Раздел поддержки готовится к запуску.</span></div></section>
       <section class="profile-panel active" id="profileTabOverview">
         <div class="profile-panel-heading"><div><span>01 / PERSONAL DASHBOARD</span><h3>ТВОЙ VIBESTYLE</h3></div><span class="profile-panel-mark">VS — 2026</span></div>
@@ -1795,7 +1839,19 @@ async function checkProfileSession(){
  const box=document.getElementById('myOrders');box.innerHTML='<p class="profile-loading">ЗАГРУЖАЕМ ИСТОРИЮ ПОКУПОК...</p>';
  let result,timer;try{result=await Promise.race([sb.from('orders').select('id,total,status,created_at,items').eq('email',user.email).order('created_at',{ascending:false}),new Promise((_,reject)=>timer=setTimeout(()=>reject(new Error('Сервер не ответил за 15 секунд. Попробуй ещё раз.')),15000))])}catch(e){box.innerHTML='<div class="profile-empty"><b>НЕ УДАЛОСЬ ЗАГРУЗИТЬ ЗАКАЗЫ</b><span>'+safe(e.message)+'</span><button onclick="checkProfileSession()">ПОПРОБОВАТЬ СНОВА ↻</button></div>';return}finally{clearTimeout(timer)}
  if(result.error){box.innerHTML='<div class="profile-empty"><b>НЕ УДАЛОСЬ ЗАГРУЗИТЬ ЗАКАЗЫ</b><span>'+safe(result.error.message)+'</span><button onclick="checkProfileSession()">ПОПРОБОВАТЬ СНОВА ↻</button>';return}
- profileOrdersCache=result.data||[];document.getElementById('profileOrdersCount').textContent=profileOrdersCache.length;document.getElementById('profileSpend').textContent=rub(profileOrdersCache.filter(o=>o.status!=='cancelled').reduce((n,o)=>n+Number(o.total||0),0));
+ profileOrdersCache=result.data||[];
+ const completedSpend=profileOrdersCache.filter(o=>o.status==='completed').reduce((n,o)=>n+Number(o.total||0),0);
+ const memberLevels=[{name:'START',threshold:0,discount:0,id:null},{name:'SILVER',threshold:20000,discount:2,id:'vsTierSilver'},{name:'GOLD',threshold:50000,discount:3,id:'vsTierGold'},{name:'DIAMOND',threshold:100000,discount:5,id:'vsTierDiamond'},{name:'KRYSTAL',threshold:200000,discount:7,id:'vsTierKrystal'}];
+ let memberIndex=0;memberLevels.forEach((level,i)=>{if(completedSpend>=level.threshold)memberIndex=i});
+ const memberCurrent=memberLevels[memberIndex],memberNext=memberLevels[memberIndex+1];
+ document.getElementById('vsStatusCurrentName').textContent=memberCurrent.name;
+ document.getElementById('vsStatusCurrentDiscount').innerHTML=memberCurrent.discount+'% <span>ПОСТОЯННАЯ СКИДКА</span>';
+ document.querySelectorAll('.vs-status-tier').forEach(el=>el.classList.remove('is-current'));
+ if(memberCurrent.id)document.getElementById(memberCurrent.id).classList.add('is-current');
+ const progress=memberNext?Math.max(0,Math.min(100,(completedSpend-memberCurrent.threshold)/(memberNext.threshold-memberCurrent.threshold)*100)):100;
+ document.getElementById('vsStatusProgress').style.width=progress+'%';
+ document.getElementById('vsStatusProgressCopy').textContent=memberNext?'Ещё '+rub(memberNext.threshold-completedSpend)+' до '+memberNext.name+' · накоплено '+rub(completedSpend):'МАКСИМАЛЬНЫЙ УРОВЕНЬ ДОСТИГНУТ · '+rub(completedSpend);
+ document.getElementById('profileOrdersCount').textContent=profileOrdersCache.length;document.getElementById('profileSpend').textContent=rub(profileOrdersCache.filter(o=>o.status!=='cancelled').reduce((n,o)=>n+Number(o.total||0),0));
  const statuses={new:'НОВЫЙ',processing:'В ОБРАБОТКЕ',shipped:'ОТПРАВЛЕН',completed:'ДОСТАВЛЕН',cancelled:'ОТМЕНЁН'};
  box.innerHTML=profileOrdersCache.length?profileOrdersCache.map(o=>{const items=Array.isArray(o.items)?o.items.map(it=>'<div class="profile-order-item"><span>'+safe(it.name||it.title||it.product_name||'Товар')+'</span><small>'+Number(it.qty||it.quantity||1)+' шт. · '+safe(it.size||'—')+' · '+safe(it.color||'—')+'</small></div>').join(''):'';return '<details class="profile-order-card"><summary><span class="profile-order-no">ЗАКАЗ / '+safe(o.id)+'</span><b>'+rub(o.total)+'</b><span class="profile-order-status">'+safe(statuses[o.status]||o.status||'ПРИНЯТ')+'</span><small>'+ (o.created_at?new Date(o.created_at).toLocaleDateString('ru-RU'):'')+'</small></summary><div class="profile-order-body">'+items+'</div></details>'}).join(''):'<div class="profile-empty"><b>ТВОЯ ПЕРВАЯ ПОКУПКА ВПЕРЕДИ</b><span>Здесь появятся заказы, оформленные с этой электронной почтой.</span><a href="./index.html#products">ВЫБРАТЬ ВЕЩИ →</a></div>';
 }
