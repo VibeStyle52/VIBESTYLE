@@ -1840,21 +1840,28 @@ async function checkProfileSession(){
  let result,timer;try{result=await Promise.race([sb.from('orders').select('id,total,status,created_at,items').eq('email',user.email).order('created_at',{ascending:false}),new Promise((_,reject)=>timer=setTimeout(()=>reject(new Error('Сервер не ответил за 15 секунд. Попробуй ещё раз.')),15000))])}catch(e){box.innerHTML='<div class="profile-empty"><b>НЕ УДАЛОСЬ ЗАГРУЗИТЬ ЗАКАЗЫ</b><span>'+safe(e.message)+'</span><button onclick="checkProfileSession()">ПОПРОБОВАТЬ СНОВА ↻</button></div>';return}finally{clearTimeout(timer)}
  if(result.error){box.innerHTML='<div class="profile-empty"><b>НЕ УДАЛОСЬ ЗАГРУЗИТЬ ЗАКАЗЫ</b><span>'+safe(result.error.message)+'</span><button onclick="checkProfileSession()">ПОПРОБОВАТЬ СНОВА ↻</button></div>';return}
 
- profileOrdersCache=result.data||[];
- const completedSpend=profileOrdersCache.filter(o=>o.status==='completed').reduce((n,o)=>n+Number(o.total||0),0);
- const memberLevels=[{name:'START',threshold:0,discount:0,id:null},{name:'SILVER',threshold:20000,discount:2,id:'vsTierSilver'},{name:'GOLD',threshold:50000,discount:3,id:'vsTierGold'},{name:'DIAMOND',threshold:100000,discount:5,id:'vsTierDiamond'},{name:'KRYSTAL',threshold:200000,discount:7,id:'vsTierKrystal'}];
- let memberIndex=0;memberLevels.forEach((level,i)=>{if(completedSpend>=level.threshold)memberIndex=i});
- const memberCurrent=memberLevels[memberIndex],memberNext=memberLevels[memberIndex+1];
- document.getElementById('vsStatusCurrentName').textContent=memberCurrent.name;
- document.getElementById('vsStatusCurrentDiscount').innerHTML=memberCurrent.discount+'% <span>ПОСТОЯННАЯ СКИДКА</span>';
- document.querySelectorAll('.vs-status-tier').forEach(el=>el.classList.remove('is-current'));
- if(memberCurrent.id)document.getElementById(memberCurrent.id).classList.add('is-current');
- const progress=memberNext?Math.max(0,Math.min(100,(completedSpend-memberCurrent.threshold)/(memberNext.threshold-memberCurrent.threshold)*100)):100;
- document.getElementById('vsStatusProgress').style.width=progress+'%';
- document.getElementById('vsStatusProgressCopy').textContent=memberNext?'Ещё '+rub(memberNext.threshold-completedSpend)+' до '+memberNext.name+' · накоплено '+rub(completedSpend):'МАКСИМАЛЬНЫЙ УРОВЕНЬ ДОСТИГНУТ · '+rub(completedSpend);
- document.getElementById('profileOrdersCount').textContent=profileOrdersCache.length;document.getElementById('profileSpend').textContent=rub(profileOrdersCache.filter(o=>o.status!=='cancelled').reduce((n,o)=>n+Number(o.total||0),0));
+ profileOrdersCache=Array.isArray(result.data)?result.data:[];
  const statuses={new:'НОВЫЙ',processing:'В ОБРАБОТКЕ',shipped:'ОТПРАВЛЕН',completed:'ДОСТАВЛЕН',cancelled:'ОТМЕНЁН'};
- box.innerHTML=profileOrdersCache.length?profileOrdersCache.map(o=>{const items=Array.isArray(o.items)?o.items.map(it=>'<div class="profile-order-item"><span>'+safe(it.name||it.title||it.product_name||'Товар')+'</span><small>'+Number(it.qty||it.quantity||1)+' шт. · '+safe(it.size||'—')+' · '+safe(it.color||'—')+'</small></div>').join(''):'';return '<details class="profile-order-card"><summary><span class="profile-order-no">ЗАКАЗ / '+safe(o.id)+'</span><b>'+rub(o.total)+'</b><span class="profile-order-status">'+safe(statuses[o.status]||o.status||'ПРИНЯТ')+'</span><small>'+ (o.created_at?new Date(o.created_at).toLocaleDateString('ru-RU'):'')+'</small></summary><div class="profile-order-body">'+items+'</div></details>'}).join(''):'<div class="profile-empty"><b>ТВОЯ ПЕРВАЯ ПОКУПКА ВПЕРЕДИ</b><span>Здесь появятся заказы, оформленные с этой электронной почтой.</span><a href="./index.html#products">ВЫБРАТЬ ВЕЩИ →</a></div>';
+ box.innerHTML=profileOrdersCache.length?profileOrdersCache.map(o=>{
+  const items=Array.isArray(o.items)?o.items.map(it=>'<div class="profile-order-item"><span>'+safe(it.name||it.title||it.product_name||'Товар')+'</span><small>'+Number(it.qty||it.quantity||1)+' шт. · '+safe(it.size||'—')+' · '+safe(it.color||'—')+'</small></div>').join(''):'';
+  return '<details class="profile-order-card"><summary><span class="profile-order-no">ЗАКАЗ / '+safe(o.id)+'</span><b>'+rub(o.total)+'</b><span class="profile-order-status">'+safe(statuses[o.status]||o.status||'ПРИНЯТ')+'</span><small>'+(o.created_at?new Date(o.created_at).toLocaleDateString('ru-RU'):'')+'</small></summary><div class="profile-order-body">'+(items||'<div class="profile-order-item"><span>Состав заказа не указан</span></div>')+'</div></details>';
+ }).join(''):'<div class="profile-empty"><b>ТВОЯ ПЕРВАЯ ПОКУПКА ВПЕРЕДИ</b><span>Здесь появятся заказы, оформленные с этой электронной почтой.</span><a href="./index.html#products">ВЫБРАТЬ ВЕЩИ →</a></div>';
+ try{
+  const completedSpend=profileOrdersCache.filter(o=>o.status==='completed').reduce((n,o)=>n+Number(o.total||0),0);
+  const memberLevels=[{name:'START',threshold:0,discount:0,id:null},{name:'SILVER',threshold:20000,discount:2,id:'vsTierSilver'},{name:'GOLD',threshold:50000,discount:3,id:'vsTierGold'},{name:'DIAMOND',threshold:100000,discount:5,id:'vsTierDiamond'},{name:'KRYSTAL',threshold:200000,discount:7,id:'vsTierKrystal'}];
+  let memberIndex=0;memberLevels.forEach((level,i)=>{if(completedSpend>=level.threshold)memberIndex=i});
+  const memberCurrent=memberLevels[memberIndex],memberNext=memberLevels[memberIndex+1];
+  document.getElementById('vsStatusCurrentName').textContent=memberCurrent.name;
+  document.getElementById('vsStatusCurrentDiscount').innerHTML=memberCurrent.discount+'% <span>ПОСТОЯННАЯ СКИДКА</span>';
+  document.querySelectorAll('.vs-status-tier').forEach(el=>el.classList.remove('is-current'));
+  if(memberCurrent.id)document.getElementById(memberCurrent.id)?.classList.add('is-current');
+  const progress=memberNext?Math.max(0,Math.min(100,(completedSpend-memberCurrent.threshold)/(memberNext.threshold-memberCurrent.threshold)*100)):100;
+  document.getElementById('vsStatusProgress').style.width=progress+'%';
+  document.getElementById('vsStatusProgressCopy').textContent=memberNext?'Ещё '+rub(memberNext.threshold-completedSpend)+' до '+memberNext.name+' · накоплено '+rub(completedSpend):'МАКСИМАЛЬНЫЙ УРОВЕНЬ ДОСТИГНУТ · '+rub(completedSpend);
+  document.getElementById('profileOrdersCount').textContent=profileOrdersCache.length;
+  document.getElementById('profileSpend').textContent=rub(profileOrdersCache.filter(o=>o.status!=='cancelled').reduce((n,o)=>n+Number(o.total||0),0));
+ }catch(statusError){console.warn('VIBESTYLE status display error:',statusError)}
+
 }
 
 document.getElementById('profileAvatarInput').addEventListener('change',async function(){
