@@ -1907,7 +1907,7 @@ async function logoutUser(){
 }
 
     let products=[],cart=JSON.parse(localStorage.getItem('vibestyle_cart')||'[]'),favorites=JSON.parse(localStorage.getItem('vibestyle_favorites')||'[]').map(Number),filterNow='Все';
-const rub=n=>new Intl.NumberFormat('ru-RU').format(Number(n)||0)+' ₽';
+const rub=n=>n===null||n===undefined||n===''?'ЦЕНА УТОЧНЯЕТСЯ':new Intl.NumberFormat('ru-RU').format(Number(n)||0)+' ₽';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function getProductType(p){
  const value=(String(p.name||'')+' '+String(p.category||'')+' '+String(p.tag||'')).toLowerCase();
@@ -1931,7 +1931,7 @@ function renderProducts(f=filterNow){
  filterNow=f;
  const list=products.filter(p=>!p.is_component&&![11,12].includes(Number(p.id))&&(f==='Все'||getProductType(p)===f));
  document.getElementById('productsGrid').innerHTML=list.length?list.map(p=>{const gallery=getDetailGallery(p),cover=gallery[0]?.url||p.img||'',colors=getProductColors(p);return `<article class="product-card" data-id="${Number(p.id)}" data-category="${esc(p.category)}" onclick="openProductDetails(${Number(p.id)})">
-  <div class="product-photo"><img src="${esc(proxiedImage(cover))}" alt="${esc(p.name)}" style="${catalogSpriteStyle(p.id)}" loading="lazy" decoding="async">${p.is_available===false?'<span class="product-badge" style="background:#3a332b;color:#f4e8d8">ВРЕМЕННО НЕДОСТУПЕН</span>':''}${p.tag?`<span class="product-badge">${esc(p.tag)}</span>`:''}<button class="heart" type="button" aria-label="Добавить в избранное" onclick="event.stopPropagation();toggleFavorite(${Number(p.id)},this)">♡</button>${colors.length?'<span class="product-color-count">'+colors.length+' ЦВЕТА</span>':''}<span class="product-photo-open">СМОТРЕТЬ МОДЕЛЬ ↗</span></div>
+  <div class="product-photo">${cover?`<img src="${esc(proxiedImage(cover))}" alt="${esc(p.name)}" style="${catalogSpriteStyle(p.id)}" loading="lazy" decoding="async">`:`<div class="product-placeholder"><span>VIBESTYLE ★</span><small>PHOTO COMING SOON</small></div>`}${p.is_available===false?'<span class="product-badge" style="background:#3a332b;color:#f4e8d8">ВРЕМЕННО НЕДОСТУПЕН</span>':''}${p.tag?`<span class="product-badge">${esc(p.tag)}</span>`:''}<button class="heart" type="button" aria-label="Добавить в избранное" onclick="event.stopPropagation();toggleFavorite(${Number(p.id)},this)">♡</button>${colors.length?'<span class="product-color-count">'+colors.length+' ЦВЕТА</span>':''}<span class="product-photo-open">СМОТРЕТЬ МОДЕЛЬ ↗</span></div>
   <div class="product-info"><div class="product-extra"><span class="product-rating">★★★★★</span><span class="product-meta">${Number(p.id)===13?'АРТИКУЛ VSSET001':esc(p.size||'ONE SIZE')}</span></div><p class="product-name">${esc(p.name)}</p>
   <div class="product-foot"><span class="product-price">${rub(p.price)}</span><button class="add-btn" ${p.is_available===false?'disabled style="opacity:.55;cursor:not-allowed"':''} onclick="event.stopPropagation();addToCart(${Number(p.id)})"><span>🛒</span> ${p.is_available===false?'НЕДОСТУПЕН':'В КОРЗИНУ'}</button></div></div></article>`}).join(''):'<div class="status">В каталоге пока нет товаров.</div>';
  updateFavoriteCounts();
