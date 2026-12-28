@@ -1,1 +1,10 @@
-{"name":"VIBESTYLE ADMIN","short_name":"VIBE ADMIN","start_url":"./admin-app.html","scope":"./","display":"standalone","background_color":"#100e0b","theme_color":"#17130f","description":"Мобильная панель управления магазином VIBESTYLE"}
+{
+  "name": "VIBESTYLE ADMIN",
+  "short_name": "VIBE ADMIN",
+  "start_url": "./admin-app.html",
+  "scope": "./admin-app.html",
+  "display": "standalone",
+  "background_color": "#100e0b",
+  "theme_color": "#17130f",
+  "description": "Мобильная панель управления магазином VIBESTYLE"
+}
