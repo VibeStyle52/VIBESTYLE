@@ -1693,7 +1693,7 @@ body.cart-open{overflow:hidden}
   <script>
 'use strict';
 const SUPABASE_URL='https://vibestyle-api-proxy.onrender.com/supabase';
-const SUPABASE_FUNCTION_URL='https://tlwediaktrkjrplrooui.supabase.co/functions/v1/Create-order-v2';
+const SUPABASE_FUNCTION_URL='https://tlwediaktrkjrplrooui.supabase.co/functions/v1/vibestyle-checkout';
 const IMAGE_PROXY='https://vibestyle-api-proxy.onrender.com/image?url=';
 function proxiedImage(url){const value=String(url||'');return value.startsWith('https://images.unsplash.com/')?IMAGE_PROXY+encodeURIComponent(value):value;}
 const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsd2VkaWFrdHJranJwbHJvb3VpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzQ5NzYsImV4cCI6MjExMzcxMDk3Nn0.P1Wt0HY9alIEjx8KKplVfKNltperATjpBCyhDSqIaM0';
@@ -2165,8 +2165,8 @@ function changeColor(id,c){
 function closeCart(){document.getElementById('cartPanel').classList.remove('open');document.body.classList.remove('cart-open')}
 let activeCheckoutPromo=null;
 let activeMemberStatus='START',activeMemberDiscountRate=0;
-async function checkoutAuthHeaders(){let token=SUPABASE_ANON_KEY;for(const client of [reviewSb,sb]){try{if(!client?.auth)continue;const {data,error}=await client.auth.getSession();if(!error&&data?.session?.access_token){token=data.session.access_token;break}}catch(e){console.warn('VIBESTYLE: не удалось получить сессию для оформления',e)}}return {'Content-Type':'application/json','Authorization':'Bearer '+token,'apikey':SUPABASE_ANON_KEY}}
-async function invokeCheckoutFunction(payload){if(!reviewSb?.functions)throw new Error('Прямое подключение к Supabase недоступно. Обнови страницу.');const {data,error}=await reviewSb.functions.invoke('vibestyle-checkout',{body:payload});if(error){let detail=error.message||'Ошибка сервера';try{const response=error.context;if(response&&typeof response.clone==='function'){const body=await response.clone().text();if(body){try{const parsed=JSON.parse(body);detail=parsed.message||detail}catch(_){detail=body.slice(0,240)}}}}catch(_){}throw new Error(detail)}if(!data||typeof data!=='object')throw new Error('Сервер вернул пустой ответ');return data}
+async function checkoutAuthHeaders(){let userToken='';for(const client of [reviewSb,sb]){try{if(!client?.auth)continue;const {data,error}=await client.auth.getSession();if(!error&&data?.session?.access_token){userToken=data.session.access_token;break}}catch(e){console.warn('VIBESTYLE: не удалось получить сессию для оформления',e)}}return {'Content-Type':'application/json','Authorization':'Bearer '+SUPABASE_ANON_KEY,'apikey':SUPABASE_ANON_KEY,'x-vibestyle-user-token':userToken}}
+async function invokeCheckoutFunction(payload){const response=await fetch(SUPABASE_FUNCTION_URL,{method:'POST',headers:await checkoutAuthHeaders(),body:JSON.stringify(payload)});const raw=await response.text();let data=null;try{data=raw?JSON.parse(raw):null}catch(_){throw new Error('Ответ сервера не JSON (HTTP '+response.status+'): '+raw.slice(0,180))}if(!response.ok||!data||data.success===false)throw new Error(data?.message||'Ошибка сервера HTTP '+response.status);return data}
 function checkoutSubtotal(){return cart.reduce((sum,x)=>{const p=products.find(p=>Number(p.id)===Number(x.id));return sum+(p?Number(p.price)*Number(x.qty):0)},0)}
 function renderCheckoutTotals(){
  const subtotal=checkoutSubtotal(),promoDiscount=Math.min(subtotal,Math.max(0,activeCheckoutPromo?Number(activeCheckoutPromo.discount)||0:0));
@@ -2312,7 +2312,7 @@ async function openAdmin(){
  }catch(err){alert('Не удалось открыть панель: '+(err.message||err))}
 }
 function closeAdmin(){document.getElementById('adminModal').classList.remove('show')}
-if(new URLSearchParams(location.search).get('admin')==='1'){window.addEventListener('load',()=>setTimeout(()=>openAdmin(),250),{once:true})}
+if(new URLSearchParams(location.search).has('admin')){const cleanUrl=new URL(location.href);cleanUrl.searchParams.delete('admin');history.replaceState(null,'',cleanUrl.pathname+cleanUrl.search+cleanUrl.hash)}
 
 async function showAdminTab(t){['overview','products','orders','inventory','promos','customers','settings'].forEach(k=>{const panel=document.getElementById('admin'+k.charAt(0).toUpperCase()+k.slice(1)),tab=document.getElementById('tab'+k.charAt(0).toUpperCase()+k.slice(1));if(panel)panel.style.display=k===t?'block':'none';if(tab)tab.classList.toggle('active',k===t)});if(t==='overview')await renderAdminOverview();if(t==='products')await renderAdminProducts();if(t==='orders')await renderAdminOrders();if(t==='inventory')await renderAdminInventory();if(t==='promos')await renderAdminPromos();if(t==='customers')await renderAdminCustomers();if(t==='settings')await loadAdminSettings()}
 async function renderAdminOrders(){
