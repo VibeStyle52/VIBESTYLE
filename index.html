@@ -2270,7 +2270,7 @@ function openCheckout(){
 }
 function closeCheckout(){document.getElementById('checkoutPage').classList.remove('open');document.body.classList.remove('checkout-open');try{sessionStorage.removeItem('vibestyle_checkout_draft')}catch(e){}}
 document.getElementById('checkoutForm').addEventListener('submit',async e=>{
- e.preventDefault();if(!cart.length)return alert('Корзина пуста');
+ e.preventDefault();if(!siteFeatures.cart){showUnavailableModal('ОФОРМЛЕНИЕ ЗАКАЗОВ ВРЕМЕННО НЕДОСТУПНО','Мы временно отключили оформление заказов. Попробуй позже.');return}if(!cart.length)return alert('Корзина пуста');
  const f=e.target,b=document.getElementById('checkoutSubmit'),d=Object.fromEntries(new FormData(f));
  const items=cart.map(x=>{const p=products.find(p=>Number(p.id)===Number(x.id));return{id:p.id,name:p.name,price:Number(p.price),quantity:x.qty,size:x.size,color:x.color,line_total:Number(p.price)*x.qty}});
  const subtotal=items.reduce((sum,x)=>sum+x.line_total,0),promoCode=activeCheckoutPromo?.code||'',total=Math.max(0,subtotal-(activeCheckoutPromo?Number(activeCheckoutPromo.discount)||0:0)),delivery='Доставка по России',payment=d.payment||'Картой онлайн';
