@@ -1670,7 +1670,7 @@ body.cart-open{overflow:hidden}
 <section class="co-section co-payment-section"><div class="co-section-head"><span class="co-number">03</span><div><h3>СПОСОБ ОПЛАТЫ</h3><small>Выбери удобный способ оплаты</small></div></div><div class="co-options co-payment-options"><label class="co-option"><input type="radio" name="payment" value="Картой онлайн" checked><span class="co-option-icon">▣</span><span><b>КАРТОЙ ОНЛАЙН</b><small>Оплата банковской картой</small></span></label><label class="co-option"><input type="radio" name="payment" value="СБП (по QR-коду)"><span class="co-option-icon co-sbp-icon">✦</span><span><b>СБП</b><small>По QR-коду</small></span></label></div><p class="co-payment-note">После оформления мы подтвердим заказ и отправим инструкции по оплате.</p></section>
 <section class="co-section co-consent"><div class="co-section-head"><span class="co-number">04</span><div><h3>КОММЕНТАРИЙ</h3><small>Дополнительная информация — необязательно</small></div></div><div class="co-field full"><textarea name="comment" placeholder="Например: удобное время доставки..."></textarea></div><label class="co-consent-line" style="margin-top:14px"><input type="checkbox" name="consent" required><span>Согласен(на) на обработку данных для связи и оформления заказа.</span></label></section>
 </form>
-<aside class="co-summary"><div class="co-summary-top"><span>V / 01</span><small>ORDER DETAILS</small></div><h3>ТВОЯ КОРЗИНА</h3><p class="co-summary-caption">Вещи, которые скоро станут частью твоего стиля.</p><div class="co-items" id="checkoutItems"></div><div class="co-totals"><div class="co-total-line"><span>СТОИМОСТЬ ТОВАРОВ</span><b id="checkoutSubtotal">0 ₽</b></div><div class="co-total-line" id="checkoutDiscountLine" style="display:none;color:#52704b"><span>СКИДКА ПО ПРОМОКОДУ</span><b id="checkoutDiscount">−0 ₽</b></div>
+<aside class="co-summary"><div class="co-summary-top"><span>V / 01</span><small>ORDER DETAILS</small></div><h3>ТВОЯ КОРЗИНА</h3><p class="co-summary-caption">Вещи, которые скоро станут частью твоего стиля.</p><div class="co-items" id="checkoutItems"></div><div class="co-totals"><div class="co-total-line"><span>СТОИМОСТЬ ТОВАРОВ</span><b id="checkoutSubtotal">0 ₽</b></div><div class="co-total-line" id="checkoutDiscountLine" style="display:none;color:#52704b"><span id="checkoutDiscountLabel">СКИДКА ПО ПРОМОКОДУ</span><b id="checkoutDiscount">−0 ₽</b></div>
 <div class="co-total-line" id="checkoutMemberDiscountLine" style="display:none;color:#80613a"><span id="checkoutMemberDiscountLabel">СКИДКА ПО СТАТУСУ</span><b id="checkoutMemberDiscount">−0 ₽</b></div><div class="co-total-line"><span>ДОСТАВКА</span><span>Согласуем отдельно</span></div><div class="co-total-line co-grand"><span>ИТОГО К ОПЛАТЕ</span><b id="checkoutTotal">0 ₽</b></div></div><div class="co-promo-box"><label for="checkoutPromoInput">ПРОМОКОД VIBESTYLE</label><div class="co-promo-row"><input id="checkoutPromoInput" type="text" placeholder="ВВЕДИ ПРОМОКОД" autocomplete="off" maxlength="40"><button type="button" id="checkoutPromoApply" onclick="applyCheckoutPromo()">ПРИМЕНИТЬ</button></div><p id="checkoutPromoMessage" aria-live="polite">Введи код, чтобы получить скидку.</p></div><button type="submit" form="checkoutForm" class="co-submit" id="checkoutSubmit"><span>ПОДТВЕРДИТЬ ЗАКАЗ</span><b>↗</b></button><button type="button" class="co-back" onclick="closeCheckout();openCart()">← ВЕРНУТЬСЯ В КОРЗИНУ</button><div class="co-demo-note"><b>VIBESTYLE / 2026</b><span>После отправки заявки мы свяжемся с тобой для подтверждения.</span></div></aside>
 </div></div>
 <div class="co-success" id="checkoutSuccess"><div class="co-success-mark">✓</div><div class="co-kicker" style="justify-content:center">VIBESTYLE / THANK YOU</div><h2>ЗАКАЗ ПРИНЯТ.</h2><p id="checkoutSuccessText">Мы свяжемся с тобой для подтверждения заказа.</p><div class="receipt-success-actions"><button type="button" class="receipt-open-btn" onclick="openDigitalReceipt()">ОТКРЫТЬ ЭЛЕКТРОННЫЙ ЧЕК ↗</button><button type="button" onclick="closeCheckout()">ВЕРНУТЬСЯ В МАГАЗИН</button></div></div>
@@ -2214,10 +2214,13 @@ function renderCheckoutTotals(){
  document.getElementById('checkoutTotal').textContent=rub(Math.max(0,subtotal-discount));
  const line=document.getElementById('checkoutDiscountLine');if(line)line.style.display=promoDiscount>0?'flex':'none';
  const amount=document.getElementById('checkoutDiscount');if(amount)amount.textContent='−'+rub(promoDiscount);
+ const promoLabel=document.getElementById('checkoutDiscountLabel');
+ const promoRate=activeCheckoutPromo?(String(activeCheckoutPromo.discount_type||'')==='percent'?(Number(activeCheckoutPromo.discount_value)||0):(subtotal>0?promoDiscount/subtotal*100:0)):0;
+ if(promoLabel)promoLabel.textContent='СКИДКА ПО ПРОМОКОДУ'+(activeCheckoutPromo?.code?' '+String(activeCheckoutPromo.code):'')+(promoRate>0?' · '+(Math.round(promoRate*10)/10).toLocaleString('ru-RU')+'%':'');
  const memberLine=document.getElementById('checkoutMemberDiscountLine'),memberAmount=document.getElementById('checkoutMemberDiscount'),memberLabel=document.getElementById('checkoutMemberDiscountLabel');
  if(memberLine)memberLine.style.display=statusDiscount>0?'flex':'none';
  if(memberAmount)memberAmount.textContent='−'+rub(statusDiscount);
- if(memberLabel)memberLabel.textContent='СКИДКА '+activeMemberStatus;
+ if(memberLabel)memberLabel.textContent='СКИДКА ПО СТАТУСУ '+activeMemberStatus+(activeMemberDiscountRate>0?' · '+activeMemberDiscountRate+'%':'');
 }
 function renderCheckoutSummary(){
  const el=document.getElementById('checkoutItems');if(!el)return;
@@ -2235,8 +2238,10 @@ async function applyCheckoutPromo(){
   if(!result.success||!result.promo)throw new Error(result.message||'Промокод не подошёл');
   activeCheckoutPromo=result.promo;input.value=String(result.promo.code||code);
   if(result.member){activeMemberStatus=String(result.member.status||'START');activeMemberDiscountRate=Number(result.member.rate)||0}
-  const statusText=activeMemberDiscountRate>0?' Дополнительно '+activeMemberStatus+' −'+activeMemberDiscountRate+'%.':'';
-  message.textContent='Промокод применён! Скидка '+rub(result.promo.discount)+'.'+statusText;message.className='success';renderCheckoutTotals();
+  const promoRate=String(result.promo.discount_type||'')==='percent'?(Number(result.promo.discount_value)||0):(checkoutSubtotal()>0?Number(result.promo.discount||0)/checkoutSubtotal()*100:0);
+  const promoPercent=promoRate>0?' ('+(Math.round(promoRate*10)/10).toLocaleString('ru-RU')+'%)':'';
+  const statusText=activeMemberDiscountRate>0?' Дополнительно статус '+activeMemberStatus+' −'+activeMemberDiscountRate+'%.':'';
+  message.textContent='Промокод применён! Скидка '+rub(result.promo.discount)+promoPercent+'.'+statusText;message.className='success';renderCheckoutTotals();
  }catch(error){activeCheckoutPromo=null;message.textContent=error.message||'Не удалось проверить промокод.';message.className='error';renderCheckoutTotals()}
  finally{button.disabled=false;button.textContent='ПРИМЕНИТЬ'}
 }
