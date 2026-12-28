@@ -26,7 +26,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:
 <script>
 'use strict';
 const URL='https://tlwediaktrkjrplrooui.supabase.co';
-const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsd2VkaWFrdHJrbHJwbHJvb3VpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzQ5NzYsImV4cCI6MjExMzcxMDk3Nn0.P1Wt0HY9alIEjx8KKplVfKNltperATjpBCyhDSqIaM0';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsd2VkaWFrdHJranJwbHJvb3VpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzQ5NzYsImV4cCI6MjExMzcxMDk3Nn0.P1Wt0HY9alIEjx8KKplVfKNltperATjpBCyhDSqIaM0';
 const sb=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let products=[],orders=[],promos=[],tab='home';
 const $=id=>document.getElementById(id);
