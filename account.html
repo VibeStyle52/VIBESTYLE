@@ -1830,8 +1830,8 @@ async function persistProfileAddresses(message){const {error}=await sb.auth.upda
 async function removeProfileAddress(i){profileAddresses.splice(i,1);try{await persistProfileAddresses('АДРЕС УДАЛЁН')}catch(e){document.getElementById('profileAddressMessage').textContent='ОШИБКА: '+e.message}}
 async function checkProfileSession(){
  if(!sb){document.getElementById('authMessage').textContent='Не удалось подключиться к сервису авторизации. Обнови страницу.';return}
- const {data,error}=await sb.auth.getUser();if(error){document.getElementById('authMessage').textContent='Ошибка: '+error.message;return}
- const user=data.user;document.getElementById('authView').style.display=user?'none':'grid';document.getElementById('accountView').style.display=user?'block':'none';if(!user)return;
+ let data,error;try{({data,error}=await sb.auth.getSession())}catch(e){document.getElementById('authMessage').textContent='Ошибка проверки сессии: '+e.message;return}if(error){document.getElementById('authMessage').textContent='Ошибка: '+error.message;return}
+ const user=data.session?.user||null;document.getElementById('authView').style.display=user?'none':'grid';document.getElementById('accountView').style.display=user?'block':'none';if(!user)return;
  const meta=user.user_metadata||{},name=meta.full_name||meta.name||'ЛИЧНЫЙ КАБИНЕТ';
  document.getElementById('profileName').textContent=name.toUpperCase();document.getElementById('accountEmail').textContent=user.email||'';const avatarInitial=document.getElementById('profileAvatarInitial'),avatarImage=document.getElementById('profileAvatarImage');avatarInitial.textContent=(name.trim()[0]||'V').toUpperCase();if(meta.avatar_data_url){avatarImage.src=meta.avatar_data_url;avatarImage.hidden=false;avatarInitial.hidden=true}else{avatarImage.removeAttribute('src');avatarImage.hidden=true;avatarInitial.hidden=false}
  document.getElementById('profileDetailsForm').elements.full_name.value=meta.full_name||meta.name||'';document.getElementById('profileDetailsForm').elements.phone.value=meta.phone||'';document.getElementById('profileEmailReadonly').value=user.email||'';
