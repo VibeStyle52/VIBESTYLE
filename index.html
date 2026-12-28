@@ -1955,7 +1955,7 @@ async function loadProductReviews(id){
  if(nameField)nameField.value=user?(user.user_metadata?.full_name||user.user_metadata?.name||'ИМЯ ИЗ ПРОФИЛЯ'):'';
  [ratingField,textField,submitField].forEach(el=>{if(el)el.disabled=!user});
  if(note)note.innerHTML=user?'✦ Статус подтверждается автоматически по аккаунту и завершённым заказам.':'✦ Чтобы оставить отзыв с подтверждённым статусом, <button type="button" class="vibe-review-login" onclick="openProfile()">ВОЙДИ В АККАУНТ</button>.';
- const {data,error}=await reviewSb.from('product_reviews').select('id,product_id,user_id,display_name,rating,review_text,member_status,created_at').eq('product_id',Number(id)).order('created_at',{ascending:false}).limit(100);
+ const {data,error}=await reviewSb.from('product_reviews').select('id,product_id,display_name,rating,review_text,member_status,created_at').eq('product_id',Number(id)).order('created_at',{ascending:false}).limit(100);
  if(error){list.innerHTML='<div class="detail-no-reviews">Не удалось загрузить отзывы. Попробуй обновить страницу.</div>';console.warn('VIBESTYLE reviews:',error.message);return}
  productReviewCache[id]=Array.isArray(data)?data:[];
  list.innerHTML=renderProductReviews(productReviewCache[id]);
