@@ -2299,20 +2299,25 @@ async function deleteProduct(id){
 }
 async function openAdmin(){
  try{
-  const authClient=reviewSb||sb;
-  if(!authClient)throw Error('Сервис авторизации временно недоступен. Обнови страницу и попробуй снова.');
-  let {data:{session},error}=await authClient.auth.getSession();if(error)throw error;
+  if(!sb||!reviewSb)throw Error('Сервис авторизации временно недоступен. Обнови страницу.');
+  let session=null;
+  const primary=await sb.auth.getSession();if(primary.error)throw primary.error;session=primary.data.session;
+  if(!session){const direct=await reviewSb.auth.getSession();if(direct.error)throw direct.error;session=direct.data.session}
   if(!session){
    let email=await showVibeDialog({type:'prompt',title:'ВХОД В АДМИН-ПАНЕЛЬ',message:'Введи почту администратора.',mark:'✉'});if(!email)return;
    let password=await showVibeDialog({type:'prompt',title:'ПАРОЛЬ АДМИНИСТРАТОРА',message:'Введи пароль для входа.',password:true,mark:'•'});if(!password)return;
-   let login=await authClient.auth.signInWithPassword({email:String(email).trim(),password});if(login.error)throw login.error;
+   const login=await reviewSb.auth.signInWithPassword({email:String(email).trim(),password});if(login.error)throw login.error;session=login.data.session;
   }
-  let u=await authClient.auth.getUser();if(u.error||!u.data.user)throw u.error||Error('Не удалось подтвердить пользователя');
-  const adminClient=reviewSb||sb;
-  let a=await adminClient.from('admin_users').select('user_id').eq('user_id',u.data.user.id).maybeSingle();if(a.error)throw a.error;
-  if(!a.data){alert('У этого аккаунта нет доступа администратора');await authClient.auth.signOut();return}
+  if(!session)throw Error('Не удалось создать сессию. Попробуй войти повторно.');
+  // The storefront and admin queries use different Supabase client URLs/storage keys.
+  // Mirror the verified session so all existing admin data requests carry the admin JWT.
+  const sync=await sb.auth.setSession({access_token:session.access_token,refresh_token:session.refresh_token});if(sync.error)throw sync.error;
+  const u=await sb.auth.getUser();if(u.error||!u.data.user)throw u.error||Error('Не удалось подтвердить пользователя');
+  const a=await sb.from('admin_users').select('user_id').eq('user_id',u.data.user.id).maybeSingle();if(a.error)throw a.error;
+  if(!a.data){alert('У этого аккаунта нет доступа администратора');await sb.auth.signOut();await reviewSb.auth.signOut();return}
   applyMaintenanceMode(maintenanceModeEnabled,maintenanceSettingsCache?.message,true);
-  document.getElementById('adminModal').classList.add('show');await renderAdminOverview();await renderAdminProducts();await renderAdminOrders();
+  document.getElementById('adminModal').classList.add('show');
+  await Promise.all([renderAdminOverview(),renderAdminProducts(),renderAdminOrders()]);
  }catch(err){alert('Ошибка входа/админки: '+(err.message||err))}
 }
 function closeAdmin(){document.getElementById('adminModal').classList.remove('show')}
