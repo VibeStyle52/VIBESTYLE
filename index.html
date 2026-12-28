@@ -2055,7 +2055,7 @@ async function submitProductReview(id){
  const button=document.getElementById('detailReviewSubmit');if(button){button.disabled=true;button.textContent='ПУБЛИКУЕМ...'}
  const {error}=await reviewSb.from('product_reviews').upsert({product_id:Number(id),user_id:user.id,rating,review_text:reviewText},{onConflict:'product_id,user_id'});
  if(error){alert('Не удалось опубликовать отзыв: '+error.message);if(button){button.disabled=false;button.innerHTML='ОПУБЛИКОВАТЬ ОТЗЫВ <span>↗</span>'}return}
- document.getElementById('detailReviewText').value='';await loadProductReviews(id);
+ document.getElementById('detailReviewText').value='';if(button){button.disabled=false;button.innerHTML='ОПУБЛИКОВАТЬ ОТЗЫВ <span>↗</span>'}await loadProductReviews(id);
 }
 function closeProductDetails(){document.getElementById('productDetailModal').classList.remove('open');document.body.style.overflow=''}
 function addToCart(id,size,color){
