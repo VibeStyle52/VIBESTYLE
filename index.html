@@ -2042,6 +2042,9 @@ function openStreetDuoDetails(p){
 }
 function selectStreetDuoChoice(choice,button){streetDuoChoice=choice;document.querySelectorAll('.street-duo-choice button').forEach(x=>x.classList.toggle('active',x===button))}
 function addStreetDuoToCart(){
+ const tee=products.find(x=>Number(x.id)===11),shorts=products.find(x=>Number(x.id)===12);
+ if((streetDuoChoice==='set'||streetDuoChoice==='tee')&&tee?.is_available===false){alert('Футболка Street Duo временно недоступна для заказа.');return}
+ if((streetDuoChoice==='set'||streetDuoChoice==='shorts')&&shorts?.is_available===false){alert('Шорты Street Duo временно недоступны для заказа.');return}
  if(streetDuoChoice==='set'||streetDuoChoice==='tee')addToCart(11,streetDuoTeeSize,'Чёрный');
  if(streetDuoChoice==='set'||streetDuoChoice==='shorts')addToCart(12,streetDuoShortsSize,'Чёрный');
  closeProductDetails();openCart('basket');
