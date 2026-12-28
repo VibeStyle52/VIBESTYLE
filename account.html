@@ -1674,6 +1674,52 @@ html,body{min-height:100%;background:#090909}
  .account-shell .profile-footer{margin-top:14px}
 }
 
+
+/* Final responsive layout corrections */
+html,body{max-width:100%;overflow-x:hidden}
+.account-page{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding:0;background:#eee4d5}
+.account-shell{flex:1 0 auto;width:100%;height:auto;max-height:none;min-height:0;overflow:visible}
+.account-shell .profile-account-view{width:100%;min-width:0;max-width:1440px;box-sizing:border-box}
+.account-shell .profile-hero,
+.account-shell .profile-stat-grid,
+.account-shell .profile-tabs,
+.account-shell .profile-panel,
+.account-shell .profile-footer{min-width:0;max-width:100%;box-sizing:border-box}
+.account-shell .profile-hero>*{min-width:0}
+.account-shell .profile-identity{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+.account-shell .profile-identity h2,
+.account-shell .profile-identity p,
+.account-shell .profile-panel-heading,
+.account-shell .profile-feature,
+.account-shell .profile-order-card,
+.account-shell .profile-order-item{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.account-shell .profile-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.account-shell .profile-tabs{grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr))}
+.account-shell .profile-footer{margin-top:20px}
+.account-page::after{content:"VIBESTYLE     •     СТИЛЬ • КАЧЕСТВО • УВЕРЕННОСТЬ     •     PRIVATE SPACE";display:flex;align-items:center;justify-content:center;min-height:68px;padding:16px 20px;background:#090909;color:#cbb28e;text-align:center;font-size:10px;font-weight:800;letter-spacing:2px;box-sizing:border-box}
+@media(max-width:760px){
+ .account-page{min-height:100svh;padding:0}
+ .account-shell{height:auto;max-height:none;min-height:0;overflow:visible}
+ .account-shell .profile-account-view{padding-left:14px;padding-right:14px;padding-bottom:14px}
+ .account-shell .profile-hero{display:flex;flex-wrap:wrap;gap:12px;padding:22px 0 17px}
+ .account-shell .profile-identity{flex:1 1 calc(100% - 104px)}
+ .account-shell .profile-hero-mark{display:none}
+ .account-shell .profile-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .account-shell .profile-tabs{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:6px}
+ .account-shell .profile-tab{min-width:0;width:100%;padding:11px 5px;font-size:9px;white-space:normal;overflow-wrap:anywhere}
+ .account-shell .profile-panel{width:100%;min-width:0;padding:22px 0 8px}
+ .account-shell .profile-overview-grid{grid-template-columns:minmax(0,1fr)}
+ .account-shell .profile-feature{width:100%;min-width:0;min-height:125px;padding:18px}
+ .account-shell .profile-order-card summary{display:flex;flex-wrap:wrap;min-width:0}
+ .account-shell .profile-order-item{display:flex;flex-wrap:wrap}
+ .account-shell .profile-details-form{width:100%;min-width:0}
+ .account-shell .profile-details-form .field,
+ .account-shell .profile-details-form input,
+ .account-shell .profile-details-form textarea{max-width:100%;min-width:0;box-sizing:border-box}
+ .account-shell .profile-footer{margin-top:14px;gap:8px;flex-wrap:wrap}
+ .account-page::after{min-height:58px;font-size:8px;letter-spacing:1px;padding:14px}
+}
+
 </style></head><body><main class="account-page" id="accountPage">
   <div class="profile-shell account-shell">
     <div class="profile-topline"><span>VIBESTYLE / PRIVATE SPACE</span><span>YOUR STYLE · YOUR RULES</span><a class="account-back" href="./index.html" aria-label="Вернуться в магазин">×</a></div>
