@@ -2216,11 +2216,11 @@ function renderCheckoutTotals(){
  const amount=document.getElementById('checkoutDiscount');if(amount)amount.textContent='−'+rub(promoDiscount);
  const promoLabel=document.getElementById('checkoutDiscountLabel');
  const promoRate=activeCheckoutPromo?(String(activeCheckoutPromo.discount_type||'')==='percent'?(Number(activeCheckoutPromo.discount_value)||0):(subtotal>0?promoDiscount/subtotal*100:0)):0;
- if(promoLabel)promoLabel.textContent='СКИДКА ПО ПРОМОКОДУ'+(activeCheckoutPromo?.code?' '+String(activeCheckoutPromo.code):'')+(promoRate>0?' · '+(Math.round(promoRate*10)/10).toLocaleString('ru-RU')+'%':'');
+ if(promoLabel)promoLabel.textContent='ПРОМО '+String(activeCheckoutPromo?.code||'')+(promoRate>0?' · '+(Math.round(promoRate*10)/10).toLocaleString('ru-RU')+'%':'');
  const memberLine=document.getElementById('checkoutMemberDiscountLine'),memberAmount=document.getElementById('checkoutMemberDiscount'),memberLabel=document.getElementById('checkoutMemberDiscountLabel');
  if(memberLine)memberLine.style.display=statusDiscount>0?'flex':'none';
  if(memberAmount)memberAmount.textContent='−'+rub(statusDiscount);
- if(memberLabel)memberLabel.textContent='СКИДКА ПО СТАТУСУ '+activeMemberStatus+(activeMemberDiscountRate>0?' · '+activeMemberDiscountRate+'%':'');
+ if(memberLabel)memberLabel.textContent=activeMemberStatus+(activeMemberDiscountRate>0?' · '+activeMemberDiscountRate+'%':'');
 }
 function renderCheckoutSummary(){
  const el=document.getElementById('checkoutItems');if(!el)return;
