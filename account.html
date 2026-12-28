@@ -1856,6 +1856,9 @@ async function checkProfileSession(){
   const completedSpend=profileOrdersCache.filter(o=>normalizedStatus(o)==='completed').reduce((n,o)=>n+Number(o.total||0),0);
   const memberLevels=[{name:'START',threshold:0,discount:0,id:null},{name:'SILVER',threshold:20000,discount:2,id:'vsTierSilver'},{name:'GOLD',threshold:50000,discount:3,id:'vsTierGold'},{name:'DIAMOND',threshold:100000,discount:5,id:'vsTierDiamond'},{name:'KRYSTAL',threshold:200000,discount:7,id:'vsTierKrystal'}];
   let memberIndex=0;memberLevels.forEach((level,i)=>{if(completedSpend>=level.threshold)memberIndex=i});
+  // A staff-granted account status is stored in protected Supabase app_metadata.
+  const grantedStatus=String(user.app_metadata?.vibestyle_status||'').toUpperCase();
+  if(grantedStatus==='KRYSTAL')memberIndex=memberLevels.length-1;
   const memberCurrent=memberLevels[memberIndex],memberNext=memberLevels[memberIndex+1];
   document.getElementById('vsStatusCurrentName').textContent=memberCurrent.name;
   document.getElementById('vsStatusCurrentDiscount').innerHTML=memberCurrent.discount+'% <span>ПОСТОЯННАЯ СКИДКА</span>';
